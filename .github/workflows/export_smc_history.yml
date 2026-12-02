@@ -1,0 +1,79 @@
+name: Export SMC History (round 7 research)
+
+# Dukascopy bid candles for the round-7 SMC study: M5 from 2020 for the spec symbols
+# (FX + XAUUSD + US500 + NAS100 + DOLLAR.IDX) and M1 from 2023 for the tradeable ones.
+# Results are pushed to the `history-smc` branch. Runs on push to the round-7 branch
+# when this file or the export script changes, or manually.
+on:
+  push:
+    branches: [research/round7-smc]
+    paths:
+      - .github/workflows/export_smc_history.yml
+      - scripts/export_smc_history.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { code: EUR-USD, name: EURUSD, tf: 5, start: "2020-01-01" }
+          - { code: GBP-USD, name: GBPUSD, tf: 5, start: "2020-01-01" }
+          - { code: USD-JPY, name: USDJPY, tf: 5, start: "2020-01-01" }
+          - { code: GBP-JPY, name: GBPJPY, tf: 5, start: "2020-01-01" }
+          - { code: AUD-USD, name: AUDUSD, tf: 5, start: "2020-01-01" }
+          - { code: NZD-USD, name: NZDUSD, tf: 5, start: "2020-01-01" }
+          - { code: XAU-USD, name: XAUUSD, tf: 5, start: "2020-01-01" }
+          - { code: USA500.IDX-USD, name: US500, tf: 5, start: "2020-01-01" }
+          - { code: USATECH.IDX-USD, name: NAS100, tf: 5, start: "2020-01-01" }
+          - { code: DOLLAR.IDX-USD, name: DXY, tf: 5, start: "2020-01-01" }
+          - { code: EUR-USD, name: EURUSD, tf: 1, start: "2023-01-01" }
+          - { code: GBP-USD, name: GBPUSD, tf: 1, start: "2023-01-01" }
+          - { code: USD-JPY, name: USDJPY, tf: 1, start: "2023-01-01" }
+          - { code: GBP-JPY, name: GBPJPY, tf: 1, start: "2023-01-01" }
+          - { code: AUD-USD, name: AUDUSD, tf: 1, start: "2023-01-01" }
+          - { code: XAU-USD, name: XAUUSD, tf: 1, start: "2023-01-01" }
+          - { code: USA500.IDX-USD, name: US500, tf: 1, start: "2023-01-01" }
+          - { code: USATECH.IDX-USD, name: NAS100, tf: 1, start: "2023-01-01" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/export_smc_history.py ${{ matrix.code }} ${{ matrix.name }} ${{ matrix.tf }} ${{ matrix.start }} out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smc-${{ matrix.name }}-M${{ matrix.tf }}
+          path: out/
+          retention-days: 7
+
+  publish:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/hist
+          merge-multiple: true
+      - name: Push to history-smc branch
+        run: |
+          ls -la /tmp/hist
+          git config user.name "majorpulse-bot"
+          git config user.email "majorpulse-bot@users.noreply.github.com"
+          git checkout --orphan history-smc
+          git rm -rfq .
+          cp /tmp/hist/* .
+          git add .
+          git commit -qm "SMC history dump $(date -u +%F)"
+          git push -f origin history-smc
