@@ -1,0 +1,73 @@
+name: Strand Desk build, gates and audit
+
+# Runs every phase gate of strand-desk-ai against the real public APIs (Hyperliquid,
+# CCXT venues, Yahoo) and pushes the DuckDB store, ledger, VALIDATION_REPORT.md and gate
+# logs to the `strand-data` branch. The previous store is restored first, so crypto history
+# grows past Hyperliquid's 5000-candle window run after run.
+on:
+  push:
+    branches: [strand-desk]
+    paths:
+      - strand-desk-ai/**
+      - .github/workflows/strand_desk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strand-desk
+  cancel-in-progress: false
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: strand-desk-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: strand-desk-ai/backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install backend
+        run: pip install --only-binary=:all: -r backend/requirements.txt
+      - name: Restore previous store from strand-data
+        run: |
+          if git ls-remote --exit-code origin strand-data >/dev/null 2>&1; then
+            git fetch --depth 1 origin strand-data
+            git show FETCH_HEAD:market.duckdb > backend/storage/market.duckdb 2>/dev/null || rm -f backend/storage/market.duckdb
+            git show FETCH_HEAD:ledger.sqlite > backend/storage/ledger.sqlite 2>/dev/null || rm -f backend/storage/ledger.sqlite
+          fi
+          ls -la backend/storage
+      - name: Run phase gates
+        id: gates
+        continue-on-error: true
+        run: scripts/ci_run.sh ci-logs
+      - name: Publish results to strand-data
+        if: always()
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          mkdir -p /tmp/out
+          cp -r ci-logs /tmp/out/ 2>/dev/null || true
+          cp backend/storage/market.duckdb /tmp/out/ 2>/dev/null || true
+          cp backend/storage/ledger.sqlite /tmp/out/ 2>/dev/null || true
+          cp backend/storage/*.json /tmp/out/ 2>/dev/null || true
+          cp VALIDATION_REPORT.md /tmp/out/ 2>/dev/null || true
+          cd /tmp/out
+          git init -q -b strand-data
+          git config user.name "strand-desk-bot"
+          git config user.email "strand-desk-bot@users.noreply.github.com"
+          echo "source commit $SRC_SHA, run ${GITHUB_RUN_ID}, $(date -u +%FT%TZ)" > RUN.txt
+          git add -A
+          git commit -qm "strand-desk results from $SRC_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" strand-data
+      - name: Fail if any gate failed
+        if: steps.gates.outcome != 'success'
+        run: exit 1

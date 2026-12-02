@@ -1,0 +1,7 @@
+backend/storage/*
+!backend/storage/.gitkeep
+frontend/node_modules/
+frontend/dist/
+desktop/node_modules/
+ci-logs/
+.env
