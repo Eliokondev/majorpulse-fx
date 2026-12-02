@@ -13,6 +13,7 @@ const STRAT_BADGE = {
   A: "bg-violet-500/15 text-violet-300 ring-violet-500/30",
   B: "bg-sky-500/15 text-sky-300 ring-sky-500/30",
   C: "bg-teal-500/15 text-teal-300 ring-teal-500/30",
+  D: "bg-amber-500/15 text-amber-200 ring-amber-500/30",
 };
 
 function Tier({ tier }) {

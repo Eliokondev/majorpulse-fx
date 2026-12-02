@@ -96,7 +96,7 @@ export default function Performance({ validation, ledger }) {
           <h3 className="mb-3 text-sm font-semibold text-white">Walk-forward OOS</h3>
           <dl className="space-y-1.5 text-sm">
             <div className="flex justify-between"><dt className="text-slate-400">Active modules</dt><dd className="num">{pct(oosA.win_rate)} WR · PF {oosA.profit_factor ?? "—"} · {oosA.trades ?? 0} tr</dd></div>
-            <div className="flex justify-between"><dt className="text-slate-400">All 18 modules</dt><dd className="num">{pct(oosAll.win_rate)} WR · PF {oosAll.profit_factor ?? "—"} · {oosAll.trades ?? 0} tr</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-400">All modules</dt><dd className="num">{pct(oosAll.win_rate)} WR · PF {oosAll.profit_factor ?? "—"} · {oosAll.trades ?? 0} tr</dd></div>
             <div className="flex justify-between"><dt className="text-slate-400">Modules live / quarantined</dt><dd className="num">{validation?.summary?.n_active ?? 0} / {validation?.summary?.n_quarantined ?? 0}</dd></div>
             <div className="flex justify-between"><dt className="text-slate-400">Last validation</dt><dd>{ago(validation?.generated_at)}</dd></div>
           </dl>

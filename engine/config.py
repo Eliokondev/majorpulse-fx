@@ -42,16 +42,16 @@ class PairMeta:
 PAIRS: dict[str, PairMeta] = {
     p.key: p
     for p in [
-        PairMeta("EUR/USD", "EUR", "USD", 0.0001, 0.8, "MAJOR", "EURUSD=X", "EUR-USD", ("A", "B", "C"), False),
-        PairMeta("GBP/USD", "GBP", "USD", 0.0001, 0.8, "MAJOR", "GBPUSD=X", "GBP-USD", ("A", "B"), False),
-        PairMeta("USD/JPY", "USD", "JPY", 0.01, 0.8, "MAJOR", "USDJPY=X", "USD-JPY", ("A", "B"), True),
+        PairMeta("EUR/USD", "EUR", "USD", 0.0001, 0.8, "MAJOR", "EURUSD=X", "EUR-USD", ("A", "B", "C", "D"), False),
+        PairMeta("GBP/USD", "GBP", "USD", 0.0001, 0.8, "MAJOR", "GBPUSD=X", "GBP-USD", ("A", "B", "D"), False),
+        PairMeta("USD/JPY", "USD", "JPY", 0.01, 0.8, "MAJOR", "USDJPY=X", "USD-JPY", ("A", "B", "D"), True),
         PairMeta("USD/CAD", "USD", "CAD", 0.0001, 1.2, "MAJOR", "USDCAD=X", "USD-CAD", ("C",), False),
-        PairMeta("AUD/USD", "AUD", "USD", 0.0001, 1.0, "MAJOR", "AUDUSD=X", "AUD-USD", ("B", "C"), True),
+        PairMeta("AUD/USD", "AUD", "USD", 0.0001, 1.0, "MAJOR", "AUDUSD=X", "AUD-USD", ("B", "C", "D"), True),
         PairMeta("USD/CHF", "USD", "CHF", 0.0001, 1.2, "MAJOR", "USDCHF=X", "USD-CHF", ("C",), False),
-        PairMeta("NZD/USD", "NZD", "USD", 0.0001, 1.4, "MAJOR", "NZDUSD=X", "NZD-USD", ("B", "C"), True),
+        PairMeta("NZD/USD", "NZD", "USD", 0.0001, 1.4, "MAJOR", "NZDUSD=X", "NZD-USD", ("B", "C", "D"), True),
         PairMeta("EUR/GBP", "EUR", "GBP", 0.0001, 1.2, "CROSS", "EURGBP=X", "EUR-GBP", ("C",), False),
-        PairMeta("EUR/JPY", "EUR", "JPY", 0.01, 1.5, "CROSS", "EURJPY=X", "EUR-JPY", ("A", "B"), True),
-        PairMeta("GBP/JPY", "GBP", "JPY", 0.01, 1.8, "CROSS", "GBPJPY=X", "GBP-JPY", ("A", "B"), True, 4.0),
+        PairMeta("EUR/JPY", "EUR", "JPY", 0.01, 1.5, "CROSS", "EURJPY=X", "EUR-JPY", ("A", "B", "D"), True),
+        PairMeta("GBP/JPY", "GBP", "JPY", 0.01, 1.8, "CROSS", "GBPJPY=X", "GBP-JPY", ("A", "B", "D"), True, 4.0),
     ]
 }
 
@@ -73,6 +73,7 @@ STRATEGY_NAMES = {
     "A": "Liquidity Sweep + MSS",
     "B": "EMA Pullback",
     "C": "Squeeze Mean-Reversion",
+    "D": "H1 Trend Pullback",
 }
 
 # ---- Sessions (UTC, minutes from midnight; end exclusive) -------------------
@@ -106,6 +107,7 @@ RR_TIERS = {  # strategy -> ordered tiers it may use (spec)
     "A": [1.5, 2.0],
     "B": [1.3, 1.5, 2.0],
     "C": [1.2, 1.5],
+    "D": [1.3, 1.5, 2.0],
 }
 BREAKEVEN_TRIGGER_R = 1.0
 ADX_TREND_UNLOCK = 25.0
@@ -136,6 +138,8 @@ STRATEGY_DEFAULTS = {
               trigger="spec", rsi_window=1),
     "C": dict(adx_max=20.0, bb_dev=2.2, rsi_ob=72.0, rsi_os=28.0, sl_atr=1.2,
               require_divergence=True, require_sr=True, strength_mode="spec"),
+    # D: research-derived (Dec 2026). Simpler trend pullback; see README "Strategy D".
+    "D": dict(adx_min=25.0, look=4, body=0.5, tol=0.3, h4=True, sl_atr=0.5, route=True),
 }
 # Spec values are always in the grid; the walk-forward picks per fold on TRAIN data only.
 PARAM_GRID = {
@@ -143,6 +147,7 @@ PARAM_GRID = {
     "B": [dict(strength_mode=m, rsi_window=w, sl_atr=s) for m in ("spec", "soft") for w in (1, 4) for s in (1.0, 1.5)],
     "C": [dict(require_divergence=dv, require_sr=sr, sl_atr=s) for dv in (True, False) for sr in (True, False)
           for s in (1.2, 0.6)],
+    "D": [dict(body=b, h4=h, sl_atr=s) for b in (0.5, 0.6) for h in (True, False) for s in (0.2, 0.5)],
 }
 
 TIMEFRAMES = {"M15": "15min", "H1": "1h", "H4": "4h"}

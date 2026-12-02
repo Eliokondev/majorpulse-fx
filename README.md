@@ -83,3 +83,13 @@ cd web && npm install && npm run dev
 
 ## First real-data validation (2 Dec 2026)
 18 months of Dukascopy M15 data, all 10 pairs: **0 of 18 modules pass the gates.** The spec rules fire rarely (about 0–3 out-of-sample trades per module over 9 months of OOS windows), and the setups that did fire won roughly 25–50% of the time. Exploring looser variants on the full history (which is in-sample, so optimistic) topped out near 48% WR / PF 1.25. The site runs in **strict mode** by design: no module publishes until it clears ≥60% WR, PF ≥1.45 and ≥30 OOS trades. Nightly validation re-tests every module automatically. To export the cached history for offline research, run the *Export History* workflow; it pushes the files to the `history-dump` branch.
+
+## Strategy research, round 1 (2 Dec 2026)
+Protocol: 36 months of Dukascopy M15 data. The first 24 months were used for exploration; the last 12 months were a **sealed holdout**, opened once. Code is in `research/`.
+
+- Three simpler families (Asian-sweep reversal, H1 trend pullback, Bollinger re-entry) × 128 parameter sets × 10 pairs.
+- **In aggregate, every family was breakeven or negative after spread** (PF 0.83–1.00, WR 38–43%).
+- 17 pair-specific cells looked strong in exploration (WR ≥55%, PF ≥1.45). **On the holdout they pooled to 41% WR / PF 0.93**: overfitting, as expected from testing ~1,000 cells.
+- The one cell family that held up was the **H1 trend pullback on EUR/JPY** (holdout 65–74% WR, but only ~20 trades).
+
+That pattern became **Strategy D (H1 Trend Pullback)** on the 7 trend pairs. It was chosen *after* looking at the data, so its backtest is optimistic. It earns live signals only by passing the same walk-forward gates, and the live paper-trading gate (≥20 closed trades at ≥60% WR / PF ≥1.45) is the only fully clean test.

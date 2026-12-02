@@ -425,7 +425,53 @@ def _mk(pair, strat, direction, sess, t_sig, etype, entry, sl, rr, fill_deadline
                                          "rsi": round(float(row["rsi"]), 1)})
 
 
-STRATEGIES = {"A": strategy_a, "B": strategy_b, "C": strategy_c}
+def strategy_d(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
+    """H1 Trend Pullback (research-derived): H1 trend (close/EMA50/EMA200, ADX), optional
+    H4 agreement, M15 pullback that tags the 20 EMA without closing through the 50,
+    entry on a decisive M15 candle back in trend. Stop beyond the pullback swing."""
+    f = feats
+    out, used = [], set()
+    h4s = I.align_htf(I.htf_trend_state(ctx.h4[pair]).rename("s"), f.index, 240)["s"].fillna(0).to_numpy()
+    up = (f["h1_close"] > f["h1_ema50"]) & (f["h1_ema50"] > f["h1_ema200"]) & (f["h1_adx"] > p["adx_min"])
+    dn = (f["h1_close"] < f["h1_ema50"]) & (f["h1_ema50"] < f["h1_ema200"]) & (f["h1_adx"] > p["adx_min"])
+    look = int(p["look"])
+    rng = (f["high"] - f["low"]).replace(0, np.nan)
+    bull = (f["close"] > f["open"]) & ((f["close"] - f["open"]) / rng >= p["body"]) & (f["close"] > f["ema20"])
+    bear = (f["close"] < f["open"]) & ((f["open"] - f["close"]) / rng >= p["body"]) & (f["close"] < f["ema20"])
+    lo_n, hi_n = f["low"].rolling(look).min(), f["high"].rolling(look).max()
+    longs = (up & (lo_n <= f["ema20"]) & (lo_n >= f["ema50"] - p["tol"] * f["atr"]) & bull).to_numpy() \
+        & (h4s >= (1 if p["h4"] else -1))
+    shorts = (dn & (hi_n >= f["ema20"]) & (hi_n <= f["ema50"] + p["tol"] * f["atr"]) & bear).to_numpy() \
+        & (h4s <= (-1 if p["h4"] else 1))
+    for direction, sig in ((1, longs), (-1, shorts)):
+        for i in np.flatnonzero(sig):
+            if i < max(start_i, 200):
+                continue
+            row = f.iloc[i]
+            sess = row["session"]
+            if not _session_ok(pair, "D", sess, allow_tokyo):
+                continue
+            key = (f.index[i].date(), sess)
+            if key in used:
+                continue
+            if p["route"] and not row["route_long_ok" if direction > 0 else "route_short_ok"]:
+                continue
+            win = f.iloc[max(0, i - look):i + 1]
+            swing = win["low"].min() if direction > 0 else win["high"].max()
+            entry = row["close"]
+            dist = max(abs(entry - swing) + p["sl_atr"] * row["atr"], 0.8 * row["atr"])
+            sl = entry - direction * dist
+            bars = collect_barriers(pair, ctx, f, i, direction, entry)
+            rr = resolve_rr(pair, "D", direction, entry, sl, bars, trend_unlock=True)
+            if rr is None:
+                continue
+            out.append(_mk(pair, "D", direction, sess, row["t_close"], "MARKET", entry, sl, rr, row["t_close"], row,
+                           [f"H1 ADX {row['h1_adx']:.0f}", "H4 aligned" if p["h4"] else "H1 trend", "EMA20 pullback"]))
+            used.add(key)
+    return out
+
+
+STRATEGIES = {"A": strategy_a, "B": strategy_b, "C": strategy_c, "D": strategy_d}
 
 
 def generate_setups(pair: str, strategy: str, feats: pd.DataFrame, ctx: MarketContext,
