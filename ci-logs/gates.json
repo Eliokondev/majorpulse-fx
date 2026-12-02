@@ -1,0 +1,8 @@
+{
+  "gate1": {"exit": 0, "seconds": 30},
+  "gate2": {"exit": 0, "seconds": 3},
+  "gate3": {"exit": 0, "seconds": 11},
+  "gate4": {"exit": 0, "seconds": 5},
+  "gate5": {"exit": 0, "seconds": 15},
+  "gate6": {"exit": 0, "seconds": 58}
+}

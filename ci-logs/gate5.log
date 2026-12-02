@@ -1,0 +1,25 @@
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 415 packages in 6s
+
+> strand-desk-ai@3.0.0 build
+> tsc --noEmit && vite build
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 2151 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mregisterSW.js              [39m[1m[2m    0.13 kB[22m[1m[22m
+[2mdist/[22m[32mindex.html                 [39m[1m[2m    1.21 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[32mmanifest.webmanifest       [39m[1m[2m    1.32 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[35mindex-DYrWpEgX.css  [39m[1m[2m   15.80 kB[22m[1m[22m[2m │ gzip:   3.97 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-B6O_iVch.js   [39m[1m[2m1,411.97 kB[22m[1m[22m[2m │ gzip: 462.05 kB[22m
+[32m✓ built in 4.68s[39m
+
+[36mPWA v0.21.2[39m
+mode      [35mgenerateSW[39m
+precache  [32m6 entries[39m [2m(1396.90 KiB)[22m
+files generated
+  [2mdist/sw.js[22m
+  [2mdist/workbox-e4022e15.js[22m

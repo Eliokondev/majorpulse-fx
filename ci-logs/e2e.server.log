@@ -1,0 +1,46 @@
+INFO:     Started server process [2585]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:32888 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49150 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49158 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48722 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48734 - "GET /api/health HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/yfinance/multi.py:217: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.rename(columns=shared._ISINS, inplace=True)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/yfinance/multi.py:221: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.sort_index(level=0, axis=1, inplace=True)
+INFO:     127.0.0.1:54008 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54020 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54020 - "POST /api/admin/action HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38724 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38734 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40980 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40990 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/scanner HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/signals/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/signals/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/analytics/performance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/research/strands HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/briefings/daily HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/ledger/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/ledger/records?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/candles?symbol=BTC&interval=15m&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/candles?symbol=EURUSD%3DX&interval=1h&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/scanner HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/signals/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/ledger/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /api/stream?limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41440 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2585]

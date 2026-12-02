@@ -1,0 +1,30 @@
+building engine frames and candidates ...
+  32,609 candidates across 25 instruments
+  tier 1:1: simulating ...
+    1:1 fold 0: fit 2622 cal 881 test 1154 -> cut 1.010, selected 0
+    1:1 fold 1: fit 3459 cal 1164 test 1075 -> cut 1.010, selected 0
+    1:1 fold 2: fit 4272 cal 1437 test 1893 -> cut 1.010, selected 0
+    1:1 fold 3: fit 5710 cal 1906 test 3396 -> cut 0.590, selected 134
+    1:1 fold 4: fit 8226 cal 2752 test 3454 -> cut 1.010, selected 0
+  tier 1:1: 123 OOS trades, WR 42.3%, E -0.222R
+  tier 1:1: final model saved, live cut 1.010
+  tier 1:1.5: simulating ...
+    1:1.5 fold 0: fit 2622 cal 881 test 1154 -> cut 0.468, selected 247
+    1:1.5 fold 1: fit 3457 cal 1166 test 1075 -> cut 0.440, selected 88
+    1:1.5 fold 2: fit 4268 cal 1437 test 1893 -> cut 1.010, selected 0
+    1:1.5 fold 3: fit 5709 cal 1906 test 3396 -> cut 0.438, selected 558
+    1:1.5 fold 4: fit 8222 cal 2750 test 3453 -> cut 1.010, selected 0
+  tier 1:1.5: 764 OOS trades, WR 38.7%, E -0.143R
+  tier 1:1.5: final model saved, live cut 1.010
+  tier 1:2: simulating ...
+    1:2 fold 0: fit 2621 cal 881 test 1154 -> cut 0.419, selected 168
+    1:2 fold 1: fit 3456 cal 1164 test 1075 -> cut 0.472, selected 84
+    1:2 fold 2: fit 4265 cal 1437 test 1893 -> cut 0.392, selected 315
+    1:2 fold 3: fit 5707 cal 1906 test 3396 -> cut 0.353, selected 2982
+    1:2 fold 4: fit 8217 cal 2752 test 3452 -> cut 0.338, selected 330
+  tier 1:2: 2955 OOS trades, WR 29.7%, E -0.159R
+  tier 1:2: final model saved, live cut 1.010
+report -> /home/runner/work/majorpulse-fx/majorpulse-fx/strand-desk-ai/VALIDATION_REPORT.md; status -> /home/runner/work/majorpulse-fx/majorpulse-fx/strand-desk-ai/backend/storage/strategy_status.json
+status counts: {'RETIRED': 18, 'EXPERIMENTAL': 6}
+.....                                                                    [100%]
+5 passed in 0.93s

@@ -1,0 +1,178 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/yfinance/multi.py:217: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.rename(columns=shared._ISINS, inplace=True)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/yfinance/multi.py:221: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.sort_index(level=0, axis=1, inplace=True)
+[2026-12-02 21:18:33Z] bootstrap -> /home/runner/work/majorpulse-fx/majorpulse-fx/strand-desk-ai/backend/storage/market.duckdb
+  BTC   15m:     4 bars via hyperliquid
+  BTC    1h:     4 bars via hyperliquid
+  BTC    4h:     4 bars via hyperliquid
+  BTC   funding: 0 hourly rates
+  ETH   15m:     4 bars via hyperliquid
+  ETH    1h:     4 bars via hyperliquid
+  ETH    4h:     4 bars via hyperliquid
+  ETH   funding: 0 hourly rates
+  SOL   15m:     4 bars via hyperliquid
+  SOL    1h:     4 bars via hyperliquid
+  SOL    4h:     4 bars via hyperliquid
+  SOL   funding: 0 hourly rates
+  LTC   15m:     4 bars via hyperliquid
+  LTC    1h:     4 bars via hyperliquid
+  LTC    4h:     4 bars via hyperliquid
+  LTC   funding: 0 hourly rates
+  BNB   15m:     4 bars via hyperliquid
+  BNB    1h:     4 bars via hyperliquid
+  BNB    4h:     4 bars via hyperliquid
+  BNB   funding: 0 hourly rates
+  NEAR  15m:     4 bars via hyperliquid
+  NEAR   1h:     4 bars via hyperliquid
+  NEAR   4h:     4 bars via hyperliquid
+  NEAR  funding: 0 hourly rates
+  UNI   15m:     4 bars via hyperliquid
+  UNI    1h:     4 bars via hyperliquid
+  UNI    4h:     4 bars via hyperliquid
+  UNI   funding: 0 hourly rates
+  DOGE  15m:     4 bars via hyperliquid
+  DOGE   1h:     4 bars via hyperliquid
+  DOGE   4h:     4 bars via hyperliquid
+  DOGE  funding: 0 hourly rates
+  HYPE  15m:     4 bars via hyperliquid
+  HYPE   1h:     4 bars via hyperliquid
+  HYPE   4h:     4 bars via hyperliquid
+  HYPE  funding: 0 hourly rates
+  XRP   15m:     4 bars via hyperliquid
+  XRP    1h:     4 bars via hyperliquid
+  XRP    4h:     4 bars via hyperliquid
+  XRP   funding: 0 hourly rates
+  LINK  15m:     4 bars via hyperliquid
+  LINK   1h:     4 bars via hyperliquid
+  LINK   4h:     4 bars via hyperliquid
+  LINK  funding: 0 hourly rates
+  AVAX  15m:     4 bars via hyperliquid
+  AVAX   1h:     4 bars via hyperliquid
+  AVAX   4h:     4 bars via hyperliquid
+  AVAX  funding: 0 hourly rates
+  EURUSD=X   1h:   119 bars via yahoo-chart
+  EURUSD=X   1d:    19 bars via yahoo-chart
+  GBPUSD=X   1h:   119 bars via yahoo-chart
+  GBPUSD=X   1d:    20 bars via yahoo-chart
+  USDJPY=X   1h:   119 bars via yahoo-chart
+  USDJPY=X   1d:    22 bars via yahoo-chart
+  USDCHF=X   1h:   119 bars via yahoo-chart
+  USDCHF=X   1d:    20 bars via yahoo-chart
+  USDCAD=X   1h:   120 bars via yahoo-chart
+  USDCAD=X   1d:    20 bars via yahoo-chart
+  NZDUSD=X   1h:   120 bars via yahoo-chart
+  NZDUSD=X   1d:    22 bars via yahoo-chart
+  AUDUSD=X   1h:   120 bars via yahoo-chart
+  AUDUSD=X   1d:    21 bars via yahoo-chart
+  GC=F       1h:    80 bars via yahoo-chart
+  GC=F       1d:    21 bars via yahoo-chart
+  ^NDX       1h:    24 bars via yahoo-chart
+  ^NDX       1d:    21 bars via yahoo-chart
+  ^GSPC      1h:    24 bars via yahoo-chart
+  ^GSPC      1d:    21 bars via yahoo-chart
+  ^DJI       1h:    24 bars via yahoo-chart
+  ^DJI       1d:    21 bars via yahoo-chart
+  ^GDAXI     1h:    46 bars via yahoo-chart
+  ^GDAXI     1d:    22 bars via yahoo-chart
+  ^FTSE      1h:    46 bars via yahoo-chart
+  ^FTSE      1d:    22 bars via yahoo-chart
+done in 25.7s
+shape: (75, 6)
+┌──────────┬──────────┬───────┬───────────────┬───────────────┬──────────────┐
+│ symbol   ┆ interval ┆ bars  ┆ first_ts      ┆ last_close_ts ┆ source       │
+│ ---      ┆ ---      ┆ ---   ┆ ---           ┆ ---           ┆ ---          │
+│ str      ┆ str      ┆ i64   ┆ i64           ┆ i64           ┆ str          │
+╞══════════╪══════════╪═══════╪═══════════════╪═══════════════╪══════════════╡
+│ AUDUSD=X ┆ 1d       ┆ 1247  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ AUDUSD=X ┆ 1h       ┆ 12296 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ AUDUSD=X ┆ 4h       ┆ 3161  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ AVAX     ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ AVAX     ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ AVAX     ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ BNB      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ BNB      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ BNB      ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ BTC      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ BTC      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ BTC      ┆ 4h       ┆ 4999  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ DOGE     ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ DOGE     ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ DOGE     ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ ETH      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ ETH      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ ETH      ┆ 4h       ┆ 4999  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ EURUSD=X ┆ 1d       ┆ 1262  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ EURUSD=X ┆ 1h       ┆ 12230 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ EURUSD=X ┆ 4h       ┆ 3152  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ GBPUSD=X ┆ 1d       ┆ 1270  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ GBPUSD=X ┆ 1h       ┆ 12233 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ GBPUSD=X ┆ 4h       ┆ 3152  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ GC=F     ┆ 1d       ┆ 1256  ┆ 1638507600000 ┆ 1796187599999 ┆ yahoo-chart  │
+│ GC=F     ┆ 1h       ┆ 11378 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ GC=F     ┆ 4h       ┆ 3080  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ HYPE     ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ HYPE     ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ HYPE     ┆ 4h       ┆ 4365  ┆ 1733385600000 ┆ 1796241599999 ┆ hyperliquid  │
+│ LINK     ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ LINK     ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ LINK     ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ LTC      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ LTC      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ LTC      ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ NEAR     ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ NEAR     ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ NEAR     ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ NZDUSD=X ┆ 1d       ┆ 1237  ┆ 1638748800000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ NZDUSD=X ┆ 1h       ┆ 12297 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ NZDUSD=X ┆ 4h       ┆ 3161  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ SOL      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ SOL      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ SOL      ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ UNI      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ UNI      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ UNI      ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ USDCAD=X ┆ 1d       ┆ 1264  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ USDCAD=X ┆ 1h       ┆ 12296 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ USDCAD=X ┆ 4h       ┆ 3161  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ USDCHF=X ┆ 1d       ┆ 1263  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ USDCHF=X ┆ 1h       ┆ 12176 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ USDCHF=X ┆ 4h       ┆ 3154  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ USDJPY=X ┆ 1d       ┆ 1228  ┆ 1638489600000 ┆ 1796169599999 ┆ yahoo-chart  │
+│ USDJPY=X ┆ 1h       ┆ 12164 ┆ 1733256000000 ┆ 1796245199999 ┆ yahoo-chart  │
+│ USDJPY=X ┆ 4h       ┆ 3149  ┆ 1733256000000 ┆ 1796241599999 ┆ resampled:1h │
+│ XRP      ┆ 15m      ┆ 5001  ┆ 1791745200000 ┆ 1796246099999 ┆ hyperliquid  │
+│ XRP      ┆ 1h       ┆ 5000  ┆ 1778245200000 ┆ 1796245199999 ┆ hyperliquid  │
+│ XRP      ┆ 4h       ┆ 4998  ┆ 1724256000000 ┆ 1796241599999 ┆ hyperliquid  │
+│ ^DJI     ┆ 1d       ┆ 1253  ┆ 1638541800000 ┆ 1796221799999 ┆ yahoo-chart  │
+│ ^DJI     ┆ 1h       ┆ 3457  ┆ 1733257800000 ┆ 1796243399999 ┆ yahoo-chart  │
+│ ^DJI     ┆ 4h       ┆ 1158  ┆ 1733256000000 ┆ 1796243399999 ┆ resampled:1h │
+│ ^FTSE    ┆ 1d       ┆ 1260  ┆ 1638518400000 ┆ 1796198399999 ┆ yahoo-chart  │
+│ ^FTSE    ┆ 1h       ┆ 4495  ┆ 1733299200000 ┆ 1796232599999 ┆ yahoo-chart  │
+│ ^FTSE    ┆ 4h       ┆ 1499  ┆ 1733299200000 ┆ 1796232599999 ┆ resampled:1h │
+│ ^GDAXI   ┆ 1d       ┆ 1273  ┆ 1638518400000 ┆ 1796198399999 ┆ yahoo-chart  │
+│ ^GDAXI   ┆ 1h       ┆ 4508  ┆ 1733299200000 ┆ 1796232599999 ┆ yahoo-chart  │
+│ ^GDAXI   ┆ 4h       ┆ 1504  ┆ 1733299200000 ┆ 1796232599999 ┆ resampled:1h │
+│ ^GSPC    ┆ 1d       ┆ 1253  ┆ 1638541800000 ┆ 1796221799999 ┆ yahoo-chart  │
+│ ^GSPC    ┆ 1h       ┆ 3458  ┆ 1733257800000 ┆ 1796243399999 ┆ yahoo-chart  │
+│ ^GSPC    ┆ 4h       ┆ 1158  ┆ 1733256000000 ┆ 1796243399999 ┆ resampled:1h │
+│ ^NDX     ┆ 1d       ┆ 1253  ┆ 1638541800000 ┆ 1796221799999 ┆ yahoo-chart  │
+│ ^NDX     ┆ 1h       ┆ 3457  ┆ 1733257800000 ┆ 1796243399999 ┆ yahoo-chart  │
+│ ^NDX     ┆ 4h       ┆ 1158  ┆ 1733256000000 ┆ 1796243399999 ┆ resampled:1h │
+└──────────┴──────────┴───────┴───────────────┴───────────────┴──────────────┘
+Below 1,500 bars (source history limit):
+shape: (4, 3)
+┌────────┬──────────┬──────┐
+│ symbol ┆ interval ┆ n    │
+│ ---    ┆ ---      ┆ ---  │
+│ str    ┆ str      ┆ i64  │
+╞════════╪══════════╪══════╡
+│ ^NDX   ┆ 4h       ┆ 1158 │
+│ ^FTSE  ┆ 4h       ┆ 1499 │
+│ ^DJI   ┆ 4h       ┆ 1158 │
+│ ^GSPC  ┆ 4h       ┆ 1158 │
+└────────┴──────────┴──────┘
+..........                                                               [100%]
+10 passed in 1.80s

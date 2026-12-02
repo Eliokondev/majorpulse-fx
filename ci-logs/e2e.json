@@ -1,0 +1,132 @@
+{
+ "started": "2026-12-02T21:19:37Z",
+ "checks": {
+  "/api/health": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 4655
+  },
+  "/api/scanner": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 85147
+  },
+  "/api/signals/active": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 110
+  },
+  "/api/signals/history": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 24
+  },
+  "/api/analytics/performance": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 98202
+  },
+  "/api/research/strands": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 22370
+  },
+  "/api/briefings/daily": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 16
+  },
+  "/api/ledger/verify": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 152
+  },
+  "/api/ledger/records?limit=50": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 1923
+  },
+  "/api/candles?symbol=BTC&interval=15m&limit=100": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 9935
+  },
+  "/api/candles?symbol=EURUSD%3DX&interval=1h&limit=100": {
+   "status": 200,
+   "schema_ok": true,
+   "bytes": 13682
+  },
+  "/api/stream": {
+   "status": 200,
+   "hello": true
+  },
+  "pwa": {
+   "index": 200,
+   "manifest": 200,
+   "sw": 200,
+   "manifest_name": "STRAND DESK AI"
+  }
+ },
+ "ok": true,
+ "scan_job": {
+  "id": "scan",
+  "next_run": "2026-12-02 21:24:41 UTC",
+  "last_run": "2026-12-02 21:20:09 UTC",
+  "last_duration_s": 22.24,
+  "last_error": null,
+  "runs": 2
+ },
+ "feeds": {
+  "FRESH": 20,
+  "MARKET_CLOSED": 5
+ },
+ "stale": [],
+ "scanner": {
+  "rows": 25,
+  "priced": 25,
+  "regimes": {
+   "BTC": "VOLATILITY_COMPRESSION",
+   "ETH": "VOLATILITY_COMPRESSION",
+   "SOL": "VOLATILITY_COMPRESSION",
+   "LTC": "RANGE_BOUND",
+   "BNB": "VOLATILITY_COMPRESSION",
+   "NEAR": "DISORDERLY_SHOCK",
+   "UNI": "RANGE_BOUND",
+   "DOGE": "VOLATILITY_COMPRESSION",
+   "HYPE": "RANGE_BOUND",
+   "XRP": "VOLATILITY_COMPRESSION",
+   "LINK": "VOLATILITY_COMPRESSION",
+   "AVAX": "VOLATILITY_COMPRESSION",
+   "EURUSD=X": "STRONG_TREND_BEAR",
+   "GBPUSD=X": "VOLATILITY_COMPRESSION",
+   "USDJPY=X": "RANGE_BOUND",
+   "USDCHF=X": "STRONG_TREND_BULL",
+   "USDCAD=X": "STRONG_TREND_BEAR",
+   "NZDUSD=X": "VOLATILITY_COMPRESSION",
+   "AUDUSD=X": "RANGE_BOUND",
+   "GC=F": "STRONG_TREND_BULL",
+   "^NDX": "STRONG_TREND_BULL",
+   "^GSPC": "STRONG_TREND_BULL",
+   "^DJI": "STRONG_TREND_BULL",
+   "^GDAXI": "STRONG_TREND_BULL",
+   "^FTSE": "STRONG_TREND_BULL"
+  },
+  "candidates": 0,
+  "duration_s": 22.24
+ },
+ "signals": {
+  "qualified": 0,
+  "shadow": 0,
+  "message": "NO QUALIFIED TRADE \u2014 MARKET CONDITIONS DO NOT SATISFY REQUIRED EDGE"
+ },
+ "ledger": {
+  "ok": true,
+  "length": 3,
+  "first_bad_seq": null,
+  "problem": null,
+  "head_hash": "2cb24c90aaee7cc87c0777865d251a0238e9edb92a6ce04044b0138a29e3b53a",
+  "checked_ms": 0
+ },
+ "server_tracebacks": 0,
+ "finished": "2026-12-02T21:20:35Z"
+}
