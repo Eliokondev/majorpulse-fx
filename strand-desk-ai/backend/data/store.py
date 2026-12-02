@@ -66,15 +66,20 @@ class MarketStore:
             self.con.close()
 
     def execute(self, sql: str, params: list | None = None):
+        """Execute on a fresh cursor. DuckDB connections are not safe to share across threads,
+        but each cursor is independent, so callers may fetch from the result outside the lock."""
         with self._lock:
-            return self.con.execute(sql, params or [])
+            cur = self.con.cursor()
+            return cur.execute(sql, params or [])
 
     def query_pl(self, sql: str, params: list | None = None) -> pl.DataFrame:
         """Run a query and return a Polars frame (row transfer; the pinned stack has no pyarrow)."""
         with self._lock:
-            cur = self.con.execute(sql, params or [])
-            names = [d[0] for d in cur.description]
-            rows = cur.fetchall()
+            cur = self.con.cursor()
+        cur.execute(sql, params or [])
+        names = [d[0] for d in cur.description]
+        rows = cur.fetchall()
+        cur.close()
         if not rows:
             return pl.DataFrame({n: [] for n in names})
         return pl.DataFrame(rows, schema=names, orient="row", infer_schema_length=None)

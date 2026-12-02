@@ -1,0 +1,9 @@
+{
+  "name": "strand-desk-desktop",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Native desktop window for STRAND DESK AI (no compilation step)",
+  "main": "main.cjs",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^33.2.1" }
+}

@@ -1,0 +1,25 @@
+# docker compose up  ->  http://localhost:8000
+services:
+  pwa:
+    image: node:22-alpine
+    working_dir: /app/frontend
+    volumes: [".:/app"]
+    command: sh -c "npm install --no-audit --no-fund && npm run build"
+  desk:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes: [".:/app"]
+    ports: ["8000:8000"]
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - STRAND_ADMIN_TOKEN=${STRAND_ADMIN_TOKEN:-}
+    depends_on:
+      pwa:
+        condition: service_completed_successfully
+    command: >
+      sh -c "pip install --only-binary :all: -r backend/requirements.txt &&
+             (test -f backend/storage/market.duckdb || python -m backend.data.store --bootstrap) &&
+             (test -f backend/storage/strategy_status.json || python -m backend.validation.run_audit) &&
+             uvicorn backend.api.main:app --host 0.0.0.0 --port 8000"
+    restart: unless-stopped

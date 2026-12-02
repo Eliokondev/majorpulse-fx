@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #090d16; }
+body { -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #1d2740; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+code { font-family: "JetBrains Mono", Menlo, monospace; font-size: 0.92em; color: #cbd5e1; }
