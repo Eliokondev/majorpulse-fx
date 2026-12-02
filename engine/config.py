@@ -113,7 +113,7 @@ ADX_TREND_UNLOCK = 25.0
 # ---- Validation gates (spec) -------------------------------------------------
 @dataclass(frozen=True)
 class ValidationConfig:
-    history_months: int = 18
+    history_months: int = 36
     train_months: int = 9
     test_months: int = 3
     step_months: int = 3          # non-overlapping OOS windows
