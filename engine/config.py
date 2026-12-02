@@ -93,10 +93,14 @@ NEWS_BLOCK_BEFORE_MIN = 30
 NEWS_BLOCK_AFTER_MIN = 15
 STRENGTH_SPREAD_MIN = 40.0
 STRENGTH_EXTREME = 75.0
+STRENGTH_SPREAD_SOFT = 15.0     # "bought currency clearly stronger" (soft mode)
+STRENGTH_EXTREME_SOFT = 45.0    # soft over-extension for mean reversion
 MAX_SIGNALS_PER_CURRENCY = 2
 
 # ---- R:R resolver -----------------------------------------------------------
 TP_BARRIER_BUFFER_PIPS = 1.5
+# Fractal order for "major" swings used as opposing barriers (bars each side).
+SWING_ORDER = {"H1": 3, "H4": 2}
 RR_REJECT_BELOW = 1.20
 RR_TIERS = {  # strategy -> ordered tiers it may use (spec)
     "A": [1.5, 2.0],
@@ -127,16 +131,18 @@ VALIDATION = ValidationConfig()
 
 # ---- Strategy defaults + walk-forward parameter grids -----------------------
 STRATEGY_DEFAULTS = {
-    "A": dict(mss_lookback=6, mss_window=8, fill_window=8, displacement_atr=0.8),
-    "B": dict(adx_min=25.0, sl_atr=1.5, rsi_lo=40.0, rsi_hi=50.0, pin_ratio=1.5),
+    "A": dict(mss_lookback=6, mss_window=8, fill_window=8, displacement_atr=0.8, strength_mode="spec"),
+    "B": dict(adx_min=25.0, sl_atr=1.5, rsi_lo=40.0, rsi_hi=50.0, pin_ratio=1.5, strength_mode="spec",
+              trigger="spec", rsi_window=1),
     "C": dict(adx_max=20.0, bb_dev=2.2, rsi_ob=72.0, rsi_os=28.0, sl_atr=1.2,
-              require_divergence=True, require_sr=True, require_strength_extreme=True),
+              require_divergence=True, require_sr=True, strength_mode="spec"),
 }
 # Spec values are always in the grid; the walk-forward picks per fold on TRAIN data only.
 PARAM_GRID = {
-    "A": [dict(displacement_atr=d, mss_lookback=l) for d in (0.6, 0.8, 1.0) for l in (4, 6)],
-    "B": [dict(sl_atr=s, adx_min=a) for s in (1.0, 1.5) for a in (25.0, 28.0)],
-    "C": [dict(sl_atr=s, bb_dev=b) for s in (0.6, 1.2) for b in (2.0, 2.2)],
+    "A": [dict(displacement_atr=d, strength_mode=m) for m in ("spec", "soft", "off") for d in (0.6, 0.8)],
+    "B": [dict(strength_mode=m, rsi_window=w, sl_atr=s) for m in ("spec", "soft") for w in (1, 4) for s in (1.0, 1.5)],
+    "C": [dict(require_divergence=dv, require_sr=sr, sl_atr=s) for dv in (True, False) for sr in (True, False)
+          for s in (1.2, 0.6)],
 }
 
 TIMEFRAMES = {"M15": "15min", "H1": "1h", "H4": "4h"}

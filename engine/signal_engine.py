@@ -169,7 +169,7 @@ _SWING_CACHE: dict = {}
 def _swings_cache(pair: str, tf: str, frame: pd.DataFrame) -> pd.DataFrame:
     key = (pair, tf, len(frame), frame.index[-1] if len(frame) else None)
     if key not in _SWING_CACHE:
-        _SWING_CACHE[key] = I.swing_points(frame, 2)
+        _SWING_CACHE[key] = I.swing_points(frame, C.SWING_ORDER[tf])
     return _SWING_CACHE[key]
 
 
@@ -230,6 +230,19 @@ def _session_ok(pair: str, strategy: str, session: str | None, allow_tokyo: bool
     return True
 
 
+def _strength_ok(row_or_frame, direction: int, mode: str, kind: str = "trend"):
+    """mode: 'spec' (Top-3/Bottom-3 + spread>=40, or |spread|>75 for MR),
+    'soft' (spread >= 15 aligned, or |spread|>45 for MR), 'off'."""
+    if mode == "off":
+        return True if not isinstance(row_or_frame, pd.DataFrame) else pd.Series(True, index=row_or_frame.index)
+    side = "long" if direction > 0 else "short"
+    if kind == "trend":
+        col = f"trend_{side}_ok" if mode == "spec" else f"soft_{side}_ok"
+    else:
+        col = f"mr_{side}_ok" if mode == "spec" else f"mr_soft_{side}_ok"
+    return row_or_frame[col]
+
+
 def strategy_a(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
     meta = C.PAIRS[pair]
     out: list[Setup] = []
@@ -272,8 +285,8 @@ def strategy_a(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
                     break
                 top, bot, k = fvg
                 row = feats.iloc[k]
-                ok = (row["trend_short_ok"] and row["route_short_ok"]) if direction < 0 else \
-                     (row["trend_long_ok"] and row["route_long_ok"])
+                ok = bool(_strength_ok(row, direction, p["strength_mode"])) and \
+                     bool(row["route_short_ok" if direction < 0 else "route_long_ok"])
                 if not ok:
                     break
                 entry = (top + bot) / 2
@@ -309,10 +322,19 @@ def strategy_b(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
     rsi_bull = r1.between(p["rsi_lo"], p["rsi_hi"])
     rsi_bear = r1.between(100 - p["rsi_hi"], 100 - p["rsi_lo"])
     pat = I.candle_patterns(f, p["pin_ratio"])
-    trig_bull = (pat["bull_engulf"] | pat["bull_pin"]) & (f["close"] > f["ema20"])
-    trig_bear = (pat["bear_engulf"] | pat["bear_pin"]) & (f["close"] < f["ema20"])
-    long_sig = trend_bull & zone_bull & rsi_bull & trig_bull & f["trend_long_ok"] & f["route_long_ok"]
-    short_sig = trend_bear & zone_bear & rsi_bear & trig_bear & f["trend_short_ok"] & f["route_short_ok"]
+    if p["trigger"] == "spec":
+        trig_bull = (pat["bull_engulf"] | pat["bull_pin"]) & (f["close"] > f["ema20"])
+        trig_bear = (pat["bear_engulf"] | pat["bear_pin"]) & (f["close"] < f["ema20"])
+    else:  # "close": any decisive candle reclaiming the 20 EMA (body >= 50% of range)
+        rng_ = (f["high"] - f["low"]).replace(0, np.nan)
+        trig_bull = (f["close"] > f["open"]) & ((f["close"] - f["open"]) / rng_ >= 0.5) & (f["close"] > f["ema20"])
+        trig_bear = (f["close"] < f["open"]) & ((f["open"] - f["close"]) / rng_ >= 0.5) & (f["close"] < f["ema20"])
+    if p["rsi_window"] > 1:
+        rmin, rmax = f["rsi"].shift(1).rolling(p["rsi_window"]).min(), f["rsi"].shift(1).rolling(p["rsi_window"]).max()
+        rsi_bull = rmin.between(p["rsi_lo"], p["rsi_hi"])
+        rsi_bear = rmax.between(100 - p["rsi_hi"], 100 - p["rsi_lo"])
+    long_sig = trend_bull & zone_bull & rsi_bull & trig_bull & _strength_ok(f, 1, p["strength_mode"]) & f["route_long_ok"]
+    short_sig = trend_bear & zone_bear & rsi_bear & trig_bear & _strength_ok(f, -1, p["strength_mode"]) & f["route_short_ok"]
     used = set()
     for direction, sig in ((+1, long_sig), (-1, short_sig)):
         for i in np.flatnonzero(sig.to_numpy()):
@@ -361,9 +383,8 @@ def strategy_c(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
     back_in_long = f["close"] > lo
     short_sig = regime & pierce_up & back_in_short & f["route_short_ok"]
     long_sig = regime & pierce_dn & back_in_long & f["route_long_ok"]
-    if p["require_strength_extreme"]:
-        short_sig &= f["mr_short_ok"]
-        long_sig &= f["mr_long_ok"]
+    short_sig &= _strength_ok(f, -1, p["strength_mode"], "mr")
+    long_sig &= _strength_ok(f, 1, p["strength_mode"], "mr")
     used = set()
     for direction, sig in ((+1, long_sig), (-1, short_sig)):
         for i in np.flatnonzero(sig.fillna(False).to_numpy()):
@@ -441,7 +462,8 @@ def walk_trade(setup: Setup | dict, bars: pd.DataFrame) -> dict:
             if ts >= fill_deadline or ts >= expiry:
                 return dict(status="CANCELLED", r=0.0, exit=None, exit_time=ts.isoformat(), fill_time=None)
             # Setup ran to target without us: cancel the limit.
-            if (b["low"] <= tp if d > 0 else b["high"] >= tp) and not (b["low"] <= entry <= b["high"]):
+            ran_to_target = (b["high"] >= tp) if d > 0 else (b["low"] <= tp)
+            if ran_to_target and not (b["low"] <= entry <= b["high"]):
                 return dict(status="CANCELLED", r=0.0, exit=None, exit_time=ts.isoformat(), fill_time=None)
             if b["low"] <= entry <= b["high"] or (d > 0 and b["high"] < entry) or (d < 0 and b["low"] > entry):
                 filled, fill_time = True, ts

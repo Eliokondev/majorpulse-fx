@@ -69,9 +69,15 @@ def strength_gates(pair: str, strength: pd.DataFrame, m15_index: pd.DatetimeInde
         # Mean reversion fades an over-extended pair: short when base is far stronger.
         "mr_short_ok": spread > C.STRENGTH_EXTREME,
         "mr_long_ok": spread < -C.STRENGTH_EXTREME,
+        # Softer variants the walk-forward may select (chosen on TRAIN data only).
+        "soft_long_ok": spread >= C.STRENGTH_SPREAD_SOFT,
+        "soft_short_ok": -spread >= C.STRENGTH_SPREAD_SOFT,
+        "mr_soft_short_ok": spread > C.STRENGTH_EXTREME_SOFT,
+        "mr_soft_long_ok": spread < -C.STRENGTH_EXTREME_SOFT,
     })
     out = I.align_htf(h1, m15_index, 60)
-    for col in ("trend_long_ok", "trend_short_ok", "mr_short_ok", "mr_long_ok"):
+    for col in ("trend_long_ok", "trend_short_ok", "mr_short_ok", "mr_long_ok", "soft_long_ok",
+                "soft_short_ok", "mr_soft_short_ok", "mr_soft_long_ok"):
         out[col] = out[col].fillna(False).astype(bool)
     return out
 
