@@ -1,0 +1,19 @@
+name: Export History (diagnostics)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: dukascopy-m15-none
+          restore-keys: dukascopy-m15-
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-m15
+          path: .cache
+          retention-days: 3
