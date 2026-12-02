@@ -14,6 +14,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import os
+import tempfile
+
 import duckdb
 import polars as pl
 
@@ -67,8 +70,26 @@ class MarketStore:
             return self.con.execute(sql, params or [])
 
     def query_pl(self, sql: str, params: list | None = None) -> pl.DataFrame:
+        """Run a query and return a Polars frame (row transfer; the pinned stack has no pyarrow)."""
         with self._lock:
-            return self.con.execute(sql, params or []).pl()
+            cur = self.con.execute(sql, params or [])
+            names = [d[0] for d in cur.description]
+            rows = cur.fetchall()
+        if not rows:
+            return pl.DataFrame({n: [] for n in names})
+        return pl.DataFrame(rows, schema=names, orient="row", infer_schema_length=None)
+
+    def insert_frame(self, table: str, frame: pl.DataFrame, select_sql: str, replace: bool = False) -> None:
+        """Bulk insert a Polars frame through a temporary Parquet file (no pyarrow needed)."""
+        fd, path = tempfile.mkstemp(suffix=".parquet", dir=str(self.path.parent))
+        os.close(fd)
+        try:
+            frame.write_parquet(path)
+            verb = "INSERT OR REPLACE" if replace else "INSERT"
+            with self._lock:
+                self.con.execute(f"{verb} INTO {table} SELECT {select_sql} FROM read_parquet(?)", [path])
+        finally:
+            os.unlink(path)
 
     # ------------------------------------------------------------ writes
     def upsert_candles(self, symbol: str, interval: str, df: pl.DataFrame, source: str) -> int:
@@ -76,21 +97,14 @@ class MarketStore:
             return 0
         frame = df.select("ts", "close_ts", "open", "high", "low", "close", "volume").with_columns(
             pl.lit(symbol).alias("symbol"), pl.lit(interval).alias("interval"), pl.lit(source).alias("source"))
-        with self._lock:
-            self.con.register("_incoming", frame.to_arrow())
-            self.con.execute("""INSERT OR REPLACE INTO candles
-                SELECT symbol, interval, ts, close_ts, open, high, low, close, volume, source FROM _incoming""")
-            self.con.unregister("_incoming")
+        self.insert_frame("candles", frame, "symbol, interval, ts, close_ts, open, high, low, close, volume, source", replace=True)
         return frame.height
 
     def upsert_funding(self, symbol: str, df: pl.DataFrame) -> int:
         if df.height == 0:
             return 0
         frame = df.with_columns(pl.lit(symbol).alias("symbol"))
-        with self._lock:
-            self.con.register("_f", frame.to_arrow())
-            self.con.execute("INSERT OR REPLACE INTO funding SELECT symbol, ts, rate, premium FROM _f")
-            self.con.unregister("_f")
+        self.insert_frame("funding", frame, "symbol, ts, rate, premium", replace=True)
         return frame.height
 
     def insert_ctx(self, symbol: str, ctx: dict) -> None:
