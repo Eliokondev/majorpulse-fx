@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install backend
-        run: pip install --only-binary=:all: -r backend/requirements.txt
+        run: pip install --only-binary ":all:" -r backend/requirements.txt
       - name: Restore previous store from strand-data
         run: |
           if git ls-remote --exit-code origin strand-data >/dev/null 2>&1; then
