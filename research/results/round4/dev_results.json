@@ -1,0 +1,1435 @@
+{
+ "mode": "dev",
+ "generated_at": "2026-12-02T17:25:25.458677+00:00",
+ "data_range": [
+  "2019-01-01T22:00:00+00:00",
+  "2026-12-02T10:30:00+00:00"
+ ],
+ "period": [
+  "2020-01-01T00:00:00+00:00",
+  "2025-12-01T00:00:00+00:00"
+ ],
+ "n_hypotheses": 5,
+ "alpha": 0.01,
+ "variants": {
+  "CRT1": {
+   "stats": {
+    "trades": 15810,
+    "win_rate": 0.3185,
+    "decided_win_rate": 0.3594,
+    "breakevens": 1799,
+    "profit_factor": 0.573,
+    "expectancy_r": -0.2827,
+    "total_r": -4469.436
+   },
+   "p_value": 1.0,
+   "alpha": 0.01,
+   "mc_blocks": [
+    {
+     "start": "2020-01-02",
+     "trades": 2149,
+     "dd_p95": 99.84,
+     "dd_p50": 99.83
+    },
+    {
+     "start": "2021-01-02",
+     "trades": 2119,
+     "dd_p95": 99.91,
+     "dd_p50": 99.9
+    },
+    {
+     "start": "2022-01-02",
+     "trades": 2254,
+     "dd_p95": 99.77,
+     "dd_p50": 99.75
+    },
+    {
+     "start": "2023-01-02",
+     "trades": 2153,
+     "dd_p95": 99.67,
+     "dd_p50": 99.65
+    },
+    {
+     "start": "2024-01-02",
+     "trades": 2095,
+     "dd_p95": 99.76,
+     "dd_p50": 99.75
+    },
+    {
+     "start": "2025-01-02",
+     "trades": 2058,
+     "dd_p95": 99.68,
+     "dd_p50": 99.66
+    }
+   ],
+   "portfolio": {
+    "trades": 12828,
+    "win_rate": 0.3149,
+    "decided_win_rate": 0.3149,
+    "breakevens": 0,
+    "profit_factor": 0.554,
+    "expectancy_r": -0.2979,
+    "total_r": -3820.976
+   },
+   "trades_per_day": 10.3,
+   "by_pair": {
+    "AUDCAD": {
+     "trades": 745,
+     "win_rate": 0.2765,
+     "decided_win_rate": 0.3056,
+     "breakevens": 71,
+     "profit_factor": 0.419,
+     "expectancy_r": -0.4513,
+     "total_r": -336.194
+    },
+    "AUDJPY": {
+     "trades": 793,
+     "win_rate": 0.2938,
+     "decided_win_rate": 0.3392,
+     "breakevens": 106,
+     "profit_factor": 0.56,
+     "expectancy_r": -0.2944,
+     "total_r": -233.494
+    },
+    "AUDNZD": {
+     "trades": 735,
+     "win_rate": 0.2694,
+     "decided_win_rate": 0.3113,
+     "breakevens": 99,
+     "profit_factor": 0.364,
+     "expectancy_r": -0.4978,
+     "total_r": -365.915
+    },
+    "AUDUSD": {
+     "trades": 719,
+     "win_rate": 0.3394,
+     "decided_win_rate": 0.3708,
+     "breakevens": 61,
+     "profit_factor": 0.662,
+     "expectancy_r": -0.2217,
+     "total_r": -159.415
+    },
+    "CADJPY": {
+     "trades": 774,
+     "win_rate": 0.332,
+     "decided_win_rate": 0.3682,
+     "breakevens": 76,
+     "profit_factor": 0.569,
+     "expectancy_r": -0.2912,
+     "total_r": -225.386
+    },
+    "CHFJPY": {
+     "trades": 777,
+     "win_rate": 0.3037,
+     "decided_win_rate": 0.3465,
+     "breakevens": 96,
+     "profit_factor": 0.532,
+     "expectancy_r": -0.3154,
+     "total_r": -245.097
+    },
+    "EURAUD": {
+     "trades": 765,
+     "win_rate": 0.2954,
+     "decided_win_rate": 0.3348,
+     "breakevens": 90,
+     "profit_factor": 0.545,
+     "expectancy_r": -0.3052,
+     "total_r": -233.475
+    },
+    "EURCAD": {
+     "trades": 717,
+     "win_rate": 0.3389,
+     "decided_win_rate": 0.3882,
+     "breakevens": 91,
+     "profit_factor": 0.578,
+     "expectancy_r": -0.2727,
+     "total_r": -195.56
+    },
+    "EURCHF": {
+     "trades": 564,
+     "win_rate": 0.3209,
+     "decided_win_rate": 0.3556,
+     "breakevens": 55,
+     "profit_factor": 0.467,
+     "expectancy_r": -0.3666,
+     "total_r": -206.79
+    },
+    "EURGBP": {
+     "trades": 516,
+     "win_rate": 0.3101,
+     "decided_win_rate": 0.3383,
+     "breakevens": 43,
+     "profit_factor": 0.433,
+     "expectancy_r": -0.3941,
+     "total_r": -203.348
+    },
+    "EURJPY": {
+     "trades": 784,
+     "win_rate": 0.324,
+     "decided_win_rate": 0.3665,
+     "breakevens": 91,
+     "profit_factor": 0.653,
+     "expectancy_r": -0.216,
+     "total_r": -169.34
+    },
+    "EURUSD": {
+     "trades": 640,
+     "win_rate": 0.3156,
+     "decided_win_rate": 0.3563,
+     "breakevens": 73,
+     "profit_factor": 0.604,
+     "expectancy_r": -0.2451,
+     "total_r": -156.843
+    },
+    "GBPAUD": {
+     "trades": 785,
+     "win_rate": 0.349,
+     "decided_win_rate": 0.3937,
+     "breakevens": 89,
+     "profit_factor": 0.704,
+     "expectancy_r": -0.1835,
+     "total_r": -144.066
+    },
+    "GBPCAD": {
+     "trades": 767,
+     "win_rate": 0.3377,
+     "decided_win_rate": 0.3826,
+     "breakevens": 90,
+     "profit_factor": 0.579,
+     "expectancy_r": -0.2728,
+     "total_r": -209.236
+    },
+    "GBPCHF": {
+     "trades": 687,
+     "win_rate": 0.2737,
+     "decided_win_rate": 0.3128,
+     "breakevens": 86,
+     "profit_factor": 0.4,
+     "expectancy_r": -0.4489,
+     "total_r": -308.378
+    },
+    "GBPJPY": {
+     "trades": 787,
+     "win_rate": 0.3304,
+     "decided_win_rate": 0.372,
+     "breakevens": 88,
+     "profit_factor": 0.692,
+     "expectancy_r": -0.1899,
+     "total_r": -149.449
+    },
+    "GBPUSD": {
+     "trades": 669,
+     "win_rate": 0.3662,
+     "decided_win_rate": 0.416,
+     "breakevens": 80,
+     "profit_factor": 0.829,
+     "expectancy_r": -0.0951,
+     "total_r": -63.609
+    },
+    "NZDJPY": {
+     "trades": 765,
+     "win_rate": 0.3085,
+     "decided_win_rate": 0.3455,
+     "breakevens": 82,
+     "profit_factor": 0.539,
+     "expectancy_r": -0.3249,
+     "total_r": -248.582
+    },
+    "NZDUSD": {
+     "trades": 732,
+     "win_rate": 0.3115,
+     "decided_win_rate": 0.3486,
+     "breakevens": 78,
+     "profit_factor": 0.572,
+     "expectancy_r": -0.2919,
+     "total_r": -213.657
+    },
+    "USDCAD": {
+     "trades": 683,
+     "win_rate": 0.3221,
+     "decided_win_rate": 0.3654,
+     "breakevens": 81,
+     "profit_factor": 0.602,
+     "expectancy_r": -0.2529,
+     "total_r": -172.744
+    },
+    "USDCHF": {
+     "trades": 672,
+     "win_rate": 0.3304,
+     "decided_win_rate": 0.3706,
+     "breakevens": 73,
+     "profit_factor": 0.604,
+     "expectancy_r": -0.25,
+     "total_r": -168.023
+    },
+    "USDJPY": {
+     "trades": 734,
+     "win_rate": 0.3583,
+     "decided_win_rate": 0.4148,
+     "breakevens": 100,
+     "profit_factor": 0.847,
+     "expectancy_r": -0.0829,
+     "total_r": -60.837
+    }
+   },
+   "g10": {
+    "trades": 6936,
+    "win_rate": 0.3313,
+    "decided_win_rate": 0.3726,
+    "breakevens": 768,
+    "profit_factor": 0.65,
+    "expectancy_r": -0.2188,
+    "total_r": -1517.264
+   },
+   "crosses": {
+    "trades": 8874,
+    "win_rate": 0.3084,
+    "decided_win_rate": 0.349,
+    "breakevens": 1031,
+    "profit_factor": 0.519,
+    "expectancy_r": -0.3327,
+    "total_r": -2952.172
+   },
+   "by_year": {
+    "2020": {
+     "trades": 2677,
+     "win_rate": 0.3157,
+     "decided_win_rate": 0.354,
+     "breakevens": 290,
+     "profit_factor": 0.559,
+     "expectancy_r": -0.294,
+     "total_r": -787.014
+    },
+    "2021": {
+     "trades": 2560,
+     "win_rate": 0.3121,
+     "decided_win_rate": 0.3489,
+     "breakevens": 270,
+     "profit_factor": 0.509,
+     "expectancy_r": -0.3433,
+     "total_r": -878.72
+    },
+    "2022": {
+     "trades": 2815,
+     "win_rate": 0.3176,
+     "decided_win_rate": 0.3586,
+     "breakevens": 322,
+     "profit_factor": 0.603,
+     "expectancy_r": -0.2544,
+     "total_r": -716.252
+    },
+    "2023": {
+     "trades": 2658,
+     "win_rate": 0.3183,
+     "decided_win_rate": 0.362,
+     "breakevens": 321,
+     "profit_factor": 0.602,
+     "expectancy_r": -0.2588,
+     "total_r": -687.963
+    },
+    "2024": {
+     "trades": 2580,
+     "win_rate": 0.3341,
+     "decided_win_rate": 0.3767,
+     "breakevens": 292,
+     "profit_factor": 0.589,
+     "expectancy_r": -0.2706,
+     "total_r": -698.27
+    },
+    "2025": {
+     "trades": 2520,
+     "win_rate": 0.3131,
+     "decided_win_rate": 0.356,
+     "breakevens": 304,
+     "profit_factor": 0.577,
+     "expectancy_r": -0.2783,
+     "total_r": -701.217
+    }
+   },
+   "checks": {
+    "trades": true,
+    "decided_wr": false,
+    "pf": false,
+    "significance": false
+   },
+   "pass": false
+  },
+  "CRT2": {
+   "stats": {
+    "trades": 934,
+    "win_rate": 0.3458,
+    "decided_win_rate": 0.376,
+    "breakevens": 75,
+    "profit_factor": 0.646,
+    "expectancy_r": -0.1918,
+    "total_r": -179.129
+   },
+   "p_value": 1.0,
+   "alpha": 0.01,
+   "mc_blocks": [
+    {
+     "start": "2020-01-01",
+     "trades": 158,
+     "dd_p95": 36.74,
+     "dd_p50": 33.38
+    },
+    {
+     "start": "2021-01-01",
+     "trades": 147,
+     "dd_p95": 28.97,
+     "dd_p50": 25.11
+    },
+    {
+     "start": "2022-01-01",
+     "trades": 174,
+     "dd_p95": 36.28,
+     "dd_p50": 32.72
+    },
+    {
+     "start": "2023-01-01",
+     "trades": 137,
+     "dd_p95": 30.53,
+     "dd_p50": 27.04
+    },
+    {
+     "start": "2024-01-01",
+     "trades": 149,
+     "dd_p95": 29.22,
+     "dd_p50": 25.0
+    },
+    {
+     "start": "2025-01-01",
+     "trades": 148,
+     "dd_p95": 24.52,
+     "dd_p50": 19.34
+    }
+   ],
+   "portfolio": {
+    "trades": 913,
+    "win_rate": 0.3483,
+    "decided_win_rate": 0.3483,
+    "breakevens": 0,
+    "profit_factor": 0.652,
+    "expectancy_r": -0.1876,
+    "total_r": -171.257
+   },
+   "trades_per_day": 0.61,
+   "by_pair": {
+    "AUDCAD": {
+     "trades": 67,
+     "win_rate": 0.2687,
+     "decided_win_rate": 0.2951,
+     "breakevens": 6,
+     "profit_factor": 0.443,
+     "expectancy_r": -0.33,
+     "total_r": -22.11
+    },
+    "AUDJPY": {
+     "trades": 40,
+     "win_rate": 0.4,
+     "decided_win_rate": 0.4103,
+     "breakevens": 1,
+     "profit_factor": 0.579,
+     "expectancy_r": -0.2364,
+     "total_r": -9.457
+    },
+    "AUDNZD": {
+     "trades": 42,
+     "win_rate": 0.3333,
+     "decided_win_rate": 0.3684,
+     "breakevens": 4,
+     "profit_factor": 0.609,
+     "expectancy_r": -0.2584,
+     "total_r": -10.853
+    },
+    "AUDUSD": {
+     "trades": 49,
+     "win_rate": 0.4286,
+     "decided_win_rate": 0.4773,
+     "breakevens": 5,
+     "profit_factor": 0.705,
+     "expectancy_r": -0.1373,
+     "total_r": -6.729
+    },
+    "CADJPY": {
+     "trades": 38,
+     "win_rate": 0.3684,
+     "decided_win_rate": 0.4,
+     "breakevens": 3,
+     "profit_factor": 0.682,
+     "expectancy_r": -0.1816,
+     "total_r": -6.899
+    },
+    "CHFJPY": {
+     "trades": 42,
+     "win_rate": 0.3095,
+     "decided_win_rate": 0.3333,
+     "breakevens": 3,
+     "profit_factor": 0.542,
+     "expectancy_r": -0.2621,
+     "total_r": -11.006
+    },
+    "EURAUD": {
+     "trades": 48,
+     "win_rate": 0.25,
+     "decided_win_rate": 0.2667,
+     "breakevens": 3,
+     "profit_factor": 0.405,
+     "expectancy_r": -0.3427,
+     "total_r": -16.451
+    },
+    "EURCAD": {
+     "trades": 42,
+     "win_rate": 0.1429,
+     "decided_win_rate": 0.1667,
+     "breakevens": 6,
+     "profit_factor": 0.152,
+     "expectancy_r": -0.5205,
+     "total_r": -21.862
+    },
+    "EURCHF": {
+     "trades": 47,
+     "win_rate": 0.2979,
+     "decided_win_rate": 0.3415,
+     "breakevens": 6,
+     "profit_factor": 0.488,
+     "expectancy_r": -0.3168,
+     "total_r": -14.888
+    },
+    "EURGBP": {
+     "trades": 37,
+     "win_rate": 0.4865,
+     "decided_win_rate": 0.5143,
+     "breakevens": 2,
+     "profit_factor": 1.371,
+     "expectancy_r": 0.1623,
+     "total_r": 6.006
+    },
+    "EURJPY": {
+     "trades": 36,
+     "win_rate": 0.5,
+     "decided_win_rate": 0.5455,
+     "breakevens": 3,
+     "profit_factor": 1.179,
+     "expectancy_r": 0.0752,
+     "total_r": 2.709
+    },
+    "EURUSD": {
+     "trades": 25,
+     "win_rate": 0.32,
+     "decided_win_rate": 0.3333,
+     "breakevens": 1,
+     "profit_factor": 0.659,
+     "expectancy_r": -0.1908,
+     "total_r": -4.769
+    },
+    "GBPAUD": {
+     "trades": 44,
+     "win_rate": 0.3409,
+     "decided_win_rate": 0.3947,
+     "breakevens": 6,
+     "profit_factor": 0.672,
+     "expectancy_r": -0.1441,
+     "total_r": -6.342
+    },
+    "GBPCAD": {
+     "trades": 54,
+     "win_rate": 0.3704,
+     "decided_win_rate": 0.3846,
+     "breakevens": 2,
+     "profit_factor": 0.696,
+     "expectancy_r": -0.1632,
+     "total_r": -8.811
+    },
+    "GBPCHF": {
+     "trades": 35,
+     "win_rate": 0.4,
+     "decided_win_rate": 0.4375,
+     "breakevens": 3,
+     "profit_factor": 0.669,
+     "expectancy_r": -0.1939,
+     "total_r": -6.785
+    },
+    "GBPJPY": {
+     "trades": 42,
+     "win_rate": 0.2381,
+     "decided_win_rate": 0.2564,
+     "breakevens": 3,
+     "profit_factor": 0.42,
+     "expectancy_r": -0.3692,
+     "total_r": -15.507
+    },
+    "GBPUSD": {
+     "trades": 40,
+     "win_rate": 0.325,
+     "decided_win_rate": 0.3611,
+     "breakevens": 4,
+     "profit_factor": 0.864,
+     "expectancy_r": -0.0623,
+     "total_r": -2.491
+    },
+    "NZDJPY": {
+     "trades": 39,
+     "win_rate": 0.3333,
+     "decided_win_rate": 0.3514,
+     "breakevens": 2,
+     "profit_factor": 0.604,
+     "expectancy_r": -0.2361,
+     "total_r": -9.206
+    },
+    "NZDUSD": {
+     "trades": 38,
+     "win_rate": 0.3421,
+     "decided_win_rate": 0.3714,
+     "breakevens": 3,
+     "profit_factor": 0.561,
+     "expectancy_r": -0.237,
+     "total_r": -9.007
+    },
+    "USDCAD": {
+     "trades": 42,
+     "win_rate": 0.4524,
+     "decided_win_rate": 0.475,
+     "breakevens": 2,
+     "profit_factor": 0.972,
+     "expectancy_r": -0.0122,
+     "total_r": -0.511
+    },
+    "USDCHF": {
+     "trades": 49,
+     "win_rate": 0.3469,
+     "decided_win_rate": 0.3696,
+     "breakevens": 3,
+     "profit_factor": 0.61,
+     "expectancy_r": -0.2154,
+     "total_r": -10.556
+    },
+    "USDJPY": {
+     "trades": 38,
+     "win_rate": 0.4474,
+     "decided_win_rate": 0.5,
+     "breakevens": 4,
+     "profit_factor": 1.394,
+     "expectancy_r": 0.1683,
+     "total_r": 6.395
+    }
+   },
+   "g10": {
+    "trades": 396,
+    "win_rate": 0.3889,
+    "decided_win_rate": 0.4208,
+    "breakevens": 30,
+    "profit_factor": 0.824,
+    "expectancy_r": -0.087,
+    "total_r": -34.459
+   },
+   "crosses": {
+    "trades": 538,
+    "win_rate": 0.3141,
+    "decided_win_rate": 0.3428,
+    "breakevens": 45,
+    "profit_factor": 0.534,
+    "expectancy_r": -0.2689,
+    "total_r": -144.67
+   },
+   "by_year": {
+    "2020": {
+     "trades": 163,
+     "win_rate": 0.3313,
+     "decided_win_rate": 0.3529,
+     "breakevens": 10,
+     "profit_factor": 0.574,
+     "expectancy_r": -0.2452,
+     "total_r": -39.975
+    },
+    "2021": {
+     "trades": 148,
+     "win_rate": 0.3446,
+     "decided_win_rate": 0.3778,
+     "breakevens": 13,
+     "profit_factor": 0.662,
+     "expectancy_r": -0.1784,
+     "total_r": -26.405
+    },
+    "2022": {
+     "trades": 178,
+     "win_rate": 0.3427,
+     "decided_win_rate": 0.3742,
+     "breakevens": 15,
+     "profit_factor": 0.616,
+     "expectancy_r": -0.2097,
+     "total_r": -37.324
+    },
+    "2023": {
+     "trades": 138,
+     "win_rate": 0.3116,
+     "decided_win_rate": 0.3359,
+     "breakevens": 10,
+     "profit_factor": 0.594,
+     "expectancy_r": -0.217,
+     "total_r": -29.947
+    },
+    "2024": {
+     "trades": 153,
+     "win_rate": 0.3529,
+     "decided_win_rate": 0.3803,
+     "breakevens": 11,
+     "profit_factor": 0.667,
+     "expectancy_r": -0.1801,
+     "total_r": -27.558
+    },
+    "2025": {
+     "trades": 154,
+     "win_rate": 0.3896,
+     "decided_win_rate": 0.4348,
+     "breakevens": 16,
+     "profit_factor": 0.776,
+     "expectancy_r": -0.1164,
+     "total_r": -17.921
+    }
+   },
+   "checks": {
+    "trades": true,
+    "decided_wr": false,
+    "pf": false,
+    "significance": false
+   },
+   "pass": false
+  },
+  "CRT3": {
+   "stats": {
+    "trades": 25540,
+    "win_rate": 0.3182,
+    "decided_win_rate": 0.3498,
+    "breakevens": 2307,
+    "profit_factor": 0.479,
+    "expectancy_r": -0.3889,
+    "total_r": -9931.729
+   },
+   "p_value": 1.0,
+   "alpha": 0.01,
+   "mc_blocks": [
+    {
+     "start": "2020-01-02",
+     "trades": 3960,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    },
+    {
+     "start": "2021-01-02",
+     "trades": 3708,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    },
+    {
+     "start": "2022-01-02",
+     "trades": 4391,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    },
+    {
+     "start": "2023-01-02",
+     "trades": 3965,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    },
+    {
+     "start": "2024-01-02",
+     "trades": 3440,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    },
+    {
+     "start": "2025-01-02",
+     "trades": 3434,
+     "dd_p95": 100.0,
+     "dd_p50": 100.0
+    }
+   ],
+   "portfolio": {
+    "trades": 22898,
+    "win_rate": 0.316,
+    "decided_win_rate": 0.316,
+    "breakevens": 0,
+    "profit_factor": 0.468,
+    "expectancy_r": -0.402,
+    "total_r": -9204.914
+   },
+   "trades_per_day": 16.63,
+   "by_pair": {
+    "AUDCAD": {
+     "trades": 1047,
+     "win_rate": 0.3324,
+     "decided_win_rate": 0.3629,
+     "breakevens": 88,
+     "profit_factor": 0.437,
+     "expectancy_r": -0.4363,
+     "total_r": -456.804
+    },
+    "AUDJPY": {
+     "trades": 1313,
+     "win_rate": 0.3145,
+     "decided_win_rate": 0.3497,
+     "breakevens": 132,
+     "profit_factor": 0.512,
+     "expectancy_r": -0.3561,
+     "total_r": -467.579
+    },
+    "AUDNZD": {
+     "trades": 837,
+     "win_rate": 0.2963,
+     "decided_win_rate": 0.3167,
+     "breakevens": 54,
+     "profit_factor": 0.306,
+     "expectancy_r": -0.61,
+     "total_r": -510.547
+    },
+    "AUDUSD": {
+     "trades": 1082,
+     "win_rate": 0.3401,
+     "decided_win_rate": 0.368,
+     "breakevens": 82,
+     "profit_factor": 0.565,
+     "expectancy_r": -0.2995,
+     "total_r": -324.076
+    },
+    "CADJPY": {
+     "trades": 1199,
+     "win_rate": 0.3178,
+     "decided_win_rate": 0.3476,
+     "breakevens": 103,
+     "profit_factor": 0.448,
+     "expectancy_r": -0.4273,
+     "total_r": -512.311
+    },
+    "CHFJPY": {
+     "trades": 1334,
+     "win_rate": 0.2991,
+     "decided_win_rate": 0.3281,
+     "breakevens": 118,
+     "profit_factor": 0.432,
+     "expectancy_r": -0.4534,
+     "total_r": -604.856
+    },
+    "EURAUD": {
+     "trades": 1411,
+     "win_rate": 0.292,
+     "decided_win_rate": 0.3249,
+     "breakevens": 143,
+     "profit_factor": 0.456,
+     "expectancy_r": -0.4193,
+     "total_r": -591.695
+    },
+    "EURCAD": {
+     "trades": 1271,
+     "win_rate": 0.3045,
+     "decided_win_rate": 0.3365,
+     "breakevens": 121,
+     "profit_factor": 0.408,
+     "expectancy_r": -0.4694,
+     "total_r": -596.547
+    },
+    "EURCHF": {
+     "trades": 664,
+     "win_rate": 0.3373,
+     "decided_win_rate": 0.3607,
+     "breakevens": 43,
+     "profit_factor": 0.473,
+     "expectancy_r": -0.3952,
+     "total_r": -262.422
+    },
+    "EURGBP": {
+     "trades": 706,
+     "win_rate": 0.3031,
+     "decided_win_rate": 0.3277,
+     "breakevens": 53,
+     "profit_factor": 0.417,
+     "expectancy_r": -0.4387,
+     "total_r": -309.748
+    },
+    "EURJPY": {
+     "trades": 1366,
+     "win_rate": 0.3126,
+     "decided_win_rate": 0.3526,
+     "breakevens": 155,
+     "profit_factor": 0.549,
+     "expectancy_r": -0.3138,
+     "total_r": -428.661
+    },
+    "EURUSD": {
+     "trades": 1101,
+     "win_rate": 0.3197,
+     "decided_win_rate": 0.3478,
+     "breakevens": 89,
+     "profit_factor": 0.54,
+     "expectancy_r": -0.318,
+     "total_r": -350.067
+    },
+    "GBPAUD": {
+     "trades": 1441,
+     "win_rate": 0.306,
+     "decided_win_rate": 0.3403,
+     "breakevens": 145,
+     "profit_factor": 0.463,
+     "expectancy_r": -0.4202,
+     "total_r": -605.541
+    },
+    "GBPCAD": {
+     "trades": 1308,
+     "win_rate": 0.3096,
+     "decided_win_rate": 0.3401,
+     "breakevens": 117,
+     "profit_factor": 0.379,
+     "expectancy_r": -0.5198,
+     "total_r": -679.955
+    },
+    "GBPCHF": {
+     "trades": 1166,
+     "win_rate": 0.2925,
+     "decided_win_rate": 0.3205,
+     "breakevens": 102,
+     "profit_factor": 0.338,
+     "expectancy_r": -0.5703,
+     "total_r": -664.927
+    },
+    "GBPJPY": {
+     "trades": 1425,
+     "win_rate": 0.3298,
+     "decided_win_rate": 0.3692,
+     "breakevens": 152,
+     "profit_factor": 0.571,
+     "expectancy_r": -0.2972,
+     "total_r": -423.53
+    },
+    "GBPUSD": {
+     "trades": 1306,
+     "win_rate": 0.3262,
+     "decided_win_rate": 0.3613,
+     "breakevens": 127,
+     "profit_factor": 0.579,
+     "expectancy_r": -0.2834,
+     "total_r": -370.176
+    },
+    "NZDJPY": {
+     "trades": 1239,
+     "win_rate": 0.3366,
+     "decided_win_rate": 0.3648,
+     "breakevens": 96,
+     "profit_factor": 0.453,
+     "expectancy_r": -0.4228,
+     "total_r": -523.892
+    },
+    "NZDUSD": {
+     "trades": 959,
+     "win_rate": 0.3243,
+     "decided_win_rate": 0.3587,
+     "breakevens": 92,
+     "profit_factor": 0.501,
+     "expectancy_r": -0.3582,
+     "total_r": -343.491
+    },
+    "USDCAD": {
+     "trades": 1163,
+     "win_rate": 0.3422,
+     "decided_win_rate": 0.3702,
+     "breakevens": 88,
+     "profit_factor": 0.574,
+     "expectancy_r": -0.2961,
+     "total_r": -344.32
+    },
+    "USDCHF": {
+     "trades": 942,
+     "win_rate": 0.3535,
+     "decided_win_rate": 0.3872,
+     "breakevens": 82,
+     "profit_factor": 0.6,
+     "expectancy_r": -0.2681,
+     "total_r": -252.542
+    },
+    "USDJPY": {
+     "trades": 1260,
+     "win_rate": 0.3278,
+     "decided_win_rate": 0.3639,
+     "breakevens": 125,
+     "profit_factor": 0.625,
+     "expectancy_r": -0.2445,
+     "total_r": -308.041
+    }
+   },
+   "g10": {
+    "trades": 11310,
+    "win_rate": 0.3282,
+    "decided_win_rate": 0.3616,
+    "breakevens": 1045,
+    "profit_factor": 0.557,
+    "expectancy_r": -0.3055,
+    "total_r": -3454.653
+   },
+   "crosses": {
+    "trades": 14230,
+    "win_rate": 0.3103,
+    "decided_win_rate": 0.3405,
+    "breakevens": 1262,
+    "profit_factor": 0.426,
+    "expectancy_r": -0.4552,
+    "total_r": -6477.076
+   },
+   "by_year": {
+    "2020": {
+     "trades": 4425,
+     "win_rate": 0.32,
+     "decided_win_rate": 0.3528,
+     "breakevens": 411,
+     "profit_factor": 0.491,
+     "expectancy_r": -0.3754,
+     "total_r": -1661.055
+    },
+    "2021": {
+     "trades": 4031,
+     "win_rate": 0.3205,
+     "decided_win_rate": 0.3496,
+     "breakevens": 335,
+     "profit_factor": 0.443,
+     "expectancy_r": -0.4272,
+     "total_r": -1722.117
+    },
+    "2022": {
+     "trades": 4915,
+     "win_rate": 0.3186,
+     "decided_win_rate": 0.3539,
+     "breakevens": 490,
+     "profit_factor": 0.511,
+     "expectancy_r": -0.3562,
+     "total_r": -1750.741
+    },
+    "2023": {
+     "trades": 4419,
+     "win_rate": 0.3177,
+     "decided_win_rate": 0.3464,
+     "breakevens": 366,
+     "profit_factor": 0.48,
+     "expectancy_r": -0.3931,
+     "total_r": -1737.08
+    },
+    "2024": {
+     "trades": 3902,
+     "win_rate": 0.3078,
+     "decided_win_rate": 0.3377,
+     "breakevens": 346,
+     "profit_factor": 0.448,
+     "expectancy_r": -0.4214,
+     "total_r": -1644.115
+    },
+    "2025": {
+     "trades": 3848,
+     "win_rate": 0.3246,
+     "decided_win_rate": 0.358,
+     "breakevens": 359,
+     "profit_factor": 0.5,
+     "expectancy_r": -0.3681,
+     "total_r": -1416.621
+    }
+   },
+   "checks": {
+    "trades": true,
+    "decided_wr": false,
+    "pf": false,
+    "significance": false
+   },
+   "pass": false
+  },
+  "CRT4": {
+   "stats": {
+    "trades": 0,
+    "win_rate": null,
+    "decided_win_rate": null,
+    "breakevens": 0,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "p_value": 1.0,
+   "alpha": 0.01,
+   "mc_blocks": [],
+   "portfolio": {
+    "trades": 0,
+    "win_rate": null,
+    "decided_win_rate": null,
+    "breakevens": 0,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "trades_per_day": 0.0,
+   "by_pair": {},
+   "g10": {
+    "trades": 0,
+    "win_rate": null,
+    "decided_win_rate": null,
+    "breakevens": 0,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "crosses": {
+    "trades": 0,
+    "win_rate": null,
+    "decided_win_rate": null,
+    "breakevens": 0,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "by_year": {},
+   "checks": {
+    "trades": false,
+    "decided_wr": false,
+    "pf": false,
+    "significance": false
+   },
+   "pass": false
+  },
+  "CRT5": {
+   "stats": {
+    "trades": 5469,
+    "win_rate": 0.3392,
+    "decided_win_rate": 0.3698,
+    "breakevens": 453,
+    "profit_factor": 0.581,
+    "expectancy_r": -0.259,
+    "total_r": -1416.438
+   },
+   "p_value": 1.0,
+   "alpha": 0.01,
+   "mc_blocks": [
+    {
+     "start": "2020-01-02",
+     "trades": 805,
+     "dd_p95": 89.2,
+     "dd_p50": 88.6
+    },
+    {
+     "start": "2021-01-02",
+     "trades": 785,
+     "dd_p95": 91.72,
+     "dd_p50": 91.26
+    },
+    {
+     "start": "2022-01-02",
+     "trades": 855,
+     "dd_p95": 89.64,
+     "dd_p50": 88.93
+    },
+    {
+     "start": "2023-01-02",
+     "trades": 874,
+     "dd_p95": 88.24,
+     "dd_p50": 87.43
+    },
+    {
+     "start": "2024-01-02",
+     "trades": 827,
+     "dd_p95": 89.08,
+     "dd_p50": 88.39
+    },
+    {
+     "start": "2025-01-02",
+     "trades": 817,
+     "dd_p95": 83.75,
+     "dd_p50": 82.52
+    }
+   ],
+   "portfolio": {
+    "trades": 4963,
+    "win_rate": 0.3395,
+    "decided_win_rate": 0.3395,
+    "breakevens": 0,
+    "profit_factor": 0.578,
+    "expectancy_r": -0.2612,
+    "total_r": -1296.104
+   },
+   "trades_per_day": 3.57,
+   "by_pair": {
+    "AUDCAD": {
+     "trades": 222,
+     "win_rate": 0.3468,
+     "decided_win_rate": 0.3775,
+     "breakevens": 18,
+     "profit_factor": 0.555,
+     "expectancy_r": -0.2952,
+     "total_r": -65.539
+    },
+    "AUDJPY": {
+     "trades": 259,
+     "win_rate": 0.3629,
+     "decided_win_rate": 0.3868,
+     "breakevens": 16,
+     "profit_factor": 0.696,
+     "expectancy_r": -0.1835,
+     "total_r": -47.53
+    },
+    "AUDNZD": {
+     "trades": 231,
+     "win_rate": 0.3117,
+     "decided_win_rate": 0.3412,
+     "breakevens": 20,
+     "profit_factor": 0.412,
+     "expectancy_r": -0.4088,
+     "total_r": -94.424
+    },
+    "AUDUSD": {
+     "trades": 255,
+     "win_rate": 0.3686,
+     "decided_win_rate": 0.3966,
+     "breakevens": 18,
+     "profit_factor": 0.709,
+     "expectancy_r": -0.1764,
+     "total_r": -44.974
+    },
+    "CADJPY": {
+     "trades": 227,
+     "win_rate": 0.3833,
+     "decided_win_rate": 0.4104,
+     "breakevens": 15,
+     "profit_factor": 0.663,
+     "expectancy_r": -0.1962,
+     "total_r": -44.543
+    },
+    "CHFJPY": {
+     "trades": 244,
+     "win_rate": 0.3443,
+     "decided_win_rate": 0.375,
+     "breakevens": 20,
+     "profit_factor": 0.548,
+     "expectancy_r": -0.2721,
+     "total_r": -66.381
+    },
+    "EURAUD": {
+     "trades": 260,
+     "win_rate": 0.35,
+     "decided_win_rate": 0.3856,
+     "breakevens": 24,
+     "profit_factor": 0.6,
+     "expectancy_r": -0.2424,
+     "total_r": -63.011
+    },
+    "EURCAD": {
+     "trades": 245,
+     "win_rate": 0.3551,
+     "decided_win_rate": 0.3867,
+     "breakevens": 20,
+     "profit_factor": 0.631,
+     "expectancy_r": -0.2274,
+     "total_r": -55.706
+    },
+    "EURCHF": {
+     "trades": 203,
+     "win_rate": 0.33,
+     "decided_win_rate": 0.3545,
+     "breakevens": 14,
+     "profit_factor": 0.458,
+     "expectancy_r": -0.3668,
+     "total_r": -74.466
+    },
+    "EURGBP": {
+     "trades": 214,
+     "win_rate": 0.2944,
+     "decided_win_rate": 0.315,
+     "breakevens": 14,
+     "profit_factor": 0.391,
+     "expectancy_r": -0.4078,
+     "total_r": -87.274
+    },
+    "EURJPY": {
+     "trades": 245,
+     "win_rate": 0.3265,
+     "decided_win_rate": 0.3478,
+     "breakevens": 15,
+     "profit_factor": 0.54,
+     "expectancy_r": -0.2884,
+     "total_r": -70.665
+    },
+    "EURUSD": {
+     "trades": 247,
+     "win_rate": 0.3401,
+     "decided_win_rate": 0.375,
+     "breakevens": 23,
+     "profit_factor": 0.601,
+     "expectancy_r": -0.2363,
+     "total_r": -58.357
+    },
+    "GBPAUD": {
+     "trades": 261,
+     "win_rate": 0.3142,
+     "decided_win_rate": 0.3431,
+     "breakevens": 22,
+     "profit_factor": 0.549,
+     "expectancy_r": -0.2825,
+     "total_r": -73.744
+    },
+    "GBPCAD": {
+     "trades": 258,
+     "win_rate": 0.3372,
+     "decided_win_rate": 0.3655,
+     "breakevens": 20,
+     "profit_factor": 0.598,
+     "expectancy_r": -0.2558,
+     "total_r": -65.986
+    },
+    "GBPCHF": {
+     "trades": 250,
+     "win_rate": 0.292,
+     "decided_win_rate": 0.3188,
+     "breakevens": 21,
+     "profit_factor": 0.419,
+     "expectancy_r": -0.406,
+     "total_r": -101.492
+    },
+    "GBPJPY": {
+     "trades": 262,
+     "win_rate": 0.3702,
+     "decided_win_rate": 0.3911,
+     "breakevens": 14,
+     "profit_factor": 0.686,
+     "expectancy_r": -0.1835,
+     "total_r": -48.082
+    },
+    "GBPUSD": {
+     "trades": 265,
+     "win_rate": 0.4075,
+     "decided_win_rate": 0.4372,
+     "breakevens": 18,
+     "profit_factor": 0.823,
+     "expectancy_r": -0.0949,
+     "total_r": -25.159
+    },
+    "NZDJPY": {
+     "trades": 268,
+     "win_rate": 0.3619,
+     "decided_win_rate": 0.411,
+     "breakevens": 32,
+     "profit_factor": 0.696,
+     "expectancy_r": -0.1728,
+     "total_r": -46.314
+    },
+    "NZDUSD": {
+     "trades": 245,
+     "win_rate": 0.3347,
+     "decided_win_rate": 0.3744,
+     "breakevens": 26,
+     "profit_factor": 0.566,
+     "expectancy_r": -0.2697,
+     "total_r": -66.069
+    },
+    "USDCAD": {
+     "trades": 252,
+     "win_rate": 0.3214,
+     "decided_win_rate": 0.3616,
+     "breakevens": 28,
+     "profit_factor": 0.61,
+     "expectancy_r": -0.2284,
+     "total_r": -57.556
+    },
+    "USDCHF": {
+     "trades": 281,
+     "win_rate": 0.3096,
+     "decided_win_rate": 0.3439,
+     "breakevens": 28,
+     "profit_factor": 0.535,
+     "expectancy_r": -0.2937,
+     "total_r": -82.536
+    },
+    "USDJPY": {
+     "trades": 275,
+     "win_rate": 0.2945,
+     "decided_win_rate": 0.3266,
+     "breakevens": 27,
+     "profit_factor": 0.536,
+     "expectancy_r": -0.2787,
+     "total_r": -76.629
+    }
+   },
+   "g10": {
+    "trades": 2541,
+    "win_rate": 0.3373,
+    "decided_win_rate": 0.3678,
+    "breakevens": 211,
+    "profit_factor": 0.598,
+    "expectancy_r": -0.2429,
+    "total_r": -617.301
+   },
+   "crosses": {
+    "trades": 2928,
+    "win_rate": 0.3408,
+    "decided_win_rate": 0.3716,
+    "breakevens": 242,
+    "profit_factor": 0.567,
+    "expectancy_r": -0.2729,
+    "total_r": -799.137
+   },
+   "by_year": {
+    "2020": {
+     "trades": 877,
+     "win_rate": 0.3352,
+     "decided_win_rate": 0.3594,
+     "breakevens": 59,
+     "profit_factor": 0.57,
+     "expectancy_r": -0.2624,
+     "total_r": -230.15
+    },
+    "2021": {
+     "trades": 870,
+     "win_rate": 0.3253,
+     "decided_win_rate": 0.3481,
+     "breakevens": 57,
+     "profit_factor": 0.49,
+     "expectancy_r": -0.3404,
+     "total_r": -296.116
+    },
+    "2022": {
+     "trades": 938,
+     "win_rate": 0.3422,
+     "decided_win_rate": 0.3733,
+     "breakevens": 78,
+     "profit_factor": 0.611,
+     "expectancy_r": -0.2372,
+     "total_r": -222.505
+    },
+    "2023": {
+     "trades": 954,
+     "win_rate": 0.3417,
+     "decided_win_rate": 0.3778,
+     "breakevens": 91,
+     "profit_factor": 0.602,
+     "expectancy_r": -0.2424,
+     "total_r": -231.21
+    },
+    "2024": {
+     "trades": 911,
+     "win_rate": 0.3469,
+     "decided_win_rate": 0.3803,
+     "breakevens": 80,
+     "profit_factor": 0.577,
+     "expectancy_r": -0.2623,
+     "total_r": -238.962
+    },
+    "2025": {
+     "trades": 919,
+     "win_rate": 0.3428,
+     "decided_win_rate": 0.3791,
+     "breakevens": 88,
+     "profit_factor": 0.638,
+     "expectancy_r": -0.2149,
+     "total_r": -197.495
+    }
+   },
+   "checks": {
+    "trades": true,
+    "decided_wr": false,
+    "pf": false,
+    "significance": false
+   },
+   "pass": false
+  }
+ }
+}

@@ -194,7 +194,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     mode = "holdout" if a.open_holdout else "dev"
     variants = a.variants.split(",")
     lock = OUT / "HOLDOUT_OPENED.json"

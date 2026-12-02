@@ -169,3 +169,23 @@ python -m research.report_round3
 ```
 
 **Status of the holdout:** sealed (`research/results/HOLDOUT_OPENED.json` does not exist). A future round can pre-register new hypotheses, develop on 2020–2025, and use the holdout once.
+
+## Research round 4: Candle Range Theory (CRT), 2 Dec 2026
+
+Pre-registered in `research/PREREGISTRATION_R4.md` before any CRT result existed; same data, 22 pairs, costs and development period as round 3 (holdout still sealed). CRT rule: candle 2 sweeps candle 1's high (or low) and closes back inside its range; trade toward candle 1's opposite extreme (or the nearest structural barrier), stop beyond candle 2's extreme, R:R 1.0–2.0 unforced.
+
+| Variant | Trades | Raw WR | Decided WR | PF | Exp. (R) | Gross exp. before costs | G10-only PF | p |
+|---|---|---|---|---|---|---|---|---|
+| CRT1 H4 | 15,810 | 31.9% | 35.9% | 0.57 | −0.283 | −0.02R | 0.65 | 1.00 |
+| CRT2 D1 | 934 | 34.6% | 37.6% | 0.65 | −0.192 | −0.04R | 0.82 | 1.00 |
+| CRT3 H1 | 25,540 | 31.8% | 35.0% | 0.48 | −0.389 | −0.01R | 0.56 | 1.00 |
+| CRT4 H4, deep sweep + rejection half | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| CRT5 H4 + M15 confirmation | 5,469 | 33.9% | 37.0% | 0.58 | −0.259 | −0.05R | 0.60 | 1.00 |
+
+**Result: 0 of 5 pass. The holdout stays sealed.**
+- CRT has no edge before costs (−0.01R to −0.05R gross); spread then adds −0.15R to −0.38R.
+- CRT4 produced no trades: closing in C1's rejection half leaves a median 0.23R to C1's far side, and none of the 370 candidates reach the 1.0R minimum. The registered rules cannot produce a valid trade, and they were not changed.
+- Of 88 variant × pair cells, 2 reach PF ≥ 1.35 with ≥ 30 trades; with 88 cells that is what chance produces, and pairs are not cherry-picked.
+- Cumulative: 17 pre-registered hypotheses over rounds 3 and 4, none passing.
+
+Reproduce: `python -m research.round4 --data <history-long dir>`. Results: `research/results/round4/`.

@@ -116,6 +116,8 @@ STRATEGY_NAMES = {
     "F3": "London 4pm Fix Reversal (large move)",
     "SE1": "Europe-hours Seasonality",
     "SE2": "Americas-hours Seasonality",
+    "CRT1": "CRT H4", "CRT2": "CRT D1", "CRT3": "CRT H1",
+    "CRT4": "CRT H4 (deep sweep, rejection half)", "CRT5": "CRT H4 + M15 confirmation",
 }
 
 # ---- Spec v2: H1 strategy parameters -----------------------------------------

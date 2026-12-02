@@ -352,6 +352,22 @@ Raw WR, expectancy, Monte Carlo drawdown and the IS/OOS split for every cell are
 `data/validation_metrics.json`, regenerated nightly, holds the spec v2/v1 per-pair numbers (730-day H1 70/30 and 36-month
 walk-forward) for all 27 legacy pair-modules, with a fifth gate, "pooled". All 27 are QUARANTINED.
 
+### 7.4 Round 4: Candle Range Theory (pre-registered, 5 hypotheses; code `engine/v3_strategies.family_crt`)
+Rules: `research/PREREGISTRATION_R4.md`. C2 sweeps C1's high/low and closes back inside C1's range; enter at C2's close
+(CRT5: first M15 close beyond the prior 4 M15 bars within 2 h), stop = C2 extreme ± 0.1·ATR14(tf), target = nearest of
+C1's opposite extreme and the §3.0 barrier set (R:R 1.0–2.0, unforced), stop cap 1.5·ATR14(tf), max hold 2 candles.
+Development 2020-01 → 2025-11, 22 pairs, alpha 0.01:
+
+| Variant | Trades | Raw WR | Decided WR | PF | Exp. (R) | G10 PF | Gate |
+|---|---|---|---|---|---|---|---|
+| CRT1 H4 | 15,810 | 31.9% | 35.9% | 0.57 | −0.283 | 0.65 | fail |
+| CRT2 D1 | 934 | 34.6% | 37.6% | 0.65 | −0.192 | 0.82 | fail |
+| CRT3 H1 | 25,540 | 31.8% | 35.0% | 0.48 | −0.389 | 0.56 | fail |
+| CRT4 H4 deep sweep + rejection half | 0 | n/a | n/a | n/a | n/a | n/a | no valid trades (median 0.23R room to target) |
+| CRT5 H4 + M15 confirmation | 5,469 | 33.9% | 37.0% | 0.58 | −0.259 | 0.60 | fail |
+
+Gross edge before costs is −0.01R to −0.05R. Holdout remains sealed; 17 hypotheses tested so far, none passing.
+
 ## 8. Automation, file layout, frontend
 
 **Workflows** (`.github/workflows/`; all commit JSON state to `/data` as `majorpulse-bot`, using concurrency group

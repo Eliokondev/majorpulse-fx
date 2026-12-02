@@ -236,6 +236,90 @@ V3 = {
 }
 
 
+# --------------------------------------------------------------------------- family CRT (round 4)
+CRT_TF = {"H1": ("1h", 6), "H4": ("4h", 12), "D1": ("1D", 48)}
+
+
+def family_crt(pair, f, ctx, p, start_i, allow_tokyo):
+    """Candle Range Theory: C2 sweeps C1's range and closes back inside -> trade to C1's other side."""
+    strat = p["id"]
+    rule, hold_h = CRT_TF[p["tf"]]
+    m15 = ctx.m15[pair]
+    step = pd.Timedelta(rule if rule != "1D" else "24h")
+    c = m15.resample(rule).agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
+    c = c[c.index.dayofweek < 5]
+    atr_tf = I.atr(c, 14)
+    h1 = ctx.h1[pair]
+    h1_idx = h1.index
+    ff = f
+    start_t = f.index[min(start_i, len(f) - 1)]
+    out = []
+    hi, lo, cl = c["high"].to_numpy(), c["low"].to_numpy(), c["close"].to_numpy()
+    times = c.index
+    for k in range(15, len(c)):
+        t2 = times[k]
+        if times[k - 1] != t2 - step or t2 < start_t:
+            continue
+        t_sig = t2 + step
+        if t_sig.hour > 20 or t_sig.dayofweek > 4 and p["tf"] != "D1":
+            continue
+        a = atr_tf.iloc[k]
+        if not np.isfinite(a):
+            continue
+        h1_, l1_, h2, l2, c2 = hi[k - 1], lo[k - 1], hi[k], lo[k], cl[k]
+        up_sweep = h2 > h1_ and c2 < h1_ and c2 > l1_
+        dn_sweep = l2 < l1_ and c2 > l1_ and c2 < h1_
+        if up_sweep == dn_sweep:
+            continue
+        d = -1 if up_sweep else 1
+        if p.get("deep"):
+            depth = (h2 - h1_) if up_sweep else (l1_ - l2)
+            mid = (h1_ + l1_) / 2
+            if depth < 0.15 * a or (up_sweep and c2 > mid) or (dn_sweep and c2 < mid):
+                continue
+        sl = (h2 + 0.1 * a) if up_sweep else (l2 - 0.1 * a)
+        extreme = l1_ if up_sweep else h1_
+        entry_raw, t_entry = c2, t_sig
+        if p.get("ltf"):
+            w = m15.loc[t_sig: t_sig + pd.Timedelta(minutes=105)]
+            prev = m15.loc[t_sig - pd.Timedelta(minutes=60): t_sig - pd.Timedelta(minutes=1)]
+            allb = pd.concat([prev.tail(4), w])
+            found = None
+            for j in range(4, len(allb)):
+                if allb.index[j] < t_sig:
+                    continue
+                ref = allb.iloc[j - 4:j]
+                if (d < 0 and allb["close"].iloc[j] < ref["low"].min()) or (d > 0 and allb["close"].iloc[j] > ref["high"].max()):
+                    found = j
+                    break
+            if found is None:
+                continue
+            entry_raw = float(allb["close"].iloc[found])
+            t_entry = allb.index[found] + pd.Timedelta(minutes=15)
+        # nearest of C1's opposite extreme and the structural barrier set
+        j = h1_idx.searchsorted(t_entry - pd.Timedelta(hours=1), side="right") - 1
+        cand = [(extreme, f"CRT C1 {'low' if d < 0 else 'high'}")]
+        if j >= 5:
+            cand += collect_barriers(pair, ctx, ff, j, d, entry_raw)
+        cand = [x for x in cand if (x[0] - entry_raw) * d > 0]
+        barrier, lab = min(cand, key=lambda x: abs(x[0] - entry_raw)) if cand else (None, "No opposing structure")
+        s = make_setup(pair, strat, d, t_entry, entry_raw, sl, barrier, lab, 1.0, 2.0,
+                       t_entry + pd.Timedelta(hours=hold_h), 0.5 * a,
+                       [f"CRT {p['tf']}", "C2 swept C1 range", "Closed back inside"], session=f"CRT{p['tf']}")
+        if s:
+            out.append(s)
+    return out
+
+
+V3.update({
+    "CRT1": (family_crt, dict(tf="H4")),
+    "CRT2": (family_crt, dict(tf="D1")),
+    "CRT3": (family_crt, dict(tf="H1")),
+    "CRT4": (family_crt, dict(tf="H4", deep=True)),
+    "CRT5": (family_crt, dict(tf="H4", ltf=True)),
+})
+
+
 def generate_v3(pair: str, strategy: str, ctx, start_i: int = 0) -> list[Setup]:
     fn, params = V3[strategy]
     f = ctx.features(pair, "H1")
