@@ -162,6 +162,7 @@ def main():
     ap.add_argument("--tfs", default="15")
     ap.add_argument("--symbols", default=",".join(TRADEABLE))
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--tp", default=",".join(TP_MODES), help="comma list of TP modes to run")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -190,7 +191,7 @@ def main():
             for gk, setups in gens.items():
                 model, _, g = gk.partition("|")
                 setup_counts[f"{gk}@M{tf}:{sym}"] = len(setups)
-                for tp in TP_MODES:
+                for tp in a.tp.split(","):
                     res = simulate(cx, setups, tp)
                     for kz, sm in itertools.product([True, False], [True, False]):
                         if model == "M4" and not kz:

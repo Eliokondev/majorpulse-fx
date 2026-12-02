@@ -99,6 +99,7 @@ def simulate(o, h, l, c, spread, slip, comm, d_arr, place, expire, entry, sl, tp
 
 
 TP_MODES = {"fixed3": (3.0, 0.0), "fixed2": (2.0, 0.0), "fixed1.5": (1.5, 0.0),
+            "fixed1.25": (1.25, 0.0), "fixed1": (1.0, 0.0),
             "oppliq": (None, 0.0), "be2_tp3": (3.0, 2.0)}
 
 
