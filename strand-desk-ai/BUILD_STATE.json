@@ -2,49 +2,54 @@
   "directive": "STRAND DESK AI v3.0",
   "location": "majorpulse-fx/strand-desk-ai (branch strand-desk)",
   "verification_runner": "GitHub Actions workflow strand_desk.yml (this workspace cannot reach market APIs); results on branch strand-data",
-  "current_phase": 6,
+  "current_phase": "DONE",
   "phases": {
     "1": {
       "name": "Data pipeline & DuckDB storage",
-      "status": "VERIFIED_CI",
+      "status": "COMPLETE",
       "gate": "python -m backend.data.store --bootstrap && pytest backend/tests/test_phase1_data.py",
       "gate_exit": 0
     },
     "2": {
       "name": "9-engine strands & triple R:R decision engine",
-      "status": "FIX_PUSHED",
+      "status": "COMPLETE",
       "gate": "pytest backend/tests/test_phase2_engine.py",
-      "gate_exit": 1,
-      "note": "passed locally on real data; awaiting CI confirmation"
+      "gate_exit": 0
     },
     "3": {
       "name": "Purged walk-forward validation & audit report",
-      "status": "VERIFIED_CI",
+      "status": "COMPLETE",
       "gate": "python -m backend.validation.run_audit && pytest backend/tests/test_phase3_validation.py",
       "gate_exit": 0
     },
     "4": {
       "name": "SHA-256 ledger, scheduler & FastAPI",
-      "status": "VERIFIED_CI",
+      "status": "COMPLETE",
       "gate": "pytest backend/tests/test_phase4_api.py",
       "gate_exit": 0
     },
     "5": {
       "name": "Installable PWA frontend & desktop wrapper",
-      "status": "VERIFIED_CI",
+      "status": "COMPLETE",
       "gate": "cd frontend && npm install && npm run build",
       "gate_exit": 0
     },
     "6": {
       "name": "Launchers, live end-to-end check & final audit",
-      "status": "VERIFIED_CI",
+      "status": "COMPLETE",
       "gate": "python scripts/e2e_check.py",
       "gate_exit": 0
     }
   },
   "last_ci_run": {
-    "run_id": 46971497295,
-    "commit": "041528e",
-    "results_branch": "strand-data"
-  }
+    "run_id": 46972175421,
+    "commit": "fabdde8",
+    "all_gates_exit_0": true,
+    "results_branch": "strand-data",
+    "audit_run_id": "20261202T211552Z",
+    "production_strategies": 0
+  },
+  "level_a": "backend gates 1-4 + PWA build (manifest.webmanifest, sw.js) + live e2e all exit 0",
+  "level_b": "0 PRODUCTION / 6 EXPERIMENTAL / 18 RETIRED of 24 (family, tier); OOS WR 1:1 42.3%, 1:1.5 38.7%, 1:2 29.7%; all tiers negative expectancy",
+  "level_c": "scheduler + SHA-256 ledger verified live in CI; prospective record starts when start.sh runs on the owner's machine"
 }
