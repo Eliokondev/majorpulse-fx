@@ -1,5 +1,7 @@
 # MajorPulse FX Terminal
 
+**Live:** https://eliokondev.github.io/majorpulse-fx/ (GitHub Pages, rebuilt by `deploy_pages.yml` whenever `web/` changes; data refreshes from `/data` every scan)
+
 An autonomous signals terminal for the 10 most liquid G10 pairs (EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, USD/CHF, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY), running at a **$0/month** infrastructure cost.
 
 - **Engine** (`/engine`, Python): free data feeds → DXY and 8-currency strength gates → 3 regime-gated strategies → structural R:R resolver → news circuit breaker → portfolio exposure rules → paper-trading ledger.
@@ -53,7 +55,7 @@ The engine measures the distance from entry to the nearest opposing barrier (Asi
 2. **Allow the workflows to commit:** *Settings → Actions → General → Workflow permissions →* **Read and write permissions** → Save.
 3. **Run the first validation:** *Actions → Nightly Validation → Run workflow*. The first run downloads ~18 months of Dukascopy M15 history (20–40 min). Later runs are incremental through the Actions cache.
 4. **Run a scan:** *Actions → Signal Scanner → Run workflow*. After that it runs by itself every 15 minutes, Mon–Fri.
-5. **Deploy the terminal on Vercel:** *Add New → Project → import the repo*.
+5. **Deploy the terminal.** *GitHub Pages (used for the live site):* Settings → Pages → Source: **GitHub Actions**; `deploy_pages.yml` handles the rest. *Or Vercel* (needs the Vercel GitHub integration installed): *Add New → Project → import the repo*.
    - **Root Directory:** `web` (Framework preset: Vite)
    - **Environment variable:** `VITE_DATA_BASE = https://raw.githubusercontent.com/<you>/majorpulse-fx/main/data`
    - Deploy. `web/vercel.json` skips rebuilds when only `/data` changes, so bot commits never use up your deploy quota.
@@ -78,3 +80,6 @@ cd web && npm install && npm run dev
 - GitHub may start scheduled runs 5–15+ minutes late at busy times. The scanner re-checks the last 2 hours of closed candles and drops market signals older than 45 minutes.
 - Browser alerts (chime + Notification) fire while the tab is open. True background push would need a push service.
 - Yahoo intraday data covers ~60 days, which is enough for live scans. Backtests use Dukascopy.
+
+## First real-data validation (2 Dec 2026)
+18 months of Dukascopy M15 data, all 10 pairs: **0 of 18 modules pass the gates.** The spec rules fire rarely (about 0–3 out-of-sample trades per module over 9 months of OOS windows), and the setups that did fire won roughly 25–50% of the time. Exploring looser variants on the full history (which is in-sample, so optimistic) topped out near 48% WR / PF 1.25. The site runs in **strict mode** by design: no module publishes until it clears ≥60% WR, PF ≥1.45 and ≥30 OOS trades. Nightly validation re-tests every module automatically. To export the cached history for offline research, run the *Export History* workflow; it pushes the files to the `history-dump` branch.
