@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-02T07:25:10.286779+00:00",
+ "generated_at": "2026-12-02T07:37:24.095975+00:00",
  "mode": "live",
  "data_range": [
   "2025-05-25T21:00:00+00:00",
-  "2026-12-02T07:00:00+00:00"
+  "2026-12-02T07:15:00+00:00"
  ],
  "protocol": {
   "train_months": 9,
@@ -21,11 +21,11 @@
  },
  "summary": {
   "all_combos": {
-   "trades": 7,
-   "win_rate": 0.2857,
-   "profit_factor": 0.348,
-   "expectancy_r": -0.4269,
-   "total_r": -2.988
+   "trades": 9,
+   "win_rate": 0.3333,
+   "profit_factor": 0.612,
+   "expectancy_r": -0.2445,
+   "total_r": -2.201
   },
   "active_combos": {
    "trades": 0,
@@ -43,11 +43,11 @@
     "total_r": 0.512
    },
    "1:2.0": {
-    "trades": 4,
-    "win_rate": 0.0,
-    "profit_factor": 0.0,
-    "expectancy_r": -0.875,
-    "total_r": -3.5
+    "trades": 6,
+    "win_rate": 0.1667,
+    "profit_factor": 0.409,
+    "expectancy_r": -0.4521,
+    "total_r": -2.713
    }
   },
   "n_active": 0,
@@ -63,24 +63,32 @@
    "r": -0.847
   },
   {
+   "t": "2026-06-10T02:45:00+00:00",
+   "r": 1.031
+  },
+  {
    "t": "2026-06-15T15:15:00+00:00",
-   "r": -1.928
+   "r": -0.049
   },
   {
    "t": "2026-07-31T10:00:00+00:00",
-   "r": -3.071
+   "r": -1.192
   },
   {
    "t": "2026-09-04T16:30:00+00:00",
-   "r": -4.147
+   "r": -2.269
   },
   {
    "t": "2026-10-28T09:45:00+00:00",
-   "r": -4.223
+   "r": -2.345
   },
   {
    "t": "2026-11-20T08:15:00+00:00",
-   "r": -2.988
+   "r": -1.11
+  },
+  {
+   "t": "2026-11-20T09:00:00+00:00",
+   "r": -2.201
   }
  ],
  "equity_curve_oos_active": [],
@@ -138,7 +146,7 @@
    "tokyo_enabled": false,
    "live_params": {
     "displacement_atr": 0.6,
-    "mss_lookback": 4
+    "strength_mode": "spec"
    },
    "folds": [
     {
@@ -152,7 +160,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -180,7 +188,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -208,7 +216,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -236,7 +244,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -308,8 +316,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -322,8 +331,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -350,8 +360,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -378,8 +389,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -406,8 +418,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -479,8 +492,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -493,8 +507,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -521,8 +536,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -549,8 +565,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -577,8 +594,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -605,8 +623,8 @@
    "strategy_name": "Liquidity Sweep + MSS",
    "status": "QUARANTINED",
    "reasons": [
-    "Only 2 OOS trades (< 30)",
-    "OOS WR 50.0% / PF 0.331 below 60% / 1.45"
+    "Only 3 OOS trades (< 30)",
+    "OOS WR 33.3% / PF 0.165 below 60% / 1.45"
    ],
    "gates": {
     "walk_forward": false,
@@ -615,15 +633,15 @@
     "live_paper": true
    },
    "oos": {
-    "trades": 2,
-    "win_rate": 0.5,
-    "profit_factor": 0.331,
-    "expectancy_r": -0.3617,
-    "total_r": -0.723
+    "trades": 3,
+    "win_rate": 0.3333,
+    "profit_factor": 0.165,
+    "expectancy_r": -0.6047,
+    "total_r": -1.814
    },
    "monte_carlo": {
-    "dd_p50": 1.08,
-    "dd_p95": 1.08,
+    "dd_p50": 2.16,
+    "dd_p95": 2.16,
     "runs": 1000
    },
    "by_tier": {
@@ -635,11 +653,11 @@
      "total_r": -0.723
     },
     "1:2.0": {
-     "trades": 0,
-     "win_rate": null,
-     "profit_factor": null,
-     "expectancy_r": null,
-     "total_r": 0.0
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_r": -1.0909,
+     "total_r": -1.091
     }
    },
    "tokyo": {
@@ -652,7 +670,7 @@
    "tokyo_enabled": false,
    "live_params": {
     "displacement_atr": 0.6,
-    "mss_lookback": 4
+    "strength_mode": "spec"
    },
    "folds": [
     {
@@ -666,7 +684,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -694,7 +712,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -722,7 +740,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -732,11 +750,11 @@
       "total_r": 0.0
      },
      "test_stats": {
-      "trades": 0,
-      "win_rate": null,
-      "profit_factor": null,
-      "expectancy_r": null,
-      "total_r": 0.0
+      "trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_r": -1.0909,
+      "total_r": -1.091
      }
     },
     {
@@ -750,7 +768,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -823,8 +841,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -837,8 +856,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -865,8 +885,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -893,8 +914,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -921,8 +943,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -995,7 +1018,7 @@
    "tokyo_enabled": false,
    "live_params": {
     "displacement_atr": 0.6,
-    "mss_lookback": 4
+    "strength_mode": "spec"
    },
    "folds": [
     {
@@ -1009,7 +1032,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -1037,7 +1060,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -1065,7 +1088,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -1093,7 +1116,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -1165,8 +1188,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -1179,8 +1203,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1207,8 +1232,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1235,8 +1261,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1263,8 +1290,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1336,8 +1364,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -1350,8 +1379,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1378,8 +1408,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1406,8 +1437,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1434,8 +1466,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1462,26 +1495,26 @@
    "strategy_name": "EMA Pullback",
    "status": "QUARANTINED",
    "reasons": [
-    "Only 1 OOS trades (< 30)",
-    "OOS WR 0.0% / PF 0.0 below 60% / 1.45"
+    "Only 2 OOS trades (< 30)",
+    "OOS WR 50.0% / PF 1.644 below 60% / 1.45"
    ],
    "gates": {
     "walk_forward": false,
-    "monte_carlo": false,
+    "monte_carlo": true,
     "win_rate_pf": false,
     "live_paper": true
    },
    "oos": {
-    "trades": 1,
-    "win_rate": 0.0,
-    "profit_factor": 0.0,
-    "expectancy_r": -1.1429,
-    "total_r": -1.143
+    "trades": 2,
+    "win_rate": 0.5,
+    "profit_factor": 1.644,
+    "expectancy_r": 0.3678,
+    "total_r": 0.736
    },
    "monte_carlo": {
-    "dd_p50": null,
-    "dd_p95": null,
-    "runs": 0
+    "dd_p50": 1.14,
+    "dd_p95": 1.14,
+    "runs": 1000
    },
    "by_tier": {
     "1:1.2-1.5": {
@@ -1492,24 +1525,25 @@
      "total_r": 0.0
     },
     "1:2.0": {
-     "trades": 1,
-     "win_rate": 0.0,
-     "profit_factor": 0.0,
-     "expectancy_r": -1.1429,
-     "total_r": -1.143
+     "trades": 2,
+     "win_rate": 0.5,
+     "profit_factor": 1.644,
+     "expectancy_r": 0.3678,
+     "total_r": 0.736
     }
    },
    "tokyo": {
-    "trades": 0,
-    "win_rate": null,
-    "profit_factor": null,
-    "expectancy_r": null,
-    "total_r": 0.0
+    "trades": 1,
+    "win_rate": 1.0,
+    "profit_factor": 99.0,
+    "expectancy_r": 1.8784,
+    "total_r": 1.878
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -1522,8 +1556,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1550,8 +1585,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1561,11 +1597,11 @@
       "total_r": 0.0
      },
      "test_stats": {
-      "trades": 1,
-      "win_rate": 0.0,
-      "profit_factor": 0.0,
-      "expectancy_r": -1.1429,
-      "total_r": -1.143
+      "trades": 2,
+      "win_rate": 0.5,
+      "profit_factor": 1.644,
+      "expectancy_r": 0.3678,
+      "total_r": 0.736
      }
     },
     {
@@ -1578,8 +1614,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1606,8 +1643,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -1679,8 +1717,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -1693,8 +1732,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1721,8 +1761,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1749,8 +1790,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1777,8 +1819,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1850,8 +1893,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -1864,8 +1908,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1892,8 +1937,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1920,8 +1966,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -1948,8 +1995,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2021,8 +2069,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -2035,8 +2084,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2063,8 +2113,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2091,8 +2142,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2119,8 +2171,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2192,8 +2245,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -2206,8 +2260,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2234,8 +2289,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2262,8 +2318,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2290,8 +2347,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2363,8 +2421,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 0.6,
-    "bb_dev": 2.0
+    "require_divergence": true,
+    "require_sr": true,
+    "sl_atr": 1.2
    },
    "folds": [
     {
@@ -2377,8 +2436,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2405,8 +2465,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2433,8 +2494,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2461,8 +2523,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 0.6,
-      "bb_dev": 2.0
+      "require_divergence": true,
+      "require_sr": true,
+      "sl_atr": 1.2
      },
      "train_stats": {
       "trades": 0,
@@ -2535,7 +2598,7 @@
    "tokyo_enabled": false,
    "live_params": {
     "displacement_atr": 0.6,
-    "mss_lookback": 4
+    "strength_mode": "spec"
    },
    "folds": [
     {
@@ -2549,7 +2612,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2577,7 +2640,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2605,7 +2668,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2633,7 +2696,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2705,8 +2768,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -2719,8 +2783,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2747,8 +2812,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2775,8 +2841,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2803,8 +2870,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -2877,7 +2945,7 @@
    "tokyo_enabled": false,
    "live_params": {
     "displacement_atr": 0.6,
-    "mss_lookback": 4
+    "strength_mode": "spec"
    },
    "folds": [
     {
@@ -2891,7 +2959,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2919,7 +2987,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2947,7 +3015,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -2975,7 +3043,7 @@
      ],
      "params": {
       "displacement_atr": 0.6,
-      "mss_lookback": 4
+      "strength_mode": "spec"
      },
      "train_stats": {
       "trades": 0,
@@ -3048,8 +3116,9 @@
    },
    "tokyo_enabled": false,
    "live_params": {
-    "sl_atr": 1.0,
-    "adx_min": 25.0
+    "strength_mode": "spec",
+    "rsi_window": 1,
+    "sl_atr": 1.0
    },
    "folds": [
     {
@@ -3062,8 +3131,9 @@
       "2026-05-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -3090,8 +3160,9 @@
       "2026-08-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -3118,8 +3189,9 @@
       "2026-11-25"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
@@ -3146,8 +3218,9 @@
       "2026-12-02"
      ],
      "params": {
-      "sl_atr": 1.0,
-      "adx_min": 25.0
+      "strength_mode": "spec",
+      "rsi_window": 1,
+      "sl_atr": 1.0
      },
      "train_stats": {
       "trades": 0,
