@@ -90,9 +90,12 @@ active hours.
 convention were fixed in this file before any round-5 data was read. They were not tuned on any data.
 
 **Feasibility note (context, not a rule).** With a spread cost of about 0.1–0.2R per trade, the
-PF ≥ 1.35 gate needs roughly 57–62 % wins at a 1.2R target and about 62–67 % at 1.0R. The 60 %
-decided win-rate gate is therefore the binding test at 1.2R. Round 4's RN1 measured 41 % wins at a
-similar reward-to-risk.
+PF ≥ 1.35 gate needs roughly 57–62 % wins at a 1.2R target. The 60 % decided win-rate gate and the
+PF gate therefore test about the same thing at 1.2R. Round 4's RN1 measured 41 % wins at a similar
+reward-to-risk.
+
+*Clarification, 2 Dec 2026, made before any round-5 data was read: the 1.0R figure was removed from
+this note. No rule, parameter or gate changed.*
 
 ## 4. Statistics and gates
 
