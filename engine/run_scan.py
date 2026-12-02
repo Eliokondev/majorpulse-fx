@@ -97,8 +97,11 @@ def main() -> int:
             state = combo["status"] if combo else "UNVALIDATED"
             if strat in C.POOLED_QUARANTINE:        # spec v3: disproven by the pooled test, never publish
                 state = "QUARANTINED"
+            override = C.MANUAL_OVERRIDES.get(f"{pair}:{strat}")
+            if override and state != "ACTIVE" and combo:
+                state = "OVERRIDE"
             scanned.append({"pair": pair, "strategy": strat, "status": state})
-            if state != "ACTIVE":
+            if state not in ("ACTIVE", "OVERRIDE"):
                 continue
             setups = generate_setups(pair, strat, feats, ctx, combo.get("live_params"),
                                      start_i=len(feats) - LOOKBACK_BARS,
@@ -123,6 +126,9 @@ def main() -> int:
                 js["timeframe"] = "H1" if strat in C.H1_STRATEGIES else "M15"
                 js["validated_pf"] = combo["oos"]["profit_factor"]
                 js["validated_trades"] = combo["oos"]["trades"]
+                if state == "OVERRIDE":
+                    js["override"] = True
+                    js["override_note"] = override
                 candidates.append(js)
 
     open_recs = [s for s in ledger["signals"] if s["status"] in P.OPEN]
@@ -158,6 +164,7 @@ def main() -> int:
         "news": {"ok": news.get("ok"), "source": news.get("source"), "upcoming": upcoming[:12]},
         "validation_generated_at": validation.get("generated_at"),
         "active_combos": sum(1 for c in validation.get("combos", []) if c["status"] == "ACTIVE"),
+        "override_combos": [{"combo": k, "note": v} for k, v in C.MANUAL_OVERRIDES.items()],
         "total_combos": sum(len(m.strategies) for m in C.PAIRS.values()),
     })
     log.info("scan done: %d new, %d open, %d blocked, errors=%d", len(accepted), len(open_now), len(blocked), len(errors))

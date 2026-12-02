@@ -1,10 +1,6 @@
 name: Signal Scanner
 
 on:
-  schedule:
-    # Every 15 min, Mon–Fri 00:00–21:45 UTC (Tokyo open → NY trade expiry).
-    # GitHub may start scheduled runs a few minutes late; the engine re-checks the last 2h of candles.
-    - cron: "*/15 0-21 * * 1-5"
   workflow_dispatch:
 
 permissions:

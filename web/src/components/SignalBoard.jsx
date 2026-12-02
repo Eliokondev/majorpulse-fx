@@ -67,12 +67,17 @@ export function SignalCard({ s, onOpen }) {
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-500">Verified OOS win rate</div>
+          <div className="text-[10px] uppercase tracking-wider text-slate-500">{s.override ? "OOS win rate (below gate)" : "Verified OOS win rate"}</div>
           <div className="num text-2xl font-bold text-white">{s.confidence != null ? `${s.confidence.toFixed(0)}%` : "—"}</div>
           <div className="text-[10px] text-slate-500">{s.validated_trades ? `${s.validated_trades} OOS trades · PF ${s.validated_pf}` : ""}</div>
         </div>
       </div>
 
+      {s.override && (
+        <div className="mt-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] leading-snug text-amber-200">
+          <b>BELOW VALIDATION GATES · OWNER OVERRIDE.</b> {s.override_note}
+        </div>
+      )}
       <p className="mt-2 text-[12px] text-slate-400">🎯 {s.barrier_label}</p>
 
       <div className="mt-3 grid grid-cols-3 gap-2">
@@ -105,7 +110,7 @@ export function SignalCard({ s, onOpen }) {
   );
 }
 
-function Radar({ scanned, activeCombos, totalCombos, validationAt }) {
+function Radar({ scanned, activeCombos, totalCombos, validationAt, overrides }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-panel/40 px-6 py-14 text-center">
       <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden>
@@ -122,6 +127,7 @@ function Radar({ scanned, activeCombos, totalCombos, validationAt }) {
           ? <>{activeCombos} of {totalCombos} strategy-pair modules currently pass validation{activeCombos === 0 ? ": every module is quarantined, either by its own out-of-sample gates or by the pooled 22-pair test (see Performance → Pooled research). The board stays empty rather than publish an unproven edge." : "."}</>
           : "Awaiting the first nightly walk-forward validation run — no module may publish until it passes."}
       </p>
+      {overrides?.length ? <p className="mt-2 max-w-lg text-xs text-amber-300/80">Also scanning by owner override (below gates): {overrides.map((o) => o.combo.replace(":", " · ")).join(", ")}</p> : null}
       {scanned?.length ? <p className="mt-1 text-[11px] text-slate-600">{scanned.length} modules scanned this cycle</p> : null}
     </div>
   );
@@ -155,7 +161,7 @@ export default function SignalBoard({ signals, recent, status, scanned, onOpen }
           {list.map((s) => <SignalCard key={s.id} s={s} onOpen={onOpen} />)}
         </div>
       ) : (
-        <Radar scanned={scanned} activeCombos={status?.active_combos ?? 0} totalCombos={status?.total_combos ?? 18} validationAt={status?.validation_generated_at} />
+        <Radar scanned={scanned} activeCombos={status?.active_combos ?? 0} totalCombos={status?.total_combos ?? 18} validationAt={status?.validation_generated_at} overrides={status?.override_combos} />
       )}
 
       {recent?.length ? (

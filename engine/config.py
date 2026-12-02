@@ -255,3 +255,13 @@ PATHS = Paths()
 
 def pips(pair: str, price_distance: float) -> float:
     return price_distance / PAIRS[pair].pip
+
+
+# ---- Owner overrides --------------------------------------------------------------------------------
+# Modules the owner chose to publish even though they are BELOW the validation gates. Signals from these
+# are shown with an explicit "below gates" label and their true current statistics, and are paper-tracked
+# like every other signal. Key "PAIR:STRATEGY" -> note shown on the site.
+MANUAL_OVERRIDES = {
+    "EURJPY:D": ("Owner override (2 Dec 2026). Below validation gates: last-2y OOS 58.1% WR / PF 1.86 "
+                 "(62 trades); 2020-2025 PF 0.95 (201 trades). Not a verified edge."),
+}
