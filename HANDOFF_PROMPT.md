@@ -11,10 +11,12 @@ You are a senior quantitative FX researcher and full-stack engineer. You are tak
 - **Live site:** https://eliokondev.github.io/majorpulse-fx/
 - **Read first:** `README.md` (sections "Strategy research, round 1", "round 2" and "Spec v2").
 
-## What the owner wants
+## What the owner wants (the target you are solving for)
 - A $0/month, fully automated G10 forex signals site.
-- Signals with a **verified 60–70%+ win rate** and **structure-based risk-to-reward between 1:1.0 and 1:2.0**. Targets are never forced past the nearest price barrier.
-- Ideally **daily signals across many pairs**, not a few per month.
+- **Signals on all 10 G10 pairs** (EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, USD/CHF, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY), with each pair covered by at least one ACTIVE module.
+- A **verified 60%+ win rate** out of sample, after costs.
+- **Structure-based R:R from 1:1.0 up to 1:2.0.** Targets are never forced past the nearest price barrier.
+- Ideally **daily signals**, not a few per month. Extra pairs (see below) may be used to *prove* a strategy statistically, but the 10 pairs above must be covered.
 
 ## What already exists and works (do not rebuild)
 - **Engine (Python, `/engine`):**
@@ -115,6 +117,28 @@ You are a senior quantitative FX researcher and full-stack engineer. You are tak
 4. **Report honestly:** trade count, decided win rate *and* raw win rate, profit factor, expectancy in R, Monte Carlo drawdown, and in-sample vs out-of-sample. If nothing passes, say so. Don't loosen the gates or the cost model to manufacture a pass.
 5. **Keep the existing three ACTIVE modules** unless your pooled validation proves them worse. Keep all infrastructure, workflows and the UI.
 6. **Ship it:** push to the repo; the workflows run validation and scanning automatically. Update `README.md` with the protocol and results.
+7. **Generate a new prompt (mandatory final step).** See the next section.
+
+## Final deliverable: a new, self-contained build prompt
+Once you have found the fix, meaning strategies that pass the gates on the 10 pairs, write a **new prompt** in the same style as the owner's original specs. Save it as `PROMPT_V3.md` in the repo and also paste it in your final reply. It must be complete enough that any capable AI could rebuild or maintain the system from it alone, with no other context. Include:
+
+1. **Objective:** pairs covered, win-rate and R:R targets, $0 infrastructure.
+2. **Exact pair configuration:** symbol, pip size, round-trip spread, category, and the strategies routed to each pair.
+3. **Exact strategy rules for every ACTIVE strategy:**
+   - timeframe(s) and session windows;
+   - entry conditions;
+   - stop placement;
+   - structural barrier / target logic and R:R range;
+   - breakeven rule.
+   Write each as precise formulas, with every parameter value. No vague wording.
+4. **Filters:** strength matrix, DXY, news blackout, portfolio exposure cap.
+5. **Cost model and fill assumptions.**
+6. **Validation protocol and gates,** including the pooled / multiple-testing method and the sealed holdout.
+7. **Verified results table:** per strategy and per pair, with out-of-sample trades, raw and decided win rate, profit factor, expectancy (R), Monte Carlo p95 drawdown, and in-sample vs out-of-sample. These must be the real numbers from your runs, with the data date range stated.
+8. **Automation schedule, file layout, and frontend requirements:** the existing ones, plus any changes you made.
+9. **Known limitations and risks:** sample size, regime dependence, correlation between pairs.
+
+**If you cannot hit the full target**, still write `PROMPT_V3.md`, but for the **best configuration that genuinely passes**. State clearly which pairs are covered, the real win rates, and what is still missing. Do not describe a target the data doesn't support as if it were achieved.
 
 ## Constraints
 - $0/month only: GitHub Actions, GitHub Pages, free data feeds. No API keys required (TwelveData is optional).
