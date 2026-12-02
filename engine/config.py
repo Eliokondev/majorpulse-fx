@@ -108,7 +108,7 @@ RR_TIERS = {  # strategy -> ordered tiers it may use; never above the structural
     "A": [0.8, 1.0, 1.2, 1.5, 2.0],
     "B": [0.8, 1.0, 1.3, 1.5, 2.0],
     "C": [0.8, 1.0, 1.2, 1.5],
-    "D": [0.8, 1.0, 1.3, 1.5, 2.0],
+    "D": [1.3, 1.5, 2.0],          # validated best config: low-runway D setups lose (see README)
     "E": [0.8, 1.0, 1.2, 1.5, 2.0],
 }
 TIMEFRAME_MINUTES = {"M15": 15, "M30": 30}
