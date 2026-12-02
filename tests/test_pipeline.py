@@ -49,7 +49,7 @@ def test_rr_resolver_never_forces():
     # 1.1R of runway -> 1:1.0.
     assert S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10125, "PDH")], True)["tier"] == "1:1.0"
     # Tier cap banks profit below the runway, never beyond it.
-    r = S.resolve_rr("EURUSD", "D", 1, 1.1000, 1.0990, [(1.1030, "PDH")], True, max_tier=1.0)
+    r = S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.1030, "PDH")], True, max_tier=1.0)
     assert r["tier"] == "1:1.0" and abs(r["tp"] - 1.1010) < 1e-9
     # 1.6R of runway -> 1:1.5, never 1:2.0.
     r = S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10175, "PDH")], True)
