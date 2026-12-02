@@ -1,0 +1,25 @@
+{
+ "last_scan": "2026-12-02T07:11:00+00:00",
+ "ok": true,
+ "mode": "demo",
+ "news": {
+  "ok": true,
+  "source": "demo",
+  "upcoming": [
+   {
+    "time": "2026-12-02T09:55:00+00:00",
+    "currency": "USD",
+    "title": "ISM Services PMI"
+   },
+   {
+    "time": "2026-12-03T12:15:00+00:00",
+    "currency": "GBP",
+    "title": "BoE Gov Speaks"
+   }
+  ]
+ },
+ "active_combos": 4,
+ "total_combos": 18,
+ "validation_generated_at": "2026-12-01T22:15:00+00:00",
+ "errors": []
+}

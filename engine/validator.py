@@ -1,0 +1,217 @@
+"""4-Gate Validation Protocol.
+
+Gate 1  Rolling walk-forward (9m train / 3m out-of-sample, stepped 3m). Params are
+        chosen on TRAIN only; only OOS trades are scored.
+Gate 2  Monte Carlo: 1,000 shuffles of the OOS R-sequence at 1% risk; the 95th
+        percentile max drawdown must stay <= 8%.
+Gate 3  Auto-quarantine: OOS win rate < 60% or profit factor < 1.45 -> QUARANTINED.
+Gate 4  Live paper ledger: once a combo has >= 20 closed paper trades, the same
+        60% / 1.45 thresholds apply to live results too.
+
+A combo with too few OOS trades is QUARANTINED as statistically unproven —
+the engine never publishes a strategy it cannot measure.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+from . import config as C
+from .signal_engine import MarketContext, build_features, generate_setups, walk_trade
+
+log = logging.getLogger("majorpulse.validator")
+V = C.VALIDATION
+LIVE_MIN_TRADES = 20
+
+
+# --------------------------------------------------------------------------- metrics
+def trade_stats(rs: list[float]) -> dict:
+    rs = [r for r in rs if r is not None]
+    n = len(rs)
+    if n == 0:
+        return dict(trades=0, win_rate=None, profit_factor=None, expectancy_r=None, total_r=0.0)
+    arr = np.asarray(rs, dtype=float)
+    gains, losses = arr[arr > 0].sum(), -arr[arr <= 0].sum()
+    pf = float(gains / losses) if losses > 0 else (float("inf") if gains > 0 else 0.0)
+    return dict(trades=n, win_rate=round(float((arr > 0).mean()), 4),
+                profit_factor=round(pf, 3) if np.isfinite(pf) else 99.0,
+                expectancy_r=round(float(arr.mean()), 4), total_r=round(float(arr.sum()), 3))
+
+
+def max_drawdown_pct(rs: np.ndarray, risk_pct: float) -> float:
+    eq = np.cumprod(1 + rs * risk_pct / 100.0)
+    peak = np.maximum.accumulate(np.concatenate([[1.0], eq]))[1:]
+    return float(((peak - eq) / peak).max() * 100) if len(eq) else 0.0
+
+
+def monte_carlo(rs: list[float], runs: int = V.mc_runs, risk_pct: float = V.risk_per_trade_pct,
+                seed: int = 7) -> dict:
+    if len(rs) < 2:
+        return dict(dd_p50=None, dd_p95=None, runs=0)
+    rng = np.random.default_rng(seed)
+    arr = np.asarray(rs, dtype=float)
+    dds = np.array([max_drawdown_pct(rng.permutation(arr), risk_pct) for _ in range(runs)])
+    return dict(dd_p50=round(float(np.percentile(dds, 50)), 2),
+                dd_p95=round(float(np.percentile(dds, 95)), 2), runs=runs)
+
+
+def _tier_bucket(tier: str) -> str:
+    return "1:2.0" if tier == "1:2.0" else "1:1.2-1.5"
+
+
+# --------------------------------------------------------------------------- simulation
+def simulate(setups, bars: pd.DataFrame) -> list[dict]:
+    trades = []
+    for s in setups:
+        window = bars.loc[s.signal_time - pd.Timedelta(minutes=15): s.expiry + pd.Timedelta(minutes=15)]
+        res = walk_trade(s, window)
+        if res["status"] in ("CANCELLED", "PENDING") or res["r"] is None:
+            continue
+        trades.append(dict(time=s.signal_time, r=res["r"], status=res["status"], tier=s.tier,
+                           session=s.session, direction=s.direction))
+    return trades
+
+
+def _month_add(ts: pd.Timestamp, months: int) -> pd.Timestamp:
+    return ts + pd.DateOffset(months=months)
+
+
+def walk_forward(pair: str, strategy: str, feats: pd.DataFrame, ctx: MarketContext) -> dict:
+    grid = C.PARAM_GRID[strategy]
+    bars = ctx.m15[pair]
+    by_param = []
+    for p in grid:
+        setups = generate_setups(pair, strategy, feats, ctx, p, start_i=200, allow_tokyo=True)
+        by_param.append((p, pd.DataFrame(simulate(setups, bars))))
+
+    start = feats.index[0].normalize()
+    end = feats.index[-1]
+    folds, oos = [], []
+    k = 0
+    while True:
+        tr0 = _month_add(start, k * V.step_months)
+        tr1 = _month_add(tr0, V.train_months)
+        te1 = _month_add(tr1, V.test_months)
+        if tr1 >= end:
+            break
+        te1 = min(te1, end)
+        best, best_key = None, None
+        for p, df in by_param:
+            tr = df[(df["time"] >= tr0) & (df["time"] < tr1)] if not df.empty else df
+            st = trade_stats(tr["r"].tolist() if not tr.empty else [])
+            if st["trades"] < V.min_train_trades:
+                continue
+            key = (min(st["profit_factor"], 10), st["expectancy_r"])
+            if best_key is None or key > best_key:
+                best, best_key = (p, df, st), key
+        if best is None:  # nothing tradeable in train: fall back to spec defaults (first grid item)
+            p, df = by_param[0]
+            best = (p, df, trade_stats([]))
+        p, df, tr_st = best
+        te = df[(df["time"] >= tr1) & (df["time"] < te1)] if not df.empty else df
+        te_st = trade_stats(te["r"].tolist() if not te.empty else [])
+        folds.append(dict(train=[tr0.date().isoformat(), tr1.date().isoformat()],
+                          test=[tr1.date().isoformat(), te1.date().isoformat()],
+                          params=p, train_stats=tr_st, test_stats=te_st))
+        if not te.empty:
+            oos.append(te)
+        if te1 >= end:
+            break
+        k += 1
+    oos_df = pd.concat(oos) if oos else pd.DataFrame(columns=["time", "r", "status", "tier", "session"])
+    return dict(folds=folds, oos=oos_df, live_params=folds[-1]["params"] if folds else grid[0])
+
+
+# --------------------------------------------------------------------------- gates
+def evaluate_combo(pair: str, strategy: str, wf: dict, live: dict | None) -> dict:
+    oos = wf["oos"]
+    rs = oos["r"].tolist() if not oos.empty else []
+    st = trade_stats(rs)
+    mc = monte_carlo(rs)
+    tiers = {b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
+             else trade_stats([]) for b in ("1:1.2-1.5", "1:2.0")}
+    tokyo = trade_stats(oos[oos["session"] == "TOKYO"]["r"].tolist()) if not oos.empty else trade_stats([])
+    reasons = []
+    g1 = st["trades"] >= V.min_oos_trades
+    if not g1:
+        reasons.append(f"Only {st['trades']} OOS trades (< {V.min_oos_trades})")
+    g2 = mc["dd_p95"] is not None and mc["dd_p95"] <= V.mc_dd_limit_pct
+    if mc["dd_p95"] is not None and not g2:
+        reasons.append(f"MC p95 drawdown {mc['dd_p95']}% > {V.mc_dd_limit_pct}%")
+    g3 = st["trades"] > 0 and st["win_rate"] >= V.min_win_rate and st["profit_factor"] >= V.min_profit_factor
+    if st["trades"] > 0 and not g3:
+        reasons.append(f"OOS WR {st['win_rate']:.1%} / PF {st['profit_factor']} below 60% / 1.45")
+    g4 = True
+    if live and live.get("trades", 0) >= LIVE_MIN_TRADES:
+        g4 = live["win_rate"] >= V.min_win_rate and live["profit_factor"] >= V.min_profit_factor
+        if not g4:
+            reasons.append(f"Live paper WR {live['win_rate']:.1%} / PF {live['profit_factor']} below gate")
+    status = "ACTIVE" if (g1 and g2 and g3 and g4) else "QUARANTINED"
+    return dict(pair=pair, symbol=C.PAIRS[pair].symbol, strategy=strategy,
+                strategy_name=C.STRATEGY_NAMES[strategy], status=status, reasons=reasons,
+                gates=dict(walk_forward=g1, monte_carlo=g2, win_rate_pf=g3, live_paper=g4),
+                oos=st, monte_carlo=mc, by_tier=tiers, tokyo=tokyo,
+                tokyo_enabled=bool(status == "ACTIVE" and tokyo["trades"] >= V.tokyo_min_trades
+                                   and (tokyo["win_rate"] or 0) >= V.min_win_rate),
+                live_params=wf["live_params"], folds=wf["folds"], live_paper=live)
+
+
+def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dict:
+    live_by_combo = live_by_combo or {}
+    combos, all_oos = [], []
+    for pair, meta in C.PAIRS.items():
+        feats = build_features(pair, ctx)
+        for strat in meta.strategies:
+            log.info("walk-forward %s %s", pair, strat)
+            wf = walk_forward(pair, strat, feats, ctx)
+            res = evaluate_combo(pair, strat, wf, live_by_combo.get(f"{pair}:{strat}"))
+            combos.append(res)
+            if not wf["oos"].empty:
+                o = wf["oos"].copy()
+                o["combo"] = f"{pair}:{strat}"
+                o["active"] = res["status"] == "ACTIVE"
+                all_oos.append(o)
+    oos = pd.concat(all_oos).sort_values("time") if all_oos else pd.DataFrame(columns=["time", "r", "tier", "active"])
+
+    def curve(df):
+        if df.empty:
+            return []
+        eq = df["r"].cumsum()
+        step = max(1, len(df) // 300)
+        return [dict(t=t.isoformat(), r=round(float(v), 3)) for t, v in zip(df["time"].iloc[::step], eq.iloc[::step])]
+
+    active = oos[oos["active"]] if not oos.empty else oos
+    summary = dict(
+        all_combos=trade_stats(oos["r"].tolist() if not oos.empty else []),
+        active_combos=trade_stats(active["r"].tolist() if not active.empty else []),
+        by_tier={b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
+                 else trade_stats([]) for b in ("1:1.2-1.5", "1:2.0")},
+        n_active=sum(c["status"] == "ACTIVE" for c in combos),
+        n_quarantined=sum(c["status"] != "ACTIVE" for c in combos),
+    )
+    first = min(df.index[0] for df in ctx.m15.values())
+    last = max(df.index[-1] for df in ctx.m15.values())
+    return dict(generated_at=datetime.now(timezone.utc).isoformat(), mode="live",
+                data_range=[first.isoformat(), last.isoformat()],
+                protocol=dict(train_months=V.train_months, test_months=V.test_months, step_months=V.step_months,
+                              mc_runs=V.mc_runs, mc_dd_limit_pct=V.mc_dd_limit_pct,
+                              min_win_rate=V.min_win_rate, min_profit_factor=V.min_profit_factor,
+                              min_oos_trades=V.min_oos_trades,
+                              notes=["Spread charged on every trade; SL assumed first when SL and TP share a candle.",
+                                     "Historical news blackout is not simulated (no free historical calendar)."]),
+                summary=summary, equity_curve_oos_all=curve(oos), equity_curve_oos_active=curve(active),
+                combos=combos)
+
+
+def load_validation() -> dict:
+    if C.PATHS.validation.exists():
+        return json.loads(C.PATHS.validation.read_text())
+    return {"combos": [], "mode": "none"}
+
+
+def combo_status(validation: dict) -> dict[str, dict]:
+    return {f"{c['pair']}:{c['strategy']}": c for c in validation.get("combos", [])}
