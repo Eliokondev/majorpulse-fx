@@ -88,7 +88,7 @@ def test_full_pipeline():
     assert run_scan.main() == 0
     for p in (C.PATHS.signals, C.PATHS.strength, C.PATHS.status, C.PATHS.ledger):
         assert p.exists(), p
-    assert len(list(C.PATHS.candles_dir.glob("*.json"))) == 10
+    assert len(list(C.PATHS.candles_dir.glob("*.json"))) == 20  # M15 + H1 per pair
     st = json.loads(C.PATHS.strength.read_text())
     assert set(st["scores"]) == set(C.CURRENCIES)
 

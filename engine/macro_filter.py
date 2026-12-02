@@ -50,6 +50,26 @@ def currency_strength(h1: dict[str, pd.DataFrame], norm_window: int = 500) -> pd
     return (100 * np.tanh(composite / 1.5)).round(1)
 
 
+def currency_strength_rank(h1: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Spec v2: 24h % ROC of all 10 pairs, netted per currency (base +, quote -),
+    then cross-sectionally rank-normalised to [-100, +100] (strongest = +100)."""
+    idx = None
+    for df in h1.values():
+        idx = df.index if idx is None else idx.intersection(df.index)
+    net = pd.DataFrame(0.0, index=idx, columns=C.CURRENCIES)
+    cnt = {c: 0 for c in C.CURRENCIES}
+    for pair, meta in C.PAIRS.items():
+        roc = h1[pair]["close"].reindex(idx).pct_change(24) * 100
+        net[meta.base] += roc
+        net[meta.quote] -= roc
+        cnt[meta.base] += 1
+        cnt[meta.quote] += 1
+    for c in C.CURRENCIES:
+        net[c] /= cnt[c]
+    rank = net.rank(axis=1, ascending=False, method="first")      # 1 = strongest
+    return (100 - (rank - 1) * 200 / 7).where(net.notna().all(axis=1)).round(1)
+
+
 def strength_ranks(row: pd.Series) -> dict[str, int]:
     order = row.sort_values(ascending=False).index.tolist()
     return {cur: order.index(cur) + 1 for cur in row.index}

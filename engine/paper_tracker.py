@@ -9,7 +9,8 @@ import pandas as pd
 
 from . import config as C
 from .signal_engine import walk_trade
-from .validator import trade_stats
+from .data_fetcher import resample
+from .validator import _tier_bucket, trade_stats
 
 OPEN = ("PENDING", "ACTIVE")
 CLOSED = ("TP_HIT", "SL_HIT", "BE_HIT", "EXPIRED")
@@ -39,10 +40,16 @@ def add_signals(ledger: dict, signals: list[dict]) -> int:
 
 
 def update(ledger: dict, m15: dict[str, pd.DataFrame]) -> None:
+    h1_cache: dict = {}
     for rec in ledger["signals"]:
         if rec["status"] not in OPEN or rec["pair"] not in m15:
             continue
-        res = walk_trade(rec, m15[rec["pair"]])
+        bars = m15[rec["pair"]]
+        if int(rec.get("bar_minutes") or 15) == 60:      # spec v2: H1 trades are walked on H1 bars
+            if rec["pair"] not in h1_cache:
+                h1_cache[rec["pair"]] = resample(bars, "1h")
+            bars = h1_cache[rec["pair"]]
+        res = walk_trade(rec, bars)
         rec["status"] = res["status"]
         rec["fill_time"] = res.get("fill_time") or rec.get("fill_time")
         if res["status"] in CLOSED or res["status"] == "CANCELLED":
@@ -62,10 +69,12 @@ def update(ledger: dict, m15: dict[str, pd.DataFrame]) -> None:
 def recompute_stats(ledger: dict) -> None:
     closed = sorted([s for s in ledger["signals"] if s["status"] in CLOSED], key=lambda s: s["exit_time"])
     rs = [s["r"] for s in closed]
-    by = lambda key: {k: trade_stats([s["r"] for s in closed if key(s) == k]) for k in {key(s) for s in closed}}
+    sts = [s["status"] for s in closed]
+    by = lambda key: {k: trade_stats([s["r"] for s in closed if key(s) == k], [s["status"] for s in closed if key(s) == k])
+                      for k in {key(s) for s in closed}}
     ledger["stats"] = dict(
-        overall=trade_stats(rs),
-        by_tier=by(lambda s: "1:2.0" if s["tier"] == "1:2.0" else "1:0.8-1.5"),
+        overall=trade_stats(rs, sts),
+        by_tier=by(lambda s: _tier_bucket(s["tier"])),
         by_strategy=by(lambda s: s["strategy"]),
         by_combo=by(lambda s: f"{s['pair']}:{s['strategy']}"),
         outcomes={k: sum(1 for s in closed if s["status"] == k) for k in CLOSED},

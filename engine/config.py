@@ -39,19 +39,21 @@ class PairMeta:
         return "USD" in (self.base, self.quote)
 
 
+# Spec v2 (Dec 2026): round-trip spread/slippage per pair; H1 strategy routing S1/S2/S3.
+# "D" (H1 Trend Pullback on M15) stays on the trend pairs; it is the module that passed v1 validation.
 PAIRS: dict[str, PairMeta] = {
     p.key: p
     for p in [
-        PairMeta("EUR/USD", "EUR", "USD", 0.0001, 0.8, "MAJOR", "EURUSD=X", "EUR-USD", ("A", "B", "C", "D"), False),
-        PairMeta("GBP/USD", "GBP", "USD", 0.0001, 0.8, "MAJOR", "GBPUSD=X", "GBP-USD", ("A", "B", "D"), False),
-        PairMeta("USD/JPY", "USD", "JPY", 0.01, 0.8, "MAJOR", "USDJPY=X", "USD-JPY", ("A", "B", "D"), True),
-        PairMeta("USD/CAD", "USD", "CAD", 0.0001, 1.2, "MAJOR", "USDCAD=X", "USD-CAD", ("C",), False),
-        PairMeta("AUD/USD", "AUD", "USD", 0.0001, 1.0, "MAJOR", "AUDUSD=X", "AUD-USD", ("B", "C", "D"), True),
-        PairMeta("USD/CHF", "USD", "CHF", 0.0001, 1.2, "MAJOR", "USDCHF=X", "USD-CHF", ("C",), False),
-        PairMeta("NZD/USD", "NZD", "USD", 0.0001, 1.4, "MAJOR", "NZDUSD=X", "NZD-USD", ("B", "C", "D"), True),
-        PairMeta("EUR/GBP", "EUR", "GBP", 0.0001, 1.2, "CROSS", "EURGBP=X", "EUR-GBP", ("C",), False),
-        PairMeta("EUR/JPY", "EUR", "JPY", 0.01, 1.5, "CROSS", "EURJPY=X", "EUR-JPY", ("A", "B", "D"), True),
-        PairMeta("GBP/JPY", "GBP", "JPY", 0.01, 1.8, "CROSS", "GBPJPY=X", "GBP-JPY", ("A", "B", "D"), True, 4.0),
+        PairMeta("EUR/USD", "EUR", "USD", 0.0001, 1.5, "MAJOR", "EURUSD=X", "EUR-USD", ("S1_BREAKOUT", "S2_SWEEP", "D"), False),
+        PairMeta("GBP/USD", "GBP", "USD", 0.0001, 1.6, "MAJOR", "GBPUSD=X", "GBP-USD", ("S1_BREAKOUT", "S2_SWEEP", "D"), False),
+        PairMeta("USD/JPY", "USD", "JPY", 0.01, 1.5, "MAJOR", "USDJPY=X", "USD-JPY", ("S1_BREAKOUT", "S3_REVERSION", "D"), True),
+        PairMeta("USD/CAD", "USD", "CAD", 0.0001, 1.8, "MAJOR", "USDCAD=X", "USD-CAD", ("S3_REVERSION", "S2_SWEEP"), False),
+        PairMeta("AUD/USD", "AUD", "USD", 0.0001, 1.6, "MAJOR", "AUDUSD=X", "AUD-USD", ("S2_SWEEP", "S3_REVERSION", "D"), True),
+        PairMeta("USD/CHF", "USD", "CHF", 0.0001, 1.8, "MAJOR", "USDCHF=X", "USD-CHF", ("S3_REVERSION", "S1_BREAKOUT"), False),
+        PairMeta("NZD/USD", "NZD", "USD", 0.0001, 1.9, "MAJOR", "NZDUSD=X", "NZD-USD", ("S2_SWEEP", "S1_BREAKOUT", "D"), True),
+        PairMeta("EUR/GBP", "EUR", "GBP", 0.0001, 2.0, "CROSS", "EURGBP=X", "EUR-GBP", ("S3_REVERSION", "S2_SWEEP"), False),
+        PairMeta("EUR/JPY", "EUR", "JPY", 0.01, 2.1, "CROSS", "EURJPY=X", "EUR-JPY", ("S1_BREAKOUT", "S2_SWEEP", "D"), True),
+        PairMeta("GBP/JPY", "GBP", "JPY", 0.01, 2.5, "CROSS", "GBPJPY=X", "GBP-JPY", ("S1_BREAKOUT", "S2_SWEEP", "D"), True, 4.0),
     ]
 }
 
@@ -75,7 +77,38 @@ STRATEGY_NAMES = {
     "C": "Squeeze Mean-Reversion",
     "D": "H1 Trend Pullback",
     "E": "RSI(2) Trend Pullback",
+    "S1_BREAKOUT": "H1 Session Breakout & Pullback",
+    "S2_SWEEP": "H4/H1 Liquidity Sweep Reversal",
+    "S3_REVERSION": "Bollinger Range Reversion",
 }
+
+# ---- Spec v2: H1 strategy parameters -----------------------------------------
+H1_STRATEGIES = ("S1_BREAKOUT", "S2_SWEEP", "S3_REVERSION")
+H1_ACTIVE_CLOSE_HOURS = (7, 17)       # evaluate H1 candles that CLOSE between 07:00 and 17:00 UTC
+H1_MIN_STOP_PIPS = 6.0
+H1_RUNWAY_FRACTION = 0.92             # target = 92% of the structural runway (front-run buffer)
+H1_BE_MIN_TARGET = 1.5                # trades targeting >= 1.5R move SL to BE (+0.5 pip) at +1R
+H1_BE_OFFSET_PIPS = 0.5
+H1_MAX_HOLD_HOURS = 72                # not in spec: unresolved trades close at market after 3 days
+H1_RR = {"S1_BREAKOUT": (1.2, 2.0), "S2_SWEEP": (1.0, 1.8), "S3_REVERSION": (1.0, 1.5)}
+H1_PARAMS = {
+    "S1_BREAKOUT": dict(strength_diff=25.0, sl_atr=1.3, swing_bars=120),
+    "S2_SWEEP": dict(wick=0.40, rsi_sell=64.0, rsi_buy=36.0, sl_atr=1.0, swing_bars=48),
+    "S3_REVERSION": dict(adx_max=23.0, rsi_buy=42.0, rsi_sell=58.0, sl_atr=1.2, bb_dev=2.0),
+}
+
+
+@dataclass(frozen=True)
+class H1ValidationConfig:
+    days: int = 730
+    is_fraction: float = 0.70
+    min_oos_trades: int = 15
+    min_decided_win_rate: float = 0.60
+    min_profit_factor: float = 1.35
+    mc_dd_limit_pct: float = 8.5
+
+
+H1_VALIDATION = H1ValidationConfig()
 
 # ---- Sessions (UTC, minutes from midnight; end exclusive) -------------------
 def _m(h: int, m: int = 0) -> int:
@@ -111,7 +144,7 @@ RR_TIERS = {  # strategy -> ordered tiers it may use; never above the structural
     "D": [1.3, 1.5, 2.0],          # validated best config: low-runway D setups lose (see README)
     "E": [0.8, 1.0, 1.2, 1.5, 2.0],
 }
-TIMEFRAME_MINUTES = {"M15": 15, "M30": 30}
+TIMEFRAME_MINUTES = {"M15": 15, "M30": 30, "H1": 60}
 BREAKEVEN_TRIGGER_R = 1.0
 ADX_TREND_UNLOCK = 25.0
 

@@ -24,7 +24,8 @@ export default function ChartDrawer({ signal, candlesUrl, onClose }) {
     if (!signal || !box.current) return;
     let chart, disposed = false;
     const prec = signal.pair.endsWith("JPY") ? 3 : 5;
-    fetch(candlesUrl(signal.pair), { cache: "no-store" })
+    const h1 = signal.bar_minutes === 60 || signal.timeframe === "H1";
+    fetch(candlesUrl(h1 ? `${signal.pair}_H1` : signal.pair), { cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then((js) => {
         if (disposed) return;
@@ -65,7 +66,7 @@ export default function ChartDrawer({ signal, candlesUrl, onClose }) {
           pl(L.pdh, "#c084fc", "PDH", LineStyle.Dotted, 1);
           pl(L.pdl, "#c084fc", "PDL", LineStyle.Dotted, 1);
         }
-        const t = Math.floor(new Date(signal.signal_time).getTime() / 1000) - 900;
+        const t = Math.floor(new Date(signal.signal_time).getTime() / 1000) - 60 * (signal.bar_minutes || 15);
         const nearest = rows.reduce((best, r) => (Math.abs(r[0] - t) < Math.abs(best - t) ? r[0] : best), rows[0]?.[0]);
         if (nearest && Math.abs(nearest - t) < 3600 * 6) {
           createSeriesMarkers(candles, [{
@@ -89,7 +90,7 @@ export default function ChartDrawer({ signal, candlesUrl, onClose }) {
           <div className="flex items-center gap-3">
             <h2 className="text-xl font-bold text-white">{signal.symbol}</h2>
             <span className={`rounded-md px-2 py-0.5 text-xs font-black ${buy ? "bg-buy text-ink" : "bg-sell text-white"}`}>{signal.side}</span>
-            <span className="text-sm text-slate-400">{signal.strategy_name} · {signal.tier} · M15</span>
+            <span className="text-sm text-slate-400">{signal.strategy_name} · {signal.tier} · {signal.bar_minutes === 60 || signal.timeframe === "H1" ? "H1" : "M15"}</span>
           </div>
           <button onClick={onClose} className="rounded-md px-2 py-1 text-slate-400 ring-1 ring-line hover:text-white">Close ✕</button>
         </div>

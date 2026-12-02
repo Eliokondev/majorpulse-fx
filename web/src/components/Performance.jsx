@@ -69,7 +69,7 @@ export default function Performance({ validation, ledger }) {
       <div>
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Live paper-traded ledger</h2>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
-          <Kpi label="Win rate" value={pct(live.win_rate)} sub={`${live.trades || 0} closed trades`} tone={(live.win_rate ?? 0) >= 0.6 ? "text-buy" : "text-white"} />
+          <Kpi label="Decided win rate" value={pct(live.decided_win_rate ?? live.win_rate)} sub={`${live.trades || 0} closed · ${live.breakevens || 0} BE excluded · raw ${pct(live.win_rate)}`} tone={(live.decided_win_rate ?? live.win_rate ?? 0) >= 0.6 ? "text-buy" : "text-white"} />
           <Kpi label="Profit factor" value={live.profit_factor ?? "—"} />
           <Kpi label="Expectancy" value={fmtR(live.expectancy_r, 3)} sub="per trade, net of spread" />
           <Kpi label="Net result" value={fmtR(live.total_r, 1)} tone={(live.total_r ?? 0) >= 0 ? "text-buy" : "text-sell"} />
@@ -101,7 +101,7 @@ export default function Performance({ validation, ledger }) {
             <div className="flex justify-between"><dt className="text-slate-400">Last validation</dt><dd>{ago(validation?.generated_at)}</dd></div>
           </dl>
         </div>
-        {["1:0.8-1.5", "1:2.0"].map((t) => (
+        {["1:0.8-1.5", "1:1.5-2.0"].map((t) => (
           <div key={t} className="rounded-xl border border-line bg-panel p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">Tier {t}</h3>
             <dl className="space-y-1.5 text-sm">
@@ -118,7 +118,7 @@ export default function Performance({ validation, ledger }) {
           <table className="w-full min-w-[900px] text-sm">
             <thead className="bg-panel text-left text-[11px] uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-3 py-2">Pair</th><th>Strategy</th><th>Status</th><th className="text-right">OOS trades</th><th className="text-right">Win rate</th>
+                <th className="px-3 py-2">Pair</th><th>Strategy</th><th>Status</th><th className="text-right">OOS trades</th><th className="text-right">Decided WR</th>
                 <th className="text-right">PF</th><th className="text-right">MC p95 DD</th><th className="text-center">WF · MC · WR/PF · Live</th><th className="px-3">Notes</th>
               </tr>
             </thead>
@@ -126,15 +126,15 @@ export default function Performance({ validation, ledger }) {
               {combos.map((c) => (
                 <tr key={`${c.pair}${c.strategy}`} className="border-t border-line">
                   <td className="px-3 py-2 font-semibold text-white">{c.symbol}</td>
-                  <td className="text-slate-300">{c.strategy} · {c.strategy_name}</td>
+                  <td className="text-slate-300">{c.strategy_name} <span className="text-[10px] text-slate-500">{c.timeframe || "M15"}</span></td>
                   <td><Pill status={c.status} /></td>
                   <td className="num text-right">{c.oos?.trades ?? 0}</td>
-                  <td className={`num text-right ${(c.oos?.win_rate ?? 0) >= 0.6 ? "text-buy" : "text-slate-300"}`}>{pct(c.oos?.win_rate)}</td>
+                  <td className={`num text-right ${(c.oos?.decided_win_rate ?? c.oos?.win_rate ?? 0) >= 0.6 ? "text-buy" : "text-slate-300"}`} title={`raw WR ${pct(c.oos?.win_rate)}`}>{pct(c.oos?.decided_win_rate ?? c.oos?.win_rate)}</td>
                   <td className="num text-right">{c.oos?.profit_factor ?? "—"}</td>
                   <td className="num text-right">{c.monte_carlo?.dd_p95 != null ? `${c.monte_carlo.dd_p95}%` : "—"}</td>
                   <td className="num text-center tracking-[0.4em]"><Check ok={c.gates?.walk_forward} /><Check ok={c.gates?.monte_carlo} /><Check ok={c.gates?.win_rate_pf} /><Check ok={c.gates?.live_paper} /></td>
                   <td className="max-w-[340px] truncate px-3 text-[11px] text-slate-500" title={(c.reasons || []).join("; ")}>
-                    {c.tokyo_enabled ? "Tokyo enabled. " : ""}{(c.reasons || []).join("; ") || "All gates passed"}
+                    {c.tokyo_enabled ? "Tokyo enabled. " : ""}{(c.reasons || []).join("; ") || "All gates passed"}{c.is_stats ? ` · IS: ${c.is_stats.trades} tr, ${pct(c.is_stats.decided_win_rate)} dWR, PF ${c.is_stats.profit_factor ?? "—"}` : ""}
                   </td>
                 </tr>
               ))}
@@ -144,7 +144,7 @@ export default function Performance({ validation, ledger }) {
         </div>
         {validation?.protocol && (
           <p className="mt-2 text-[11px] text-slate-500">
-            Protocol: {validation.protocol.train_months}m train / {validation.protocol.test_months}m out-of-sample, stepped {validation.protocol.step_months}m · {validation.protocol.mc_runs} Monte Carlo shuffles (p95 DD ≤ {validation.protocol.mc_dd_limit_pct}% at 1% risk) · gate WR ≥ {validation.protocol.min_win_rate * 100}% & PF ≥ {validation.protocol.min_profit_factor} with ≥ {validation.protocol.min_oos_trades} OOS trades. {(validation.protocol.notes || []).join(" ")}
+            H1 modules: 730 days, 70% in-sample / 30% out-of-sample · gate ≥15 OOS trades, decided WR ≥ 60% (breakevens excluded), PF ≥ 1.35, MC p95 DD ≤ 8.5%. M15 module D: {validation.protocol.train_months}m train / {validation.protocol.test_months}m out-of-sample, stepped {validation.protocol.step_months}m · {validation.protocol.mc_runs} Monte Carlo shuffles (p95 DD ≤ {validation.protocol.mc_dd_limit_pct}% at 1% risk) · gate WR ≥ {validation.protocol.min_win_rate * 100}% & PF ≥ {validation.protocol.min_profit_factor} with ≥ {validation.protocol.min_oos_trades} OOS trades. {(validation.protocol.notes || []).join(" ")}
           </p>
         )}
       </div>

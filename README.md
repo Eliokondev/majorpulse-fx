@@ -5,7 +5,7 @@
 An autonomous signals terminal for the 10 most liquid G10 pairs (EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, USD/CHF, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY), running at a **$0/month** infrastructure cost.
 
 - **Engine** (`/engine`, Python): free data feeds → DXY and 8-currency strength gates → 3 regime-gated strategies → structural R:R resolver → news circuit breaker → portfolio exposure rules → paper-trading ledger.
-- **Automation** (`/.github/workflows`): a scan every 15 minutes on weekdays, plus a nightly walk-forward validation that commits JSON state to `/data`.
+- **Automation** (`/.github/workflows`): `hourly_scanner.yml` at :01 of every hour 07:01–17:01 UTC Mon–Fri, right after each H1 close; `signal_scanner.yml` every 15 minutes for the M15 module (D) and paper tracking; `nightly_validation.yml` for validation. All of them commit JSON state to `/data`.
 - **Terminal** (`/web`, React + Vite + Tailwind + TradingView Lightweight Charts): a static site that reads `/data` straight from GitHub.
 
 > **Honesty note.** The 60–70% win rate is a *target the gates enforce*, not a promise. A strategy-pair module publishes signals only after its out-of-sample results clear **≥60% WR, PF ≥1.45, ≥30 OOS trades, and Monte Carlo p95 drawdown ≤8%**. If no module passes, the board stays in "Scanning" mode on purpose. Nothing here is financial advice.
@@ -102,3 +102,12 @@ Changes: R:R tiers now start at **1:0.8 and 1:1.0** (user decision); added optio
 - **M30 vs M15:** M30 was marginally better for mean-reversion and sweep setups (PF +0.03–0.05), but still unprofitable overall.
 - 33 cells passed the gates in exploration. **On the holdout they pooled to 41% WR / PF 0.58.**
 - With the 1:0.8 floor in production, **EUR/JPY Strategy D fell to 57.3% WR (PF 1.80, 75 trades) and was quarantined.** The newly admitted low-runway setups were weaker than the ones the old 1:1.3 floor allowed.
+
+## Spec v2: H1 engine (2 Dec 2026)
+- **Strategies** (`engine/h1_strategies.py`): S1_BREAKOUT (R:R 1.2–2.0), S2_SWEEP (1.0–1.8), S3_REVERSION (1.0–1.5), evaluated on H1 candles closing 07:00–17:00 UTC. Rules: half-spread adverse entry slippage, stops under 6 pips rejected, target = min(max R, 0.92 × structural runway), and a breakeven stop (+0.5 pip) at +1R for targets ≥1.5R.
+- **Costs:** the round-trip spread per pair from the spec (1.5–2.5 pips) is charged on every trade, including Strategy D.
+- **Strength matrix:** 24h % ROC, netted per currency and rank-normalised to −100…+100.
+- **Validation:** last 730 days of H1, 70% in-sample / 30% out-of-sample. Gate: ≥15 OOS trades, decided WR ≥60% (breakevens excluded), PF ≥1.35, Monte Carlo p95 drawdown ≤8.5%, plus the live paper gate.
+- **Not in the spec:** H1 trades still open after 72 hours are closed at market. Trades are walked on H1 bars with SL checked before TP.
+
+**First real-data result:** 2 of 20 H1 modules pass (NZD/USD S1, EUR/JPY S2). Both were weak in-sample (NZD/USD S1: 30% decided WR, PF 0.52 in IS), so their OOS pass on 16–18 trades may be luck. The live paper gate will quarantine them if real results fall short. EUR/JPY Strategy D remains active (60.7% WR, PF 2.02 at the 2.1-pip spread).

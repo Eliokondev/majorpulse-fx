@@ -4,9 +4,9 @@ import { fmtPx, fmtR, ago } from "../data";
 const TABS = [
   { key: "all", label: "All Pairs (10)" },
   { key: "major", label: "USD Majors (7)" },
-  { key: "cross", label: "JPY & EUR Crosses (3)" },
-  { key: "runway", label: "1:2.0 High-Runway" },
-  { key: "active", label: "Active Signals Only" },
+  { key: "cross", label: "Crosses (3)" },
+  { key: "runway", label: "1:1.5–1:2.0 High-Runway" },
+  { key: "active", label: "Active Only" },
 ];
 
 const STRAT_BADGE = {
@@ -14,13 +14,18 @@ const STRAT_BADGE = {
   B: "bg-sky-500/15 text-sky-300 ring-sky-500/30",
   C: "bg-teal-500/15 text-teal-300 ring-teal-500/30",
   D: "bg-amber-500/15 text-amber-200 ring-amber-500/30",
+  S1_BREAKOUT: "bg-sky-500/15 text-sky-300 ring-sky-500/30",
+  S2_SWEEP: "bg-violet-500/15 text-violet-300 ring-violet-500/30",
+  S3_REVERSION: "bg-teal-500/15 text-teal-300 ring-teal-500/30",
 };
+const rrOf = (s) => Number(s.rr ?? String(s.tier || "1:0").split(":")[1]);
+const stratLabel = (s) => (s.strategy?.startsWith("S") ? s.strategy.split("_")[0] : s.strategy);
 
-function Tier({ tier }) {
-  const hi = tier === "1:2.0";
+function Tier({ tier, rr }) {
+  const hi = rr >= 1.5;
   return (
     <span className={`rounded-md px-2 py-0.5 text-xs font-bold ring-1 ${hi ? "bg-emerald-400/15 text-emerald-300 ring-emerald-400/50" : "bg-slate-400/10 text-slate-200 ring-slate-400/30"}`}>
-      {tier}{hi ? " STRUCTURAL" : ""}
+      {tier}{hi ? " HIGH-RUNWAY" : ""}
     </span>
   );
 }
@@ -56,12 +61,13 @@ export function SignalCard({ s, onOpen }) {
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <span className={`rounded-md px-2 py-0.5 text-xs font-black tracking-wider ${buy ? "bg-buy text-ink" : "bg-sell text-white"}`}>{s.side}</span>
-            <span className={`rounded-md px-2 py-0.5 text-[11px] font-medium ring-1 ${STRAT_BADGE[s.strategy]}`}>{s.strategy} · {s.strategy_name}</span>
-            <Tier tier={s.tier} />
+            <span className={`rounded-md px-2 py-0.5 text-[11px] font-medium ring-1 ${STRAT_BADGE[s.strategy] || STRAT_BADGE.D}`}>{stratLabel(s)} · {s.strategy_name}</span>
+            <Tier tier={s.tier} rr={rrOf(s)} />
+            <span className="rounded bg-slate-700/40 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">{s.timeframe || (s.bar_minutes === 60 ? "H1" : "M15")}</span>
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-500">Validated hit rate</div>
+          <div className="text-[10px] uppercase tracking-wider text-slate-500">Verified OOS win rate</div>
           <div className="num text-2xl font-bold text-white">{s.confidence != null ? `${s.confidence.toFixed(0)}%` : "—"}</div>
           <div className="text-[10px] text-slate-500">{s.validated_trades ? `${s.validated_trades} OOS trades · PF ${s.validated_pf}` : ""}</div>
         </div>
@@ -78,7 +84,7 @@ export function SignalCard({ s, onOpen }) {
       <div className="mt-3 flex flex-wrap gap-1.5">
         {(s.tags || []).map((t) => <span key={t} className="rounded bg-ink/70 px-1.5 py-0.5 text-[10.5px] text-slate-400 ring-1 ring-line">{t}</span>)}
         <span className={`rounded px-1.5 py-0.5 text-[10.5px] font-semibold ring-1 ${String(s.size).startsWith("0.5") ? "bg-amber-500/10 text-amber-300 ring-amber-500/30" : "bg-ink/70 text-slate-300 ring-line"}`}>{s.size || "1.0R"}</span>
-        {s.breakeven_at_1r && <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10.5px] text-emerald-300 ring-1 ring-emerald-500/30">BE @ +1R</span>}
+        {s.breakeven_at_1r && <span className={`rounded px-1.5 py-0.5 text-[10.5px] ring-1 ${s.be_moved ? "bg-emerald-500/25 font-semibold text-emerald-200 ring-emerald-400/60" : "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"}`}>{s.be_moved ? "● BREAKEVEN ACTIVE" : "BE @ +1R"}</span>}
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
@@ -128,7 +134,7 @@ export default function SignalBoard({ signals, recent, status, scanned, onOpen }
     switch (tab) {
       case "major": return all.filter((s) => s.category === "MAJOR");
       case "cross": return all.filter((s) => s.category === "CROSS");
-      case "runway": return all.filter((s) => s.tier === "1:2.0");
+      case "runway": return all.filter((s) => rrOf(s) >= 1.5);
       case "active": return all.filter((s) => s.status === "ACTIVE");
       default: return all;
     }
@@ -165,7 +171,7 @@ export default function SignalBoard({ signals, recent, status, scanned, onOpen }
                   <tr key={s.id} onClick={() => onOpen(s)} className="cursor-pointer border-t border-line hover:bg-panel/60">
                     <td className="px-3 py-2 font-semibold text-white">{s.symbol}</td>
                     <td className={s.direction > 0 ? "text-buy" : "text-sell"}>{s.side}</td>
-                    <td className="text-slate-400">{s.strategy}</td>
+                    <td className="text-slate-400">{stratLabel(s)}</td>
                     <td className="text-slate-300">{s.tier}</td>
                     <td><span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${s.status === "TP_HIT" ? "bg-emerald-500/15 text-emerald-300" : s.status === "SL_HIT" ? "bg-rose-500/15 text-rose-300" : "bg-slate-500/15 text-slate-300"}`}>{s.status}</span></td>
                     <td className={`num text-right ${(s.r ?? 0) >= 0 ? "text-buy" : "text-sell"}`}>{fmtR(s.r)}</td>

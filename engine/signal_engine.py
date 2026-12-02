@@ -41,6 +41,8 @@ class Setup:
     expiry: pd.Timestamp
     tags: list = field(default_factory=list)
     context: dict = field(default_factory=dict)
+    bar_minutes: int = 15          # bar size used to walk the trade after entry
+    be_offset_pips: float = 0.0    # breakeven stop offset (spec v2: +0.5 pip)
 
     @property
     def id(self) -> str:
@@ -77,6 +79,7 @@ class MarketContext:
     h4: dict[str, pd.DataFrame]
     dxy_h1: pd.DataFrame
     strength: pd.DataFrame
+    strength_rank: pd.DataFrame | None = None
 
     @classmethod
     def from_m15(cls, m15: dict[str, pd.DataFrame], dxy_h1: pd.DataFrame | None = None) -> "MarketContext":
@@ -85,11 +88,14 @@ class MarketContext:
         h4 = {p: resample(df, "4h") for p, df in m15.items()}
         if dxy_h1 is None:
             dxy_h1 = resample(synthetic_dxy(m15), "1h")
-        return cls(m15=m15, h1=h1, h4=h4, dxy_h1=dxy_h1, strength=M.currency_strength(h1))
+        return cls(m15=m15, h1=h1, h4=h4, dxy_h1=dxy_h1, strength=M.currency_strength(h1),
+                   strength_rank=M.currency_strength_rank(h1))
 
     def bars(self, pair: str, tf: str = "M15") -> pd.DataFrame:
         if tf == "M15":
             return self.m15[pair]
+        if tf == "H1":
+            return self.h1[pair]
         from .data_fetcher import resample
         cache = self.__dict__.setdefault("_bars_cache", {})
         key = (pair, tf, len(self.m15[pair]))
@@ -121,6 +127,8 @@ def _expiry(ts: pd.Timestamp, session: str) -> pd.Timestamp:
 def build_features(pair: str, ctx: MarketContext, bb_dev: float = 2.2, tf: str = "M15") -> pd.DataFrame:
     """Entry-timeframe features (M15 or M30) with H1/H4 context joined look-ahead-free."""
     tf_min = C.TIMEFRAME_MINUTES[tf]
+    if tf == "H1":
+        bb_dev = C.H1_PARAMS["S3_REVERSION"]["bb_dev"]
     df = ctx.bars(pair, tf).copy()
     h1 = ctx.h1[pair]
     c = df["close"]
@@ -154,6 +162,10 @@ def build_features(pair: str, ctx: MarketContext, bb_dev: float = 2.2, tf: str =
     df = df.join(mac)
     df["session"] = [session_of(t) or "" for t in df.index]
     df["t_close"] = df.index + pd.Timedelta(minutes=tf_min)
+    if tf == "H1" and ctx.strength_rank is not None:
+        meta = C.PAIRS[pair]
+        sr = ctx.strength_rank
+        df["sr_diff"] = I.align_htf((sr[meta.base] - sr[meta.quote]).rename("x"), df.index, 60, 60)["x"]
     df.attrs["tf"], df.attrs["tf_min"] = tf, tf_min
     return df
 
@@ -502,9 +514,18 @@ def strategy_d(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
 STRATEGIES = {"A": strategy_a, "B": strategy_b, "C": strategy_c, "D": strategy_d}
 
 
+def _register_h1():
+    from . import h1_strategies as H
+    STRATEGIES.update(H.STRATEGIES)
+
+
 def generate_setups(pair: str, strategy: str, feats: pd.DataFrame, ctx: MarketContext,
                     params: dict | None = None, start_i: int = 0, allow_tokyo: bool = True) -> list[Setup]:
-    p = {**C.STRATEGY_DEFAULTS[strategy], **(params or {})}
+    if strategy in C.H1_STRATEGIES:
+        _register_h1()
+        p = {**C.H1_PARAMS[strategy], **(params or {}), "tf": "H1"}
+    else:
+        p = {**C.STRATEGY_DEFAULTS[strategy], **(params or {})}
     tf = p.get("tf", "M15")
     if feats is None or feats.attrs.get("tf", "M15") != tf:
         base_len = len(feats) if feats is not None else None
@@ -534,10 +555,12 @@ def walk_trade(setup: Setup | dict, bars: pd.DataFrame) -> dict:
     fill_time = t_sig if filled else None
     be_moved = False
     stop = sl
+    bar_td = pd.Timedelta(minutes=int(s.get("bar_minutes") or 15))
+    be_off = float(s.get("be_offset_pips") or 0.0) * meta.pip
     future = bars[bars.index >= t_sig]
     last_close = None
     for ts, b in future.iterrows():
-        close_t = ts + pd.Timedelta(minutes=15)
+        close_t = ts + bar_td
         last_close = (ts, b["close"])
         if not filled:
             if ts >= fill_deadline or ts >= expiry:
@@ -564,7 +587,7 @@ def walk_trade(setup: Setup | dict, bars: pd.DataFrame) -> dict:
         if s.get("breakeven_at_1r") and not be_moved:
             reach = (b["high"] - entry) if d > 0 else (entry - b["low"])
             if reach >= C.BREAKEVEN_TRIGGER_R * risk:
-                be_moved, stop = True, entry
+                be_moved, stop = True, entry + d * be_off
         if close_t >= expiry:
             return _close("EXPIRED", b["close"], ts, entry, risk, d, spread_r, fill_time)
     out = dict(status="ACTIVE" if filled else "PENDING", r=None, exit=None, exit_time=None,

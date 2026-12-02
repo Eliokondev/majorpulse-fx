@@ -33,7 +33,7 @@ def _r(x, n=5):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), n)
 
 
-def export_candles(pair: str, feats: pd.DataFrame, n: int = 300) -> None:
+def export_candles(pair: str, feats: pd.DataFrame, n: int = 300, suffix: str = "") -> None:
     meta = C.PAIRS[pair]
     prec = 3 if meta.pip == 0.01 else 5
     f = feats.iloc[-n:]
@@ -43,8 +43,8 @@ def export_candles(pair: str, feats: pd.DataFrame, n: int = 300) -> None:
                      _r(r["ema20"], prec), _r(r["ema50"], prec), _r(r["bb_up"], prec), _r(r["bb_mid"], prec),
                      _r(r["bb_lo"], prec)])
     last = feats.iloc[-1]
-    _write(C.PATHS.candles_dir / f"{pair}.json", {
-        "pair": pair, "symbol": meta.symbol, "tf": "M15",
+    _write(C.PATHS.candles_dir / f"{pair}{suffix}.json", {
+        "pair": pair, "symbol": meta.symbol, "tf": feats.attrs.get("tf", "M15"),
         "columns": ["t", "o", "h", "l", "c", "ema20", "ema50", "bb_up", "bb_mid", "bb_lo"], "rows": rows,
         "levels": {"asian_high": _r(last["asian_high"], prec), "asian_low": _r(last["asian_low"], prec),
                    "pdh": _r(last["pdh"], prec), "pdl": _r(last["pdl"], prec)},
@@ -86,6 +86,7 @@ def main() -> int:
     for pair in m15:
         feats = build_features(pair, ctx)
         export_candles(pair, feats)
+        export_candles(pair, ctx.features(pair, "H1"), suffix="_H1")
         for strat in C.PAIRS[pair].strategies:
             combo = status_map.get(f"{pair}:{strat}")
             state = combo["status"] if combo else "UNVALIDATED"
@@ -110,7 +111,9 @@ def main() -> int:
                     blocked.append({**s.to_json(), "blocked_by": f"{ev['currency']} {ev['title']} @ {ev['time']}"})
                     continue
                 js = s.to_json()
-                js["confidence"] = round(100 * (combo["oos"]["win_rate"] or 0), 1)
+                wr = combo["oos"].get("decided_win_rate") or combo["oos"]["win_rate"] or 0
+                js["confidence"] = round(100 * wr, 1)
+                js["timeframe"] = "H1" if strat in C.H1_STRATEGIES else "M15"
                 js["validated_pf"] = combo["oos"]["profit_factor"]
                 js["validated_trades"] = combo["oos"]["trades"]
                 candidates.append(js)
@@ -128,11 +131,13 @@ def main() -> int:
     _write(C.PATHS.signals, {"generated_at": now.isoformat(), "mode": "live", "signals": open_now,
                              "recent": recent, "blocked": blocked[-20:], "scanned": scanned})
 
-    s_last = ctx.strength.dropna().iloc[-1]
-    hist = ctx.strength.dropna().iloc[-48:]
+    sr = ctx.strength_rank.dropna()            # spec v2: rank-normalised 24h ROC matrix
+    s_last = sr.iloc[-1]
+    hist = sr.iloc[-48:]
     dxy_state = M.dxy_state(dxy_h1).iloc[-1]
     _write(C.PATHS.strength, {
-        "generated_at": now.isoformat(), "mode": "live", "as_of": ctx.strength.dropna().index[-1].isoformat(),
+        "generated_at": now.isoformat(), "mode": "live", "as_of": sr.index[-1].isoformat(), "method": "24h ROC, rank-normalised",
+        "composite": {k: float(v) for k, v in ctx.strength.dropna().iloc[-1].items()},
         "scores": {k: float(v) for k, v in s_last.items()}, "ranks": M.strength_ranks(s_last),
         "history": {cur: [float(x) for x in hist[cur]] for cur in C.CURRENCIES},
         "dxy": {"bias": {1: "BULLISH", -1: "BEARISH", 0: "NEUTRAL"}[int(dxy_state["dxy_bias"])],

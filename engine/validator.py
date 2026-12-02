@@ -29,15 +29,21 @@ LIVE_MIN_TRADES = 20
 
 
 # --------------------------------------------------------------------------- metrics
-def trade_stats(rs: list[float]) -> dict:
-    rs = [r for r in rs if r is not None]
-    n = len(rs)
+def trade_stats(rs: list[float], statuses: list[str] | None = None) -> dict:
+    """win_rate counts every closed trade (net R > 0 = win). decided_win_rate (spec v2)
+    excludes breakeven exits: WIN / (WIN + LOSS)."""
+    pairs = [(r, (statuses[i] if statuses else None)) for i, r in enumerate(rs) if r is not None]
+    n = len(pairs)
     if n == 0:
-        return dict(trades=0, win_rate=None, profit_factor=None, expectancy_r=None, total_r=0.0)
-    arr = np.asarray(rs, dtype=float)
+        return dict(trades=0, win_rate=None, decided_win_rate=None, breakevens=0, profit_factor=None,
+                    expectancy_r=None, total_r=0.0)
+    arr = np.asarray([r for r, _ in pairs], dtype=float)
+    decided = np.asarray([r for r, st in pairs if st != "BE_HIT"], dtype=float)
     gains, losses = arr[arr > 0].sum(), -arr[arr <= 0].sum()
     pf = float(gains / losses) if losses > 0 else (float("inf") if gains > 0 else 0.0)
     return dict(trades=n, win_rate=round(float((arr > 0).mean()), 4),
+                decided_win_rate=round(float((decided > 0).mean()), 4) if len(decided) else None,
+                breakevens=int(sum(1 for _, st in pairs if st == "BE_HIT")),
                 profit_factor=round(pf, 3) if np.isfinite(pf) else 99.0,
                 expectancy_r=round(float(arr.mean()), 4), total_r=round(float(arr.sum()), 3))
 
@@ -60,7 +66,11 @@ def monte_carlo(rs: list[float], runs: int = V.mc_runs, risk_pct: float = V.risk
 
 
 def _tier_bucket(tier: str) -> str:
-    return "1:2.0" if tier == "1:2.0" else "1:0.8-1.5"
+    try:
+        rr = float(str(tier).split(":")[1])
+    except (IndexError, ValueError):
+        rr = 0.0
+    return "1:1.5-2.0" if rr >= 1.5 - 1e-9 else "1:0.8-1.5"
 
 
 # --------------------------------------------------------------------------- simulation
@@ -133,7 +143,7 @@ def evaluate_combo(pair: str, strategy: str, wf: dict, live: dict | None) -> dic
     st = trade_stats(rs)
     mc = monte_carlo(rs)
     tiers = {b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
-             else trade_stats([]) for b in ("1:0.8-1.5", "1:2.0")}
+             else trade_stats([]) for b in ("1:0.8-1.5", "1:1.5-2.0")}
     tokyo = trade_stats(oos[oos["session"] == "TOKYO"]["r"].tolist()) if not oos.empty else trade_stats([])
     reasons = []
     g1 = st["trades"] >= V.min_oos_trades
@@ -160,12 +170,76 @@ def evaluate_combo(pair: str, strategy: str, wf: dict, live: dict | None) -> dic
                 live_params=wf["live_params"], folds=wf["folds"], live_paper=live)
 
 
+# --------------------------------------------------------------------------- spec v2 (H1)
+H1V = C.H1_VALIDATION
+
+
+def validate_h1(pair: str, strategy: str, ctx: MarketContext, live: dict | None) -> dict:
+    """730 days of H1: first 70% in-sample, last 30% out-of-sample (fixed spec parameters,
+    so IS is reported for reference and the gates are applied to OOS only)."""
+    f = ctx.features(pair, "H1")
+    end = f.index[-1]
+    start = end - pd.Timedelta(days=H1V.days)
+    split = start + (end - start) * H1V.is_fraction
+    setups = [s for s in generate_setups(pair, strategy, f, ctx, None, start_i=0) if s.signal_time >= start]
+    trades = pd.DataFrame(simulate(setups, ctx.h1[pair]))
+    if trades.empty:
+        trades = pd.DataFrame(columns=["time", "r", "status", "tier", "session", "direction"])
+    is_t, oos = trades[trades["time"] < split], trades[trades["time"] >= split]
+    st_is = trade_stats(is_t["r"].tolist(), is_t["status"].tolist())
+    st = trade_stats(oos["r"].tolist(), oos["status"].tolist())
+    mc = monte_carlo(oos["r"].tolist())
+    reasons = []
+    g1 = st["trades"] >= H1V.min_oos_trades
+    if not g1:
+        reasons.append(f"Only {st['trades']} OOS trades (< {H1V.min_oos_trades})")
+    g2 = mc["dd_p95"] is not None and mc["dd_p95"] <= H1V.mc_dd_limit_pct
+    if mc["dd_p95"] is not None and not g2:
+        reasons.append(f"MC p95 drawdown {mc['dd_p95']}% > {H1V.mc_dd_limit_pct}%")
+    g3 = st["trades"] > 0 and (st["decided_win_rate"] or 0) >= H1V.min_decided_win_rate \
+        and st["profit_factor"] >= H1V.min_profit_factor
+    if st["trades"] > 0 and not g3:
+        reasons.append(f"OOS decided WR {(st['decided_win_rate'] or 0):.1%} / PF {st['profit_factor']} "
+                       f"below {H1V.min_decided_win_rate:.0%} / {H1V.min_profit_factor}")
+    g4 = True
+    if live and live.get("trades", 0) >= LIVE_MIN_TRADES:
+        g4 = (live.get("decided_win_rate") or live["win_rate"]) >= H1V.min_decided_win_rate \
+            and live["profit_factor"] >= H1V.min_profit_factor
+        if not g4:
+            reasons.append("Live paper results below gate")
+    status = "ACTIVE" if (g1 and g2 and g3 and g4) else "QUARANTINED"
+    oos_df = oos.assign(time=pd.to_datetime(oos["time"], utc=True)) if not oos.empty else oos
+    return dict(pair=pair, symbol=C.PAIRS[pair].symbol, strategy=strategy, strategy_name=C.STRATEGY_NAMES[strategy],
+                timeframe="H1", protocol="spec-v2 730d H1, 70% IS / 30% OOS", status=status, reasons=reasons,
+                gates=dict(walk_forward=g1, monte_carlo=g2, win_rate_pf=g3, live_paper=g4),
+                is_stats=st_is, oos=st, monte_carlo=mc,
+                by_tier={b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist(),
+                                        oos[oos["tier"].map(_tier_bucket) == b]["status"].tolist())
+                         for b in ("1:0.8-1.5", "1:1.5-2.0")} if not oos.empty else {},
+                tokyo={}, tokyo_enabled=False, live_params={}, folds=[
+                    dict(train=[start.date().isoformat(), split.date().isoformat()],
+                         test=[split.date().isoformat(), end.date().isoformat()], params={},
+                         train_stats=st_is, test_stats=st)],
+                live_paper=live, _oos=oos_df)
+
+
 def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dict:
     live_by_combo = live_by_combo or {}
     combos, all_oos = [], []
     for pair, meta in C.PAIRS.items():
         feats = build_features(pair, ctx)
         for strat in meta.strategies:
+            if strat in C.H1_STRATEGIES:
+                log.info("H1 validation %s %s", pair, strat)
+                res = validate_h1(pair, strat, ctx, live_by_combo.get(f"{pair}:{strat}"))
+                o = res.pop("_oos")
+                combos.append(res)
+                if not o.empty:
+                    o = o.copy()
+                    o["combo"] = f"{pair}:{strat}"
+                    o["active"] = res["status"] == "ACTIVE"
+                    all_oos.append(o)
+                continue
             log.info("walk-forward %s %s", pair, strat)
             wf = walk_forward(pair, strat, feats, ctx)
             res = evaluate_combo(pair, strat, wf, live_by_combo.get(f"{pair}:{strat}"))
@@ -189,7 +263,7 @@ def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dic
         all_combos=trade_stats(oos["r"].tolist() if not oos.empty else []),
         active_combos=trade_stats(active["r"].tolist() if not active.empty else []),
         by_tier={b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
-                 else trade_stats([]) for b in ("1:0.8-1.5", "1:2.0")},
+                 else trade_stats([]) for b in ("1:0.8-1.5", "1:1.5-2.0")},
         n_active=sum(c["status"] == "ACTIVE" for c in combos),
         n_quarantined=sum(c["status"] != "ACTIVE" for c in combos),
     )

@@ -25,6 +25,8 @@ const BIAS = {
 export default function StatusBar({ status, strength, mode, alertsOn, onToggleAlerts }) {
   const now = useNow();
   const active = sessionNow(now);
+  const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const h1Active = now.getUTCDay() >= 1 && now.getUTCDay() <= 5 && utcMin >= 420 && utcMin <= 1020;
   const events = status?.news?.upcoming || [];
   const next = events.find((e) => new Date(e.time).getTime() + 15 * 60000 > now.getTime());
   const nextMs = next ? new Date(next.time).getTime() - now.getTime() : null;
@@ -59,6 +61,10 @@ export default function StatusBar({ status, strength, mode, alertsOn, onToggleAl
           </div>
         </div>
 
+        <span className={`rounded px-2 py-0.5 text-[11px] font-semibold ring-1 ${h1Active ? "bg-emerald-500/15 text-emerald-300 ring-emerald-500/40" : "bg-panel text-slate-500 ring-line"}`} title="H1 signals are evaluated on candles closing 07:00–17:00 UTC">
+          H1 window 07–17 {h1Active ? "· OPEN" : "· CLOSED"}
+        </span>
+
         <div className="flex items-center gap-2">
           <span className="text-xs text-slate-500">DXY</span>
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${BIAS[dxy?.bias] || BIAS.NEUTRAL}`}>
@@ -80,7 +86,7 @@ export default function StatusBar({ status, strength, mode, alertsOn, onToggleAl
         </div>
 
         <div className="ml-auto flex items-center gap-3">
-          <span className="text-xs text-slate-500">Last auto-scan <span className="text-slate-300">{ago(status?.last_scan)}</span></span>
+          <span className="text-xs text-slate-500">Last scan <span className="text-slate-300">{ago(status?.last_scan)}</span></span>
           <button onClick={onToggleAlerts} className={`rounded-md px-2.5 py-1 text-xs font-medium ring-1 transition ${alertsOn ? "bg-emerald-500/15 text-emerald-300 ring-emerald-500/40" : "bg-panel text-slate-400 ring-line hover:text-slate-200"}`}>
             {alertsOn ? "🔔 Alerts on" : "🔕 Alerts off"}
           </button>
