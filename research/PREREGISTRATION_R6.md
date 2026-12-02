@@ -57,7 +57,9 @@ writes `research/results/R6_HOLDOUT_OPENED.json` and refuses to run a second tim
 ## 3. Rule PDR1 (the only variant)
 
 **Levels.** `pdh` and `pdl` are the high and low of the previous trading UTC day (weekends skipped),
-as produced by `engine/indicators.previous_day_levels` on the H1 bars.
+as produced by `engine/indicators.previous_day_levels` on the H1 bars. For a break at bar *j*, the level
+L is the PDH (or PDL) of the UTC day on which bar *j* falls. L is fixed for that break. All comparisons
+with bars *j − 1* to *k*, and the stop, use L, even when the retest falls on a later day.
 
 **Break (long).** H1 bar *j* closes above PDH, and bar *j − 1* closed at or below PDH.
 **Break (short).** H1 bar *j* closes below PDL, and bar *j − 1* closed at or above PDL.
@@ -75,9 +77,12 @@ If no retest bar appears within three bars, there is no trade for that break.
 
 **Stop.** Long: sl = min(low_k, PDH) − 0.3 × ATR14(H1)_k. Short: sl = max(high_k, PDL) + 0.3 × ATR14(H1)_k.
 
-**Stop bounds (this round).** The stop distance must be at least **15 pips**, and at most 3 × ATR14(H1)_k.
-The 15-pip minimum replaces the 6-pip minimum of the base pre-registration, to keep spread cost low. It
-was chosen before any data was read.
+**Stop bounds (this round).** The stop distance, measured from the adverse-shifted entry, must be at least
+**15 pips**, and at most 3 × ATR14(H1)_k. The 15-pip minimum replaces the 6-pip minimum of the base
+pre-registration, to keep spread cost low. It was chosen before any data was read.
+
+*Clarification, 2 Dec 2026, made before any round-6 data was read: the level L and the stop distance
+convention above were stated ambiguously and are now fixed as written. No rule, parameter or gate changed.*
 
 **Target.** Structural R:R range **1.3 to 2.0**, resolved with the shared barrier set (Asian range,
 previous-day high/low, unmitigated H1 and H4 swings), as in §3 of the base pre-registration. Round
