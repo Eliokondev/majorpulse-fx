@@ -162,17 +162,59 @@ def band_reentry(pair, feats, ctx, p):
     return out
 
 
-CANDIDATES = {"sweep_reversal": sweep_reversal, "h1_pullback": h1_pullback, "band_reentry": band_reentry}
+# --------------------------------------------------------------------------- E family
+def rsi2_pullback(pair, feats, ctx, p):
+    """Connors-style short-term exhaustion inside an H1 trend: RSI(2) dips below a
+    threshold (optionally confirmed by a bar closing back in trend direction)."""
+    f = feats
+    out, used = [], set()
+    tfm = f.attrs.get("tf_min", 15)
+    h4s = I.align_htf(I.htf_trend_state(ctx.h4[pair]).rename("s"), f.index, 240, tfm)["s"].fillna(0).to_numpy()
+    up = ((f["h1_close"] > f["h1_ema50"]) & (f["h1_ema50"] > f["h1_ema200"]) & (f["h1_adx"] > 20)).to_numpy()
+    dn = ((f["h1_close"] < f["h1_ema50"]) & (f["h1_ema50"] < f["h1_ema200"]) & (f["h1_adx"] > 20)).to_numpy()
+    r2 = f["rsi2"]
+    if p["confirm"]:
+        lsig = (r2.shift(1) < p["th"]) & (f["close"] > f["open"])
+        ssig = (r2.shift(1) > 100 - p["th"]) & (f["close"] < f["open"])
+    else:
+        lsig, ssig = r2 < p["th"], r2 > 100 - p["th"]
+    longs = lsig.to_numpy() & up & (h4s >= (1 if p["h4"] else -1))
+    shorts = ssig.to_numpy() & dn & (h4s <= (-1 if p["h4"] else 1))
+    for d, sig in ((1, longs), (-1, shorts)):
+        for i in np.flatnonzero(sig):
+            if i < 200:
+                continue
+            row = f.iloc[i]
+            sess = row["session"]
+            if sess not in p["sessions"]:
+                continue
+            key = (f.index[i].date(), sess)
+            if key in used:
+                continue
+            win = f.iloc[max(0, i - 5):i + 1]
+            swing = win["low"].min() if d > 0 else win["high"].max()
+            entry = row["close"]
+            dist = max(abs(entry - swing) + 0.2 * row["atr"], p["sl_atr"] * row["atr"])
+            s_ = _emit(pair, "rsi2_pullback", "E", d, sess, row, entry, entry - d * dist, ctx, f, i, tags=["RSI(2) pullback"])
+            if s_:
+                out.append(s_)
+                used.add(key)
+    return out
+
+
+CANDIDATES = {"sweep_reversal": sweep_reversal, "h1_pullback": h1_pullback, "band_reentry": band_reentry,
+              "rsi2_pullback": rsi2_pullback}
 
 LN = ("LONDON", "NY")
+TFS = ("M15", "M30")
+CAPS = (0.8, 1.0, 1.2, None)          # None = largest tier the structure allows
 GRIDS = {
-    "sweep_reversal": [dict(sessions=LN, wick=w, adx_max=a, strength=s, route=r, sl_atr=sl)
-                       for w in (0.4, 0.6) for a in (0, 25) for s in ("off", "against_soft")
-                       for r in (False, True) for sl in (0.0, 0.3)],
-    "h1_pullback": [dict(sessions=LN, adx_min=a, look=4, body=b, tol=0.3, h4=h4, strength=s, route=r, sl_atr=sl)
-                    for a in (20, 25) for b in (0.5, 0.6) for h4 in (True, False) for s in ("off", "soft")
-                    for r in (False, True) for sl in (0.2, 0.5)],
-    "band_reentry": [dict(sessions=LN, dev=dv, adx_max=a, rsi=r, route=ro, sl_atr=sl)
-                     for dv in (2.0, 2.2) for a in (18, 22) for r in (60, 65) for ro in (False, True)
-                     for sl in (0.3, 0.6)],
+    "sweep_reversal": [dict(tf=tf, sessions=LN, wick=w, adx_max=0, strength="off", route=r, sl_atr=sl)
+                       for tf in TFS for w in (0.4, 0.6) for r in (False, True) for sl in (0.0, 0.3)],
+    "h1_pullback": [dict(tf=tf, sessions=LN, adx_min=25, look=4, body=b, tol=0.3, h4=h4, strength="off", route=True,
+                         sl_atr=sl) for tf in TFS for b in (0.5, 0.6) for h4 in (True, False) for sl in (0.2, 0.5)],
+    "band_reentry": [dict(tf=tf, sessions=LN, dev=dv, adx_max=a, rsi=60, route=False, sl_atr=sl)
+                     for tf in TFS for dv in (2.0, 2.2) for a in (18, 22) for sl in (0.3, 0.6)],
+    "rsi2_pullback": [dict(tf=tf, sessions=LN, th=th, h4=h4, sl_atr=sl, confirm=c)
+                      for tf in TFS for th in (5, 10) for h4 in (True, False) for sl in (0.8,) for c in (False, True)],
 }

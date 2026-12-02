@@ -74,6 +74,7 @@ STRATEGY_NAMES = {
     "B": "EMA Pullback",
     "C": "Squeeze Mean-Reversion",
     "D": "H1 Trend Pullback",
+    "E": "RSI(2) Trend Pullback",
 }
 
 # ---- Sessions (UTC, minutes from midnight; end exclusive) -------------------
@@ -102,13 +103,15 @@ MAX_SIGNALS_PER_CURRENCY = 2
 TP_BARRIER_BUFFER_PIPS = 1.5
 # Fractal order for "major" swings used as opposing barriers (bars each side).
 SWING_ORDER = {"H1": 3, "H4": 2}
-RR_REJECT_BELOW = 1.20
-RR_TIERS = {  # strategy -> ordered tiers it may use (spec)
-    "A": [1.5, 2.0],
-    "B": [1.3, 1.5, 2.0],
-    "C": [1.2, 1.5],
-    "D": [1.3, 1.5, 2.0],
+RR_REJECT_BELOW = 0.80          # user decision (Dec 2026): tiers start at 1:0.8 and 1:1.0
+RR_TIERS = {  # strategy -> ordered tiers it may use; never above the structural runway
+    "A": [0.8, 1.0, 1.2, 1.5, 2.0],
+    "B": [0.8, 1.0, 1.3, 1.5, 2.0],
+    "C": [0.8, 1.0, 1.2, 1.5],
+    "D": [0.8, 1.0, 1.3, 1.5, 2.0],
+    "E": [0.8, 1.0, 1.2, 1.5, 2.0],
 }
+TIMEFRAME_MINUTES = {"M15": 15, "M30": 30}
 BREAKEVEN_TRIGGER_R = 1.0
 ADX_TREND_UNLOCK = 25.0
 

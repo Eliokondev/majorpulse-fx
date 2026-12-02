@@ -65,7 +65,7 @@ def recompute_stats(ledger: dict) -> None:
     by = lambda key: {k: trade_stats([s["r"] for s in closed if key(s) == k]) for k in {key(s) for s in closed}}
     ledger["stats"] = dict(
         overall=trade_stats(rs),
-        by_tier=by(lambda s: "1:2.0" if s["tier"] == "1:2.0" else "1:1.2-1.5"),
+        by_tier=by(lambda s: "1:2.0" if s["tier"] == "1:2.0" else "1:0.8-1.5"),
         by_strategy=by(lambda s: s["strategy"]),
         by_combo=by(lambda s: f"{s['pair']}:{s['strategy']}"),
         outcomes={k: sum(1 for s in closed if s["status"] == k) for k in CLOSED},

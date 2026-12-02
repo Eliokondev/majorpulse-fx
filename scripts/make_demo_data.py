@@ -113,10 +113,10 @@ def stats(rs):
             "expectancy_r": round(float(a.mean()), 4), "total_r": round(float(a.sum()), 3)}
 
 
-bucket = lambda t: "1:2.0" if t == "1:2.0" else "1:1.2-1.5"
+bucket = lambda t: "1:2.0" if t == "1:2.0" else "1:0.8-1.5"
 ledger = {"mode": "demo", "signals": signals + closed,
           "stats": {"overall": stats([c["r"] for c in closed]),
-                    "by_tier": {b: stats([c["r"] for c in closed if bucket(c["tier"]) == b]) for b in ("1:1.2-1.5", "1:2.0")},
+                    "by_tier": {b: stats([c["r"] for c in closed if bucket(c["tier"]) == b]) for b in ("1:0.8-1.5", "1:2.0")},
                     "outcomes": {s: sum(1 for c in closed if c["status"] == s) for s in ("TP_HIT", "SL_HIT", "BE_HIT", "EXPIRED")},
                     "open": len(signals)},
           "equity_curve": curve, "updated_at": now.isoformat()}
@@ -151,7 +151,7 @@ validation = {"generated_at": (now - pd.Timedelta(hours=9)).isoformat(), "mode":
                                             "expectancy_r": 0.19, "total_r": 41.2},
                           "all_combos": {"trades": sum(c["oos"]["trades"] for c in combos), "win_rate": 0.604, "profit_factor": 1.38,
                                          "expectancy_r": 0.08, "total_r": 30.5},
-                          "by_tier": {"1:1.2-1.5": {"trades": 512, "win_rate": 0.642, "expectancy_r": 0.17},
+                          "by_tier": {"1:0.8-1.5": {"trades": 512, "win_rate": 0.642, "expectancy_r": 0.17},
                                       "1:2.0": {"trades": 131, "win_rate": 0.557, "expectancy_r": 0.24}},
                           "n_active": len(act), "n_quarantined": len(combos) - len(act)},
               "equity_curve_oos_all": oos_curve, "equity_curve_oos_active": oos_curve, "combos": combos}

@@ -87,6 +87,23 @@ class MarketContext:
             dxy_h1 = resample(synthetic_dxy(m15), "1h")
         return cls(m15=m15, h1=h1, h4=h4, dxy_h1=dxy_h1, strength=M.currency_strength(h1))
 
+    def bars(self, pair: str, tf: str = "M15") -> pd.DataFrame:
+        if tf == "M15":
+            return self.m15[pair]
+        from .data_fetcher import resample
+        cache = self.__dict__.setdefault("_bars_cache", {})
+        key = (pair, tf, len(self.m15[pair]))
+        if key not in cache:
+            cache[key] = resample(self.m15[pair], f"{C.TIMEFRAME_MINUTES[tf]}min")
+        return cache[key]
+
+    def features(self, pair: str, tf: str = "M15") -> pd.DataFrame:
+        cache = self.__dict__.setdefault("_feat_cache", {})
+        key = (pair, tf, len(self.m15[pair]))
+        if key not in cache:
+            cache[key] = build_features(pair, self, tf=tf)
+        return cache[key]
+
 
 def session_of(ts: pd.Timestamp) -> str | None:
     m = ts.hour * 60 + ts.minute
@@ -101,12 +118,15 @@ def _expiry(ts: pd.Timestamp, session: str) -> pd.Timestamp:
 
 
 # =========================================================================== features
-def build_features(pair: str, ctx: MarketContext, bb_dev: float = 2.2) -> pd.DataFrame:
-    df = ctx.m15[pair].copy()
+def build_features(pair: str, ctx: MarketContext, bb_dev: float = 2.2, tf: str = "M15") -> pd.DataFrame:
+    """Entry-timeframe features (M15 or M30) with H1/H4 context joined look-ahead-free."""
+    tf_min = C.TIMEFRAME_MINUTES[tf]
+    df = ctx.bars(pair, tf).copy()
     h1 = ctx.h1[pair]
     c = df["close"]
     df["ema20"], df["ema50"] = I.ema(c, 20), I.ema(c, 50)
     df["rsi"] = I.rsi(c, 14)
+    df["rsi2"] = I.rsi(c, 2)
     df["atr"] = I.atr(df, 14)
     bb = I.bollinger(c, 20, bb_dev)
     df["bb_mid"], df["bb_up"], df["bb_lo"] = bb["mid"], bb["upper"], bb["lower"]
@@ -126,14 +146,15 @@ def build_features(pair: str, ctx: MarketContext, bb_dev: float = 2.2) -> pd.Dat
     h1f["h1_atr"] = I.atr(h1, 14)
     h1f["h1_hi72"] = h1["high"].shift(1).rolling(72).max()
     h1f["h1_lo72"] = h1["low"].shift(1).rolling(72).min()
-    df = df.join(I.align_htf(h1f, df.index, 60))
+    df = df.join(I.align_htf(h1f, df.index, 60, tf_min))
     for col in ("h1_adx_rising", "h1_bb_flat"):
         df[col] = df[col].fillna(False).astype(bool)
 
-    mac = M.macro_frame(pair, df.index, ctx.strength, ctx.dxy_h1, ctx.h4)
+    mac = M.macro_frame(pair, df.index, ctx.strength, ctx.dxy_h1, ctx.h4, tf_min)
     df = df.join(mac)
     df["session"] = [session_of(t) or "" for t in df.index]
-    df["t_close"] = df.index + pd.Timedelta(minutes=15)
+    df["t_close"] = df.index + pd.Timedelta(minutes=tf_min)
+    df.attrs["tf"], df.attrs["tf_min"] = tf, tf_min
     return df
 
 
@@ -175,14 +196,19 @@ def _swings_cache(pair: str, tf: str, frame: pd.DataFrame) -> pd.DataFrame:
 
 def resolve_rr(pair: str, strategy: str, direction: int, entry: float, sl: float,
                barriers: list[tuple[float, str]], trend_unlock: bool,
-               fixed_target: tuple[float, str] | None = None) -> dict | None:
-    """Return {tp, rr, tier, barrier_price, barrier_label, breakeven} or None (REJECT)."""
+               fixed_target: tuple[float, str] | None = None, max_tier: float | None = None) -> dict | None:
+    """Return {tp, rr, tier, barrier_price, barrier_label, breakeven, r_avail} or None (REJECT).
+
+    `max_tier` lets a strategy deliberately bank profit BELOW the structural runway
+    (e.g. 1:1.0 when 1.6R is available). The target is never placed beyond structure."""
     meta = C.PAIRS[pair]
     risk = abs(entry - sl)
     if risk <= 0:
         return None
     buf = C.TP_BARRIER_BUFFER_PIPS * meta.pip
-    tiers = C.RR_TIERS[strategy]
+    tiers = [t for t in C.RR_TIERS[strategy] if max_tier is None or t <= max_tier + 1e-9]
+    if not tiers:
+        return None
 
     if fixed_target is not None:          # Strategy C: target is the 20 SMA equilibrium
         b_price, b_label = fixed_target
@@ -193,7 +219,7 @@ def resolve_rr(pair: str, strategy: str, direction: int, entry: float, sl: float
         tier = max(t for t in tiers if t <= rr + 1e-9)
         tp = entry + direction * rr * risk
         return dict(tp=tp, rr=round(rr, 2), tier=f"1:{tier:.1f}", barrier_price=b_price,
-                    barrier_label=b_label, breakeven=False,
+                    barrier_label=b_label, breakeven=False, r_avail=r_avail, trend_unlock=False,
                     reason=f"Mean-reversion target at {b_label} {b_price:.{_prec(meta)}f}")
 
     if barriers:
@@ -213,7 +239,7 @@ def resolve_rr(pair: str, strategy: str, direction: int, entry: float, sl: float
     tp = entry + direction * tier * risk
     runway = "Unobstructed runway" if tier == 2.0 else "Runway capped"
     return dict(tp=tp, rr=tier, tier=f"1:{tier:.1f}", barrier_price=b_price, barrier_label=b_label,
-                breakeven=tier >= 2.0, reason=f"{runway} to {reason_base} ({r_avail:.2f}R available)"
+                breakeven=tier >= 2.0, r_avail=r_avail, trend_unlock=trend_unlock, reason=f"{runway} to {reason_base} ({r_avail:.2f}R available)"
                 if b_price is not None else f"{runway}: {reason_base}")
 
 
@@ -296,12 +322,12 @@ def strategy_a(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
                 htf_aligned = (row["h1_close"] > row["h1_ema50"] > row["h1_ema200"]) if direction > 0 else \
                               (row["h1_close"] < row["h1_ema50"] < row["h1_ema200"])
                 trend_unlock = bool(row["h1_adx"] > C.ADX_TREND_UNLOCK) or bool(htf_aligned)
-                rr = resolve_rr(pair, "A", direction, entry, sl, bars, trend_unlock)
+                rr = resolve_rr(pair, "A", direction, entry, sl, bars, trend_unlock, max_tier=p.get("max_tier"))
                 if rr is None:
                     break
                 t_sig = row["t_close"]
                 out.append(_mk(pair, "A", direction, sess, t_sig, "LIMIT", entry, sl, rr,
-                               t_sig + pd.Timedelta(minutes=15 * int(p["fill_window"])), row,
+                               t_sig + pd.Timedelta(minutes=feats.attrs.get("tf_min", 15) * int(p["fill_window"])), row,
                                [f"Swept Asian {'High' if direction < 0 else 'Low'}", "MSS + FVG"]))
                 used.add(key)
                 break
@@ -352,7 +378,7 @@ def strategy_b(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
             dist = max(p["sl_atr"] * row["atr"], abs(entry - swing) + 0.2 * row["atr"])
             sl = entry - direction * dist
             bars = collect_barriers(pair, ctx, f, i, direction, entry)
-            rr = resolve_rr(pair, "B", direction, entry, sl, bars, trend_unlock=True)
+            rr = resolve_rr(pair, "B", direction, entry, sl, bars, trend_unlock=True, max_tier=p.get("max_tier"))
             if rr is None:
                 continue
             out.append(_mk(pair, "B", direction, sess, row["t_close"], "MARKET", entry, sl, rr,
@@ -401,7 +427,7 @@ def strategy_c(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
             extreme = max(f["high"].iloc[i - 1], f["high"].iloc[i]) if direction < 0 else min(f["low"].iloc[i - 1], f["low"].iloc[i])
             sl = extreme - direction * p["sl_atr"] * row["atr"]
             rr = resolve_rr(pair, "C", direction, entry, sl, [], False,
-                            fixed_target=(row["bb_mid"], "Middle BB (20 SMA)"))
+                            fixed_target=(row["bb_mid"], "Middle BB (20 SMA)"), max_tier=p.get("max_tier"))
             if rr is None:
                 continue
             out.append(_mk(pair, "C", direction, sess, row["t_close"], "MARKET", entry, sl, rr,
@@ -419,10 +445,12 @@ def _mk(pair, strat, direction, sess, t_sig, etype, entry, sl, rr, fill_deadline
                  entry_type=etype, entry=float(entry), sl=float(sl), tp=float(rr["tp"]), rr=float(rr["rr"]),
                  tier=rr["tier"], barrier_price=None if rr["barrier_price"] is None else float(rr["barrier_price"]),
                  barrier_label=rr["reason"], breakeven_at_1r=bool(rr["breakeven"]),
-                 fill_deadline=fill_deadline, expiry=_expiry(t_sig - pd.Timedelta(minutes=15), sess),
+                 fill_deadline=fill_deadline, expiry=_expiry(row.name if isinstance(row.name, pd.Timestamp) else t_sig - pd.Timedelta(minutes=15), sess),
                  tags=ctx_tags, context={"h1_adx": round(float(row["h1_adx"]), 1),
                                          "strength_spread": round(float(row["strength_spread"]), 1),
-                                         "rsi": round(float(row["rsi"]), 1)})
+                                         "rsi": round(float(row["rsi"]), 1),
+                                         "r_avail": None if rr.get("r_avail") in (None, math.inf) else round(float(rr["r_avail"]), 3),
+                                         "trend_unlock": bool(rr.get("trend_unlock", False))})
 
 
 def strategy_d(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
@@ -431,7 +459,7 @@ def strategy_d(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
     entry on a decisive M15 candle back in trend. Stop beyond the pullback swing."""
     f = feats
     out, used = [], set()
-    h4s = I.align_htf(I.htf_trend_state(ctx.h4[pair]).rename("s"), f.index, 240)["s"].fillna(0).to_numpy()
+    h4s = I.align_htf(I.htf_trend_state(ctx.h4[pair]).rename("s"), f.index, 240, f.attrs.get("tf_min", 15))["s"].fillna(0).to_numpy()
     up = (f["h1_close"] > f["h1_ema50"]) & (f["h1_ema50"] > f["h1_ema200"]) & (f["h1_adx"] > p["adx_min"])
     dn = (f["h1_close"] < f["h1_ema50"]) & (f["h1_ema50"] < f["h1_ema200"]) & (f["h1_adx"] > p["adx_min"])
     look = int(p["look"])
@@ -462,7 +490,7 @@ def strategy_d(pair, feats, ctx, p, start_i, allow_tokyo) -> list[Setup]:
             dist = max(abs(entry - swing) + p["sl_atr"] * row["atr"], 0.8 * row["atr"])
             sl = entry - direction * dist
             bars = collect_barriers(pair, ctx, f, i, direction, entry)
-            rr = resolve_rr(pair, "D", direction, entry, sl, bars, trend_unlock=True)
+            rr = resolve_rr(pair, "D", direction, entry, sl, bars, trend_unlock=True, max_tier=p.get("max_tier"))
             if rr is None:
                 continue
             out.append(_mk(pair, "D", direction, sess, row["t_close"], "MARKET", entry, sl, rr, row["t_close"], row,
@@ -477,6 +505,13 @@ STRATEGIES = {"A": strategy_a, "B": strategy_b, "C": strategy_c, "D": strategy_d
 def generate_setups(pair: str, strategy: str, feats: pd.DataFrame, ctx: MarketContext,
                     params: dict | None = None, start_i: int = 0, allow_tokyo: bool = True) -> list[Setup]:
     p = {**C.STRATEGY_DEFAULTS[strategy], **(params or {})}
+    tf = p.get("tf", "M15")
+    if feats is None or feats.attrs.get("tf", "M15") != tf:
+        base_len = len(feats) if feats is not None else None
+        feats_tf = ctx.features(pair, tf)
+        if base_len is not None and start_i > 0:   # translate "last N bars" to the new timeframe
+            start_i = max(0, len(feats_tf) - max(1, (base_len - start_i) * 15 // C.TIMEFRAME_MINUTES[tf]))
+        feats = feats_tf
     return STRATEGIES[strategy](pair, feats, ctx, p, start_i, allow_tokyo)
 
 

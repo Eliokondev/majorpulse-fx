@@ -101,7 +101,7 @@ export default function Performance({ validation, ledger }) {
             <div className="flex justify-between"><dt className="text-slate-400">Last validation</dt><dd>{ago(validation?.generated_at)}</dd></div>
           </dl>
         </div>
-        {["1:1.2-1.5", "1:2.0"].map((t) => (
+        {["1:0.8-1.5", "1:2.0"].map((t) => (
           <div key={t} className="rounded-xl border border-line bg-panel p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">Tier {t}</h3>
             <dl className="space-y-1.5 text-sm">

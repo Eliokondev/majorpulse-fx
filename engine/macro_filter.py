@@ -55,7 +55,7 @@ def strength_ranks(row: pd.Series) -> dict[str, int]:
     return {cur: order.index(cur) + 1 for cur in row.index}
 
 
-def strength_gates(pair: str, strength: pd.DataFrame, m15_index: pd.DatetimeIndex) -> pd.DataFrame:
+def strength_gates(pair: str, strength: pd.DataFrame, m15_index: pd.DatetimeIndex, ltf: int = 15) -> pd.DataFrame:
     meta = C.PAIRS[pair]
     s = strength.dropna()
     ranks = s.rank(axis=1, ascending=False, method="first")
@@ -75,7 +75,7 @@ def strength_gates(pair: str, strength: pd.DataFrame, m15_index: pd.DatetimeInde
         "mr_soft_short_ok": spread > C.STRENGTH_EXTREME_SOFT,
         "mr_soft_long_ok": spread < -C.STRENGTH_EXTREME_SOFT,
     })
-    out = I.align_htf(h1, m15_index, 60)
+    out = I.align_htf(h1, m15_index, 60, ltf)
     for col in ("trend_long_ok", "trend_short_ok", "mr_short_ok", "mr_long_ok", "soft_long_ok",
                 "soft_short_ok", "mr_soft_short_ok", "mr_soft_long_ok"):
         out[col] = out[col].fillna(False).astype(bool)
@@ -104,9 +104,9 @@ def dxy_state(dxy_h1: pd.DataFrame) -> pd.DataFrame:
     }, index=dxy_h1.index)
 
 
-def dxy_gates(pair: str, dxy_h1: pd.DataFrame, m15_index: pd.DatetimeIndex) -> pd.DataFrame:
+def dxy_gates(pair: str, dxy_h1: pd.DataFrame, m15_index: pd.DatetimeIndex, ltf: int = 15) -> pd.DataFrame:
     """Long/short permission for USD majors. USD-base pairs invert the logic."""
-    st = I.align_htf(dxy_state(dxy_h1)[["usd_bear_ok", "usd_bull_ok"]], m15_index, 60)
+    st = I.align_htf(dxy_state(dxy_h1)[["usd_bear_ok", "usd_bull_ok"]], m15_index, 60, ltf)
     bear = st["usd_bear_ok"].fillna(False).astype(bool)
     bull = st["usd_bull_ok"].fillna(False).astype(bool)
     if C.PAIRS[pair].base == "USD":   # USD/JPY, USD/CAD, USD/CHF
@@ -114,12 +114,12 @@ def dxy_gates(pair: str, dxy_h1: pd.DataFrame, m15_index: pd.DatetimeIndex) -> p
     return pd.DataFrame({"long_ok": bear, "short_ok": bull}, index=m15_index)
 
 
-def cross_gates(pair: str, h4: dict[str, pd.DataFrame], m15_index: pd.DatetimeIndex) -> pd.DataFrame:
+def cross_gates(pair: str, h4: dict[str, pd.DataFrame], m15_index: pd.DatetimeIndex, ltf: int = 15) -> pd.DataFrame:
     """Non-USD crosses bypass DXY and need H4 structure on the constituent USD legs:
     at least one leg aligned and no leg structurally opposed."""
     support_long, oppose_long = [], []
     for leg, sign in C.CROSS_LEGS[pair]:
-        state = I.align_htf(I.htf_trend_state(h4[leg]).rename("s"), m15_index, 240)["s"].fillna(0) * sign
+        state = I.align_htf(I.htf_trend_state(h4[leg]).rename("s"), m15_index, 240, ltf)["s"].fillna(0) * sign
         support_long.append(state > 0)
         oppose_long.append(state < 0)
     long_ok = (support_long[0] | support_long[1]) & ~(oppose_long[0] | oppose_long[1])
@@ -128,9 +128,9 @@ def cross_gates(pair: str, h4: dict[str, pd.DataFrame], m15_index: pd.DatetimeIn
 
 
 def macro_frame(pair: str, m15_index: pd.DatetimeIndex, strength: pd.DataFrame,
-                dxy_h1: pd.DataFrame, h4: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    sg = strength_gates(pair, strength, m15_index)
-    route = dxy_gates(pair, dxy_h1, m15_index) if C.PAIRS[pair].is_usd else cross_gates(pair, h4, m15_index)
+                dxy_h1: pd.DataFrame, h4: dict[str, pd.DataFrame], ltf: int = 15) -> pd.DataFrame:
+    sg = strength_gates(pair, strength, m15_index, ltf)
+    route = dxy_gates(pair, dxy_h1, m15_index, ltf) if C.PAIRS[pair].is_usd else cross_gates(pair, h4, m15_index, ltf)
     out = sg.copy()
     out["route_long_ok"] = route["long_ok"].to_numpy()
     out["route_short_ok"] = route["short_ok"].to_numpy()

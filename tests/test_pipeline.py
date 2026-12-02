@@ -44,8 +44,13 @@ def test_indicators_no_lookahead():
 
 
 def test_rr_resolver_never_forces():
-    # Barrier only 1.1R away -> reject.
-    assert S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10125, "PDH")], True) is None
+    # Barrier only 0.7R away -> reject (floor is 1:0.8).
+    assert S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10085, "PDH")], True) is None
+    # 1.1R of runway -> 1:1.0.
+    assert S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10125, "PDH")], True)["tier"] == "1:1.0"
+    # Tier cap banks profit below the runway, never beyond it.
+    r = S.resolve_rr("EURUSD", "D", 1, 1.1000, 1.0990, [(1.1030, "PDH")], True, max_tier=1.0)
+    assert r["tier"] == "1:1.0" and abs(r["tp"] - 1.1010) < 1e-9
     # 1.6R of runway -> 1:1.5, never 1:2.0.
     r = S.resolve_rr("EURUSD", "B", 1, 1.1000, 1.0990, [(1.10175, "PDH")], True)
     assert r["tier"] == "1:1.5" and abs(r["tp"] - 1.1015) < 1e-9
@@ -88,9 +93,16 @@ def test_full_pipeline():
     assert set(st["scores"]) == set(C.CURRENCIES)
 
 
+def test_m30_features():
+    ctx = S.MarketContext.from_m15({p: MARKET[p].iloc[-8000:] for p in MARKET})
+    f = ctx.features("EURJPY", "M30")
+    assert f.attrs["tf_min"] == 30 and (f["t_close"] - f.index == pd.Timedelta(minutes=30)).all()
+    S.generate_setups("EURJPY", "D", None, ctx, {"tf": "M30"})
+
+
 if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-            print("ok", name)
+    for name, fn in [(n, f) for n, f in list(globals().items()) if n.startswith("test_")]:
+        fn()
+        print("ok", name)
     print("data dir:", C.DATA_DIR)
+

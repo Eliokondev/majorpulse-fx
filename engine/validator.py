@@ -60,7 +60,7 @@ def monte_carlo(rs: list[float], runs: int = V.mc_runs, risk_pct: float = V.risk
 
 
 def _tier_bucket(tier: str) -> str:
-    return "1:2.0" if tier == "1:2.0" else "1:1.2-1.5"
+    return "1:2.0" if tier == "1:2.0" else "1:0.8-1.5"
 
 
 # --------------------------------------------------------------------------- simulation
@@ -133,7 +133,7 @@ def evaluate_combo(pair: str, strategy: str, wf: dict, live: dict | None) -> dic
     st = trade_stats(rs)
     mc = monte_carlo(rs)
     tiers = {b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
-             else trade_stats([]) for b in ("1:1.2-1.5", "1:2.0")}
+             else trade_stats([]) for b in ("1:0.8-1.5", "1:2.0")}
     tokyo = trade_stats(oos[oos["session"] == "TOKYO"]["r"].tolist()) if not oos.empty else trade_stats([])
     reasons = []
     g1 = st["trades"] >= V.min_oos_trades
@@ -189,7 +189,7 @@ def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dic
         all_combos=trade_stats(oos["r"].tolist() if not oos.empty else []),
         active_combos=trade_stats(active["r"].tolist() if not active.empty else []),
         by_tier={b: trade_stats(oos[oos["tier"].map(_tier_bucket) == b]["r"].tolist()) if not oos.empty
-                 else trade_stats([]) for b in ("1:1.2-1.5", "1:2.0")},
+                 else trade_stats([]) for b in ("1:0.8-1.5", "1:2.0")},
         n_active=sum(c["status"] == "ACTIVE" for c in combos),
         n_quarantined=sum(c["status"] != "ACTIVE" for c in combos),
     )
