@@ -115,3 +115,19 @@ p-value is listed next to the Bonferroni threshold for the number of cells.
 Walk-forward efficiency: rolling 24-month selection / 6-month test. In each fold the
 best cell by IS expectancy is chosen, and WFE = mean test expectancy ÷ mean selected-IS
 expectancy.
+
+## Clarifications (added while coding, before any round-7 result was computed)
+
+- Minimum stop: a setup is skipped when its risk is below 2 × the base spread
+  (otherwise costs alone decide the trade).
+- Maximum holding time: 5 trading days for M1–M3, 20 for M4, then exit at the bar close
+  (outcome TIME, excluded from the decided win rate, included in expectancy and PF).
+- FVG choice after a sweep/tap: the first valid FVG in the trade direction. Placing on the
+  lowest/highest FVG in the window would need the window to end first, i.e. look-ahead.
+  In practice the first FVG of a leg is its lowest (bullish) / highest (bearish).
+- Opposing-liquidity TP: the nearest live pool at least 1R away; 3R if there is none.
+- Order blocks: entry at the OB candle's high (bullish) / low (bearish).
+- Pending orders also cancel on a bar that closes beyond the SL. M4 orders also cancel
+  if the leg extreme is exceeded before the fill.
+- Breakeven (be2_tp3): the stop moves to the fill price after a bar reaches +2R. This is
+  not checked on the fill bar.
