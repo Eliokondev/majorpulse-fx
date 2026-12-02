@@ -83,12 +83,12 @@ class SymbolCtx:
 
     def make(self, model, gen, d, place, expire, entry, sl, opp, max_hold, cancel_lvl=np.nan,
              trig=None, meta=None) -> Setup | None:
-        if place >= self.ltf.n or not np.isfinite(entry) or not np.isfinite(sl):
+        if place > self.ltf.n or not np.isfinite(entry) or not np.isfinite(sl):
             return None
         if (entry - sl) * d < self.min_risk():
             return None
         trig = place - 1 if trig is None else trig
-        return Setup(self.sym, model, gen, d, place, min(expire, self.ltf.n), float(entry), float(sl), opp,
+        return Setup(self.sym, model, gen, d, place, max(place, min(expire, self.ltf.n)), float(entry), float(sl), opp,
                      bool(self.sess["kz"][trig]), bool(self.sess["news"][trig]), str(self.sess["label"][trig]),
                      max_hold, cancel_lvl, True, meta or {})
 
@@ -248,7 +248,7 @@ def m3_setups(cx: SymbolCtx) -> list[Setup]:
             if lf["dir"][r] != d or not lf["valid"][r]:
                 continue
             place = cx.ltf_at(max(u_close, t_conf))
-            if place >= L.n:
+            if place > L.n:
                 break
             entry = lf["top"][r] if d == 1 else lf["bottom"][r]
             if (L.c[place - 1] - entry) * d <= 0:

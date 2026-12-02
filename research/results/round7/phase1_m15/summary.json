@@ -1,0 +1,129 @@
+{
+ "cells": 130,
+ "gate_a_pass": 0,
+ "gate_b_pass": 0,
+ "skipped": [
+  "XAUUSD@M15",
+  "US500@M15",
+  "NAS100@M15"
+ ],
+ "tfs": "15",
+ "symbols": "EURUSD,GBPUSD,USDJPY,GBPJPY,AUDUSD,XAUUSD,US500,NAS100",
+ "walk_forward": [
+  {
+   "model": "M1",
+   "tf": 15,
+   "folds": 8,
+   "is_exp": 0.22696249620714742,
+   "oos_exp": -0.07369308800468279,
+   "wfe": -0.3246927983089484,
+   "picks": [
+    "M1|closest|15|oppliq|False|False",
+    "M1|closest|15|fixed1.5|True|True",
+    "M1|extreme|15|oppliq|True|False",
+    "M1|extreme|15|be2_tp3|True|False",
+    "M1|extreme|15|be2_tp3|True|False",
+    "M1|extreme|15|oppliq|True|True",
+    "M1|extreme|15|oppliq|True|True",
+    "M1|extreme|15|oppliq|True|True"
+   ]
+  },
+  {
+   "model": "M2",
+   "tf": 15,
+   "folds": 8,
+   "is_exp": -0.12397496542567878,
+   "oos_exp": -0.2148223928718897,
+   "wfe": null,
+   "picks": [
+    "M2|FVG|15|fixed2|True|True",
+    "M2|FVG|15|fixed2|True|False",
+    "M2|FVG|15|be2_tp3|True|False",
+    "M2|FVG|15|fixed1.5|True|False",
+    "M2|FVG|15|be2_tp3|True|True",
+    "M2|FVG|15|be2_tp3|True|True",
+    "M2|OB|15|fixed3|True|True",
+    "M2|OB|15|fixed1.5|True|False"
+   ]
+  },
+  {
+   "model": "M3",
+   "tf": 15,
+   "folds": 8,
+   "is_exp": -0.14044559835678536,
+   "oos_exp": -0.2212886967797985,
+   "wfe": null,
+   "picks": [
+    "M3|-|15|be2_tp3|True|True",
+    "M3|-|15|fixed1.5|True|True",
+    "M3|-|15|oppliq|True|True",
+    "M3|-|15|be2_tp3|True|True",
+    "M3|-|15|be2_tp3|True|True",
+    "M3|-|15|be2_tp3|True|True",
+    "M3|-|15|be2_tp3|True|False",
+    "M3|-|15|be2_tp3|True|False"
+   ]
+  },
+  {
+   "model": "M4",
+   "tf": 15,
+   "folds": 8,
+   "is_exp": -0.04828057639888039,
+   "oos_exp": -0.06093765479159825,
+   "wfe": null,
+   "picks": [
+    "M4|-|15|fixed1.5|n/a|False",
+    "M4|-|15|fixed1.5|n/a|True",
+    "M4|-|15|be2_tp3|n/a|True",
+    "M4|-|15|be2_tp3|n/a|False",
+    "M4|-|15|fixed3|n/a|False",
+    "M4|-|15|be2_tp3|n/a|False",
+    "M4|-|15|fixed3|n/a|False",
+    "M4|-|15|be2_tp3|n/a|False"
+   ]
+  }
+ ],
+ "setups": {
+  "M1|extreme@M15:EURUSD": 177,
+  "M1|closest@M15:EURUSD": 527,
+  "M2|FVG@M15:EURUSD": 1439,
+  "M2|OB@M15:EURUSD": 1322,
+  "M2|OTE@M15:EURUSD": 1449,
+  "M3@M15:EURUSD": 555,
+  "M4@M15:EURUSD": 221,
+  "M1|extreme@M15:GBPUSD": 181,
+  "M1|closest@M15:GBPUSD": 504,
+  "M2|FVG@M15:GBPUSD": 1522,
+  "M2|OB@M15:GBPUSD": 1450,
+  "M2|OTE@M15:GBPUSD": 1612,
+  "M3@M15:GBPUSD": 560,
+  "M4@M15:GBPUSD": 223,
+  "M1|extreme@M15:USDJPY": 174,
+  "M1|closest@M15:USDJPY": 527,
+  "M2|FVG@M15:USDJPY": 1458,
+  "M2|OB@M15:USDJPY": 1327,
+  "M2|OTE@M15:USDJPY": 1540,
+  "M3@M15:USDJPY": 518,
+  "M4@M15:USDJPY": 198,
+  "M1|extreme@M15:GBPJPY": 173,
+  "M1|closest@M15:GBPJPY": 486,
+  "M2|FVG@M15:GBPJPY": 1485,
+  "M2|OB@M15:GBPJPY": 1380,
+  "M2|OTE@M15:GBPJPY": 1578,
+  "M3@M15:GBPJPY": 616,
+  "M4@M15:GBPJPY": 235,
+  "M1|extreme@M15:AUDUSD": 196,
+  "M1|closest@M15:AUDUSD": 517,
+  "M2|FVG@M15:AUDUSD": 1452,
+  "M2|OB@M15:AUDUSD": 1324,
+  "M2|OTE@M15:AUDUSD": 1452,
+  "M3@M15:AUDUSD": 502,
+  "M4@M15:AUDUSD": 170
+ },
+ "period": [
+  "2020-01-01T00:00:00+00:00",
+  "2025-12-01T00:00:00+00:00"
+ ],
+ "holdout": "sealed (not loaded)",
+ "runtime_s": 16
+}

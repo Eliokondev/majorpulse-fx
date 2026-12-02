@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "majorpulse-fx/smc_signal",
+  "title": "Round-7 SMC signal payload (spec section 5)",
+  "type": "object",
+  "required": ["signal_id", "timestamp_est", "symbol", "model", "session", "direction", "order_type",
+               "entry_price", "stop_loss", "take_profit_1", "take_profit_primary", "risk_reward_ratio",
+               "status", "invalidation_rule", "confluence_tags", "chart_annotations"],
+  "properties": {
+    "signal_id": {"type": "string", "pattern": "^sig_[0-9]{8}_[0-9]{4}_[a-z0-9]+_m[1-4]$"},
+    "timestamp_est": {"type": "string", "format": "date-time", "description": "Trigger candle close, America/New_York offset"},
+    "symbol": {"enum": ["EURUSD", "GBPUSD", "USDJPY", "GBPJPY", "AUDUSD", "XAUUSD", "US500", "NAS100"]},
+    "model": {"type": "string"},
+    "session": {"enum": ["ASIAN", "LONDON", "NEW_YORK", "OFF", "HTF"]},
+    "direction": {"enum": ["LONG", "SHORT"]},
+    "order_type": {"const": "LIMIT"},
+    "entry_price": {"type": "number"},
+    "stop_loss": {"type": "number"},
+    "take_profit_1": {"type": "number", "description": "min(2R, primary R)"},
+    "take_profit_primary": {"type": "number"},
+    "risk_reward_ratio": {"type": "number", "minimum": 1.0},
+    "status": {"enum": ["PENDING_LIMIT", "ACTIVE", "TP_HIT", "SL_HIT", "BE_HIT", "CANCELLED", "EXPIRED"]},
+    "invalidation_rule": {"type": "string"},
+    "confluence_tags": {"type": "array", "items": {"type": "string"}},
+    "chart_annotations": {
+      "type": "object",
+      "properties": {
+        "htf_zone": {"$ref": "#/$defs/zone"},
+        "ltf_entry_zone": {"$ref": "#/$defs/zone"},
+        "sweep_level": {"type": "number"}
+      }
+    }
+  },
+  "$defs": {
+    "zone": {"type": "object", "required": ["type", "top", "bottom"],
+             "properties": {"type": {"type": "string"}, "top": {"type": "number"}, "bottom": {"type": "number"}}}
+  }
+}
