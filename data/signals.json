@@ -1,0 +1,99 @@
+{
+ "generated_at": "2026-12-02T07:25:35.863022+00:00",
+ "mode": "live",
+ "signals": [],
+ "recent": [],
+ "blocked": [],
+ "scanned": [
+  {
+   "pair": "EURUSD",
+   "strategy": "A",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "A",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "A",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "USDCAD",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "AUDUSD",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "AUDUSD",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "USDCHF",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "NZDUSD",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "NZDUSD",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "EURGBP",
+   "strategy": "C",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "EURJPY",
+   "strategy": "A",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "EURJPY",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "GBPJPY",
+   "strategy": "A",
+   "status": "UNVALIDATED"
+  },
+  {
+   "pair": "GBPJPY",
+   "strategy": "B",
+   "status": "UNVALIDATED"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "mode": "live",
+ "signals": [],
+ "stats": {
+  "overall": {
+   "trades": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_r": null,
+   "total_r": 0.0
+  },
+  "by_tier": {},
+  "by_strategy": {},
+  "by_combo": {},
+  "outcomes": {
+   "TP_HIT": 0,
+   "SL_HIT": 0,
+   "BE_HIT": 0,
+   "EXPIRED": 0
+  },
+  "open": 0
+ },
+ "equity_curve": [],
+ "updated_at": "2026-12-02T07:25:41.435680+00:00"
+}

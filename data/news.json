@@ -1,0 +1,77 @@
+{
+ "events": [
+  {
+   "time": "2026-11-30T01:05:00+00:00",
+   "currency": "JPY",
+   "title": "BOJ Gov Ueda Speaks",
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "time": "2026-11-30T13:30:00+00:00",
+   "currency": "CAD",
+   "title": "GDP m/m",
+   "forecast": "-0.1%",
+   "previous": "0.0%"
+  },
+  {
+   "time": "2026-12-01T08:15:00+00:00",
+   "currency": "AUD",
+   "title": "RBA Gov Bullock Speaks",
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "time": "2026-12-02T00:30:00+00:00",
+   "currency": "AUD",
+   "title": "GDP q/q",
+   "forecast": "0.5%",
+   "previous": "0.4%"
+  },
+  {
+   "time": "2026-12-02T07:30:00+00:00",
+   "currency": "CHF",
+   "title": "CPI m/m",
+   "forecast": "-0.2%",
+   "previous": "0.2%"
+  },
+  {
+   "time": "2026-12-04T13:30:00+00:00",
+   "currency": "CAD",
+   "title": "Employment Change",
+   "forecast": "19.2K",
+   "previous": "-4.7K"
+  },
+  {
+   "time": "2026-12-04T13:30:00+00:00",
+   "currency": "CAD",
+   "title": "Unemployment Rate",
+   "forecast": "6.7%",
+   "previous": "6.7%"
+  },
+  {
+   "time": "2026-12-04T13:30:00+00:00",
+   "currency": "USD",
+   "title": "Average Hourly Earnings m/m",
+   "forecast": "0.3%",
+   "previous": "0.4%"
+  },
+  {
+   "time": "2026-12-04T13:30:00+00:00",
+   "currency": "USD",
+   "title": "Non-Farm Employment Change",
+   "forecast": "92K",
+   "previous": "165K"
+  },
+  {
+   "time": "2026-12-04T13:30:00+00:00",
+   "currency": "USD",
+   "title": "Unemployment Rate",
+   "forecast": "4.1%",
+   "previous": "4.1%"
+  }
+ ],
+ "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+ "ok": true,
+ "fetched_at": "2026-12-02T07:25:40.709631+00:00"
+}
