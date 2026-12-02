@@ -21,7 +21,7 @@ export default function StrengthStrip({ strength }) {
     <section className="rounded-xl border border-line bg-panel/60 p-3">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">8-Currency Relative Strength</h2>
-        <span className="text-[11px] text-slate-500">4h + 24h ROC & EMA slope · −100…+100 · Top-3 vs Bottom-3 gate, spread ≥ 40</span>
+        <span className="text-[11px] text-slate-500">24h ROC, rank-normalised −100…+100 · S1 needs base−quote ≥ 25</span>
       </div>
       <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">
         {ordered.map((c) => {
