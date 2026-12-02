@@ -93,3 +93,12 @@ Protocol: 36 months of Dukascopy M15 data. The first 24 months were used for exp
 - The one cell family that held up was the **H1 trend pullback on EUR/JPY** (holdout 65–74% WR, but only ~20 trades).
 
 That pattern became **Strategy D (H1 Trend Pullback)** on the 7 trend pairs. It was chosen *after* looking at the data, so its backtest is optimistic. It earns live signals only by passing the same walk-forward gates, and the live paper-trading gate (≥20 closed trades at ≥60% WR / PF ≥1.45) is the only fully clean test.
+
+## Strategy research, round 2 (2 Dec 2026)
+Changes: R:R tiers now start at **1:0.8 and 1:1.0** (user decision); added optional tier caps (bank profit *inside* the structural runway); added an **M30 entry timeframe**; added a fourth family, an RSI(2) trend pullback. Same protocol: 24-month exploration, 12-month holdout.
+
+- 4 families × M15/M30 × 4 tier caps × 10 pairs → 2,312 cells with ≥40 trades.
+- **Lower caps raise win rate but not profit:** capping at 1:0.8 lifts WR to ~50–55%, but every family's aggregate PF stays **below 1.0** after spread (0.63–0.94).
+- **M30 vs M15:** M30 was marginally better for mean-reversion and sweep setups (PF +0.03–0.05), but still unprofitable overall.
+- 33 cells passed the gates in exploration. **On the holdout they pooled to 41% WR / PF 0.58.**
+- With the 1:0.8 floor in production, **EUR/JPY Strategy D fell to 57.3% WR (PF 1.80, 75 trades) and was quarantined.** The newly admitted low-runway setups were weaker than the ones the old 1:1.3 floor allowed.
