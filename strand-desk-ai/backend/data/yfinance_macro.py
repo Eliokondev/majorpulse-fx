@@ -7,7 +7,9 @@ These instruments never get order-book or funding data.
 """
 from __future__ import annotations
 
+import logging
 import time
+import warnings
 
 import httpx
 import polars as pl
@@ -16,6 +18,8 @@ from backend.config import HTTP_TIMEOUT, INTERVAL_SECONDS
 from backend.data.hyperliquid import CANDLE_SCHEMA
 
 CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}"
+_YF_FAILURES = 0  # after two failed symbols in a row, skip yfinance for the rest of the process
+logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36")
 
@@ -83,13 +87,21 @@ def _via_chart_api(symbol: str, interval: str, period: str) -> pl.DataFrame:
 
 
 def fetch(symbol: str, interval: str, period: str) -> tuple[pl.DataFrame, str]:
+    global _YF_FAILURES
     errors = []
-    try:
-        df = _via_yfinance(symbol, interval, period)
-        if df.height:
-            return df, "yfinance"
-    except Exception as exc:  # recorded and the direct endpoint is tried next
-        errors.append(f"yfinance: {exc}")
+    if _YF_FAILURES < 2:
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                df = _via_yfinance(symbol, interval, period)
+            if df.height:
+                _YF_FAILURES = 0
+                return df, "yfinance"
+            _YF_FAILURES += 1
+            errors.append("yfinance: empty")
+        except Exception as exc:  # recorded and the direct endpoint is tried next
+            _YF_FAILURES += 1
+            errors.append(f"yfinance: {exc}")
     try:
         df = _via_chart_api(symbol, interval, period)
         if df.height:

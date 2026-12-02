@@ -26,30 +26,36 @@ class HyperliquidError(RuntimeError):
 
 
 class HyperliquidClient:
-    def __init__(self, client: httpx.Client | None = None, max_retries: int = 4):
+    # Hyperliquid allows ~1200 request-weight per minute per IP; candle and funding pages are
+    # heavy (20 + items/60 or items/20), so calls are paced and 429s back off for up to ~90s.
+    MIN_INTERVAL_S = 0.35
+    BACKOFF_S = (2, 4, 8, 16, 30, 30)
+
+    def __init__(self, client: httpx.Client | None = None):
         self._client = client or httpx.Client(timeout=HTTP_TIMEOUT, headers={"Content-Type": "application/json"})
-        self._max_retries = max_retries
+        self._last_call = 0.0
 
     def close(self) -> None:
         self._client.close()
 
     def _post(self, body: dict[str, Any]) -> Any:
-        delay = 1.0
         last_exc: Exception | None = None
-        for _ in range(self._max_retries):
+        for wait in (0, *self.BACKOFF_S):
+            if wait:
+                time.sleep(wait)
+            gap = time.time() - self._last_call
+            if gap < self.MIN_INTERVAL_S:
+                time.sleep(self.MIN_INTERVAL_S - gap)
+            self._last_call = time.time()
             try:
                 resp = self._client.post(INFO_URL, json=body)
                 if resp.status_code == 429 or resp.status_code >= 500:
                     last_exc = HyperliquidError(f"HTTP {resp.status_code} for {body.get('type')}")
-                    time.sleep(delay)
-                    delay *= 2
                     continue
                 resp.raise_for_status()
                 return resp.json()
             except (httpx.TransportError, httpx.HTTPStatusError) as exc:
                 last_exc = exc
-                time.sleep(delay)
-                delay *= 2
         raise HyperliquidError(f"Hyperliquid request failed: {body.get('type')}: {last_exc}")
 
     # ------------------------------------------------------------ candles

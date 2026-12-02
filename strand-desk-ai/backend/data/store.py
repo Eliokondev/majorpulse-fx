@@ -180,7 +180,9 @@ def ingest_crypto(store: MarketStore, hl: HyperliquidClient, fb: CcxtFallback, c
                   incremental: bool = False, log=print) -> None:
     for interval in CRYPTO_INTERVALS:
         start_ms = None
-        if incremental:
+        # bootstrap tops up a series that already holds enough history instead of refetching it
+        have = store.execute("SELECT count(*) FROM candles WHERE symbol=? AND interval=?", [coin, interval]).fetchone()[0]
+        if incremental or have >= MIN_BOOTSTRAP_BARS:
             last = store.last_close_ts(coin, interval)
             if last is not None:
                 start_ms = last - 3 * INTERVAL_SECONDS[interval] * 1000
@@ -196,7 +198,8 @@ def ingest_crypto(store: MarketStore, hl: HyperliquidClient, fb: CcxtFallback, c
         log(f"  {coin:5s} {interval:>3s}: {kept:5d} bars via {source}")
     first = store.execute("SELECT min(ts) FROM candles WHERE symbol=? AND interval='1h'", [coin]).fetchone()[0]
     try:
-        if incremental:
+        have_f = store.execute("SELECT count(*) FROM funding WHERE symbol=?", [coin]).fetchone()[0]
+        if incremental or have_f > 100:
             last_f = store.execute("SELECT max(ts) FROM funding WHERE symbol=?", [coin]).fetchone()[0]
             start = int(last_f) + 1 if last_f else int(first or time.time() * 1000)
         else:
@@ -226,7 +229,9 @@ def ingest_contexts(store: MarketStore, hl: HyperliquidClient, log=print) -> Non
 
 
 def ingest_macro(store: MarketStore, symbol: str, incremental: bool = False, log=print) -> None:
-    plan = [("1h", "7d" if incremental else MACRO_1H_PERIOD), ("1d", "1mo" if incremental else MACRO_1D_PERIOD)]
+    have = store.execute("SELECT count(*) FROM candles WHERE symbol=? AND interval='1h'", [symbol]).fetchone()[0]
+    top_up = incremental or have >= 1000
+    plan = [("1h", "7d" if top_up else MACRO_1H_PERIOD), ("1d", "1mo" if top_up else MACRO_1D_PERIOD)]
     for interval, period in plan:
         try:
             df, source = yfinance_macro.fetch(symbol, interval, period)
@@ -236,7 +241,7 @@ def ingest_macro(store: MarketStore, symbol: str, incremental: bool = False, log
         except Exception as exc:
             store.log_ingest(symbol, interval, "yahoo", None, str(exc))
             log(f"  {symbol} {interval} failed: {exc}")
-    hourly = store.candles(symbol, "1h", since_ms=None if not incremental else int(time.time() * 1000) - 40 * 86400 * 1000)
+    hourly = store.candles(symbol, "1h", since_ms=None if not top_up else int(time.time() * 1000) - 40 * 86400 * 1000)
     four = yfinance_macro.resample(hourly, "4h")
     store.upsert_candles(symbol, "4h", four, "resampled:1h")
 

@@ -112,7 +112,9 @@ def compute_engines(symbol: str, df1: pl.DataFrame, df4: pl.DataFrame | None = N
     d = base_indicators(df1.sort("ts"))
     c, h, l, o, v = pl.col("close"), pl.col("high"), pl.col("low"), pl.col("open"), pl.col("volume")
     atr = pl.col("atr")
-    has_volume = bool(df1["volume"].sum() > 0)
+    # Volume-based features switch to price-only fallbacks bar by bar (never by looking at
+    # the whole series, which would leak future information into past rows).
+    vsum20, vsum24 = v.rolling_sum(20), v.rolling_sum(24)
 
     # E1 momentum ------------------------------------------------------------
     delta = c - c.shift(1)
@@ -129,10 +131,7 @@ def compute_engines(symbol: str, df1: pl.DataFrame, df4: pl.DataFrame | None = N
         _safe_div(pl.col("ema9") - pl.col("ema55"), atr).alias("ema_spread_atr"),
     )
     d = d.with_columns((pl.col("slope21") - pl.col("slope21").shift(3)).alias("accel21"))
-    if has_volume:
-        d = d.with_columns(_safe_div(v - v.rolling_mean(48), v.rolling_std(48)).alias("vol_z"))
-    else:
-        d = d.with_columns(pl.lit(None, dtype=pl.Float64).alias("vol_z"))
+    d = d.with_columns(_safe_div(v - v.rolling_mean(48), v.rolling_std(48)).alias("vol_z"))
     d = d.with_columns(
         ((c < c.rolling_min(20).shift(5)) & (pl.col("rsi") > pl.col("rsi").rolling_min(20).shift(5))).alias("rsi_bull_div"),
         ((c > c.rolling_max(20).shift(5)) & (pl.col("rsi") < pl.col("rsi").rolling_max(20).shift(5))).alias("rsi_bear_div"),
@@ -141,10 +140,9 @@ def compute_engines(symbol: str, df1: pl.DataFrame, df4: pl.DataFrame | None = N
     # E2 order flow (historical proxy) ---------------------------------------
     clv = _safe_div((c - l) - (h - c), h - l).fill_null(0.0)
     d = d.with_columns(clv.alias("clv"))
-    if has_volume:
-        d = d.with_columns(_safe_div((pl.col("clv") * v).rolling_sum(20), v.rolling_sum(20)).alias("cum_delta"))
-    else:
-        d = d.with_columns(pl.col("clv").rolling_mean(20).alias("cum_delta"))
+    d = d.with_columns(
+        pl.when(vsum20 > 0).then((pl.col("clv") * v).rolling_sum(20) / vsum20)
+        .otherwise(pl.col("clv").rolling_mean(20)).alias("cum_delta"))
 
     # E6 volatility ------------------------------------------------------------
     gk = 0.5 * (h / l).log() ** 2 - (2 * math.log(2) - 1) * (c / o).log() ** 2
@@ -193,7 +191,8 @@ def compute_engines(symbol: str, df1: pl.DataFrame, df4: pl.DataFrame | None = N
         _safe_div(pl.min_horizontal(above), atr).alias("liq_dist_up_atr"),
         _safe_div(pl.min_horizontal(below), atr).alias("liq_dist_dn_atr"),
     )
-    cascade = (pl.col("range_atr") > 2.0) & ((pl.col("vol_z") > 3.0) if has_volume else (pl.col("range_atr") > 2.5))
+    cascade = (pl.col("range_atr") > 2.0) & (
+        pl.when(pl.col("vol_z").is_not_null()).then(pl.col("vol_z") > 3.0).otherwise(pl.col("range_atr") > 2.5))
     d = d.with_columns(
         cascade.fill_null(False).alias("cascade"),
         pl.when(cascade).then((c - o).sign()).otherwise(0).fill_null(0).cast(pl.Int8).alias("cascade_dir"),
@@ -201,10 +200,7 @@ def compute_engines(symbol: str, df1: pl.DataFrame, df4: pl.DataFrame | None = N
 
     # structure helpers --------------------------------------------------------
     tp = (h + l + c) / 3
-    if has_volume:
-        vwap = _safe_div((tp * v).rolling_sum(24), v.rolling_sum(24))
-    else:
-        vwap = tp.rolling_mean(24)
+    vwap = pl.when(vsum24 > 0).then((tp * v).rolling_sum(24) / vsum24).otherwise(tp.rolling_mean(24))
     d = d.with_columns(
         h.rolling_max(20).shift(1).alias("dc_high20"), l.rolling_min(20).shift(1).alias("dc_low20"),
         h.rolling_max(24).shift(1).alias("pd_high"), l.rolling_min(24).shift(1).alias("pd_low"),
