@@ -1,0 +1,3171 @@
+{
+ "generated_at": "2026-12-02T07:25:10.286779+00:00",
+ "mode": "live",
+ "data_range": [
+  "2025-05-25T21:00:00+00:00",
+  "2026-12-02T07:00:00+00:00"
+ ],
+ "protocol": {
+  "train_months": 9,
+  "test_months": 3,
+  "step_months": 3,
+  "mc_runs": 1000,
+  "mc_dd_limit_pct": 8.0,
+  "min_win_rate": 0.6,
+  "min_profit_factor": 1.45,
+  "min_oos_trades": 30,
+  "notes": [
+   "Spread charged on every trade; SL assumed first when SL and TP share a candle.",
+   "Historical news blackout is not simulated (no free historical calendar)."
+  ]
+ },
+ "summary": {
+  "all_combos": {
+   "trades": 7,
+   "win_rate": 0.2857,
+   "profit_factor": 0.348,
+   "expectancy_r": -0.4269,
+   "total_r": -2.988
+  },
+  "active_combos": {
+   "trades": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_r": null,
+   "total_r": 0.0
+  },
+  "by_tier": {
+   "1:1.2-1.5": {
+    "trades": 3,
+    "win_rate": 0.6667,
+    "profit_factor": 1.474,
+    "expectancy_r": 0.1707,
+    "total_r": 0.512
+   },
+   "1:2.0": {
+    "trades": 4,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "expectancy_r": -0.875,
+    "total_r": -3.5
+   }
+  },
+  "n_active": 0,
+  "n_quarantined": 18
+ },
+ "equity_curve_oos_all": [
+  {
+   "t": "2026-05-05T03:00:00+00:00",
+   "r": -1.204
+  },
+  {
+   "t": "2026-05-25T09:15:00+00:00",
+   "r": -0.847
+  },
+  {
+   "t": "2026-06-15T15:15:00+00:00",
+   "r": -1.928
+  },
+  {
+   "t": "2026-07-31T10:00:00+00:00",
+   "r": -3.071
+  },
+  {
+   "t": "2026-09-04T16:30:00+00:00",
+   "r": -4.147
+  },
+  {
+   "t": "2026-10-28T09:45:00+00:00",
+   "r": -4.223
+  },
+  {
+   "t": "2026-11-20T08:15:00+00:00",
+   "r": -2.988
+  }
+ ],
+ "equity_curve_oos_active": [],
+ "combos": [
+  {
+   "pair": "EURUSD",
+   "symbol": "EUR/USD",
+   "strategy": "A",
+   "strategy_name": "Liquidity Sweep + MSS",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "displacement_atr": 0.6,
+    "mss_lookback": 4
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "EURUSD",
+   "symbol": "EUR/USD",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "EURUSD",
+   "symbol": "EUR/USD",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "GBPUSD",
+   "symbol": "GBP/USD",
+   "strategy": "A",
+   "strategy_name": "Liquidity Sweep + MSS",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 2 OOS trades (< 30)",
+    "OOS WR 50.0% / PF 0.331 below 60% / 1.45"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": true,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 2,
+    "win_rate": 0.5,
+    "profit_factor": 0.331,
+    "expectancy_r": -0.3617,
+    "total_r": -0.723
+   },
+   "monte_carlo": {
+    "dd_p50": 1.08,
+    "dd_p95": 1.08,
+    "runs": 1000
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "profit_factor": 0.331,
+     "expectancy_r": -0.3617,
+     "total_r": -0.723
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "displacement_atr": 0.6,
+    "mss_lookback": 4
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 2,
+      "win_rate": 0.5,
+      "profit_factor": 0.331,
+      "expectancy_r": -0.3617,
+      "total_r": -0.723
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "GBPUSD",
+   "symbol": "GBP/USD",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 1 OOS trades (< 30)",
+    "OOS WR 0.0% / PF 0.0 below 60% / 1.45"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "expectancy_r": -0.0762,
+    "total_r": -0.076
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_r": -0.0762,
+     "total_r": -0.076
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_r": -0.0762,
+      "total_r": -0.076
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "USDJPY",
+   "symbol": "USD/JPY",
+   "strategy": "A",
+   "strategy_name": "Liquidity Sweep + MSS",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "displacement_atr": 0.6,
+    "mss_lookback": 4
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "USDJPY",
+   "symbol": "USD/JPY",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "USDCAD",
+   "symbol": "USD/CAD",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "AUDUSD",
+   "symbol": "AUD/USD",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 1 OOS trades (< 30)",
+    "OOS WR 0.0% / PF 0.0 below 60% / 1.45"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "expectancy_r": -1.1429,
+    "total_r": -1.143
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_r": -1.1429,
+     "total_r": -1.143
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_r": -1.1429,
+      "total_r": -1.143
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "AUDUSD",
+   "symbol": "AUD/USD",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "USDCHF",
+   "symbol": "USD/CHF",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "NZDUSD",
+   "symbol": "NZD/USD",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "NZDUSD",
+   "symbol": "NZD/USD",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "EURGBP",
+   "symbol": "EUR/GBP",
+   "strategy": "C",
+   "strategy_name": "Squeeze Mean-Reversion",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 0.6,
+    "bb_dev": 2.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 0.6,
+      "bb_dev": 2.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "EURJPY",
+   "symbol": "EUR/JPY",
+   "strategy": "A",
+   "strategy_name": "Liquidity Sweep + MSS",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "displacement_atr": 0.6,
+    "mss_lookback": 4
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "EURJPY",
+   "symbol": "EUR/JPY",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "GBPJPY",
+   "symbol": "GBP/JPY",
+   "strategy": "A",
+   "strategy_name": "Liquidity Sweep + MSS",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 0 OOS trades (< 30)"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": false,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "monte_carlo": {
+    "dd_p50": null,
+    "dd_p95": null,
+    "runs": 0
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    },
+    "1:2.0": {
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "total_r": 0.0
+    }
+   },
+   "tokyo": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "total_r": 0.0
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "displacement_atr": 0.6,
+    "mss_lookback": 4
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "displacement_atr": 0.6,
+      "mss_lookback": 4
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  },
+  {
+   "pair": "GBPJPY",
+   "symbol": "GBP/JPY",
+   "strategy": "B",
+   "strategy_name": "EMA Pullback",
+   "status": "QUARANTINED",
+   "reasons": [
+    "Only 3 OOS trades (< 30)",
+    "OOS WR 33.3% / PF 0.542 below 60% / 1.45"
+   ],
+   "gates": {
+    "walk_forward": false,
+    "monte_carlo": true,
+    "win_rate_pf": false,
+    "live_paper": true
+   },
+   "oos": {
+    "trades": 3,
+    "win_rate": 0.3333,
+    "profit_factor": 0.542,
+    "expectancy_r": -0.3486,
+    "total_r": -1.046
+   },
+   "monte_carlo": {
+    "dd_p50": 2.27,
+    "dd_p95": 2.27,
+    "runs": 1000
+   },
+   "by_tier": {
+    "1:1.2-1.5": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "profit_factor": 99.0,
+     "expectancy_r": 1.2353,
+     "total_r": 1.235
+    },
+    "1:2.0": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_r": -1.1405,
+     "total_r": -2.281
+    }
+   },
+   "tokyo": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "expectancy_r": -1.2045,
+    "total_r": -1.204
+   },
+   "tokyo_enabled": false,
+   "live_params": {
+    "sl_atr": 1.0,
+    "adx_min": 25.0
+   },
+   "folds": [
+    {
+     "train": [
+      "2025-05-25",
+      "2026-02-25"
+     ],
+     "test": [
+      "2026-02-25",
+      "2026-05-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_r": -1.2045,
+      "total_r": -1.204
+     }
+    },
+    {
+     "train": [
+      "2025-08-25",
+      "2026-05-25"
+     ],
+     "test": [
+      "2026-05-25",
+      "2026-08-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    },
+    {
+     "train": [
+      "2025-11-25",
+      "2026-08-25"
+     ],
+     "test": [
+      "2026-08-25",
+      "2026-11-25"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 2,
+      "win_rate": 0.5,
+      "profit_factor": 1.147,
+      "expectancy_r": 0.0794,
+      "total_r": 0.159
+     }
+    },
+    {
+     "train": [
+      "2026-02-25",
+      "2026-11-25"
+     ],
+     "test": [
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "params": {
+      "sl_atr": 1.0,
+      "adx_min": 25.0
+     },
+     "train_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     },
+     "test_stats": {
+      "trades": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "total_r": 0.0
+     }
+    }
+   ],
+   "live_paper": null
+  }
+ ]
+}
