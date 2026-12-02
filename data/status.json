@@ -1,7 +1,7 @@
 {
- "last_scan": "2026-12-02T10:00:14.349182+00:00",
+ "last_scan": "2026-12-02T11:27:11.304476+00:00",
  "ok": true,
- "session": "LONDON",
+ "session": null,
  "sources": {
   "EURUSD": "yahoo",
   "GBPUSD": "yahoo",
@@ -12,7 +12,25 @@
   "NZDUSD": "yahoo",
   "EURGBP": "yahoo",
   "EURJPY": "yahoo",
-  "GBPJPY": "yahoo"
+  "GBPJPY": "yahoo",
+  "AUDJPY": "yahoo",
+  "CADJPY": "yahoo",
+  "CHFJPY": "yahoo",
+  "NZDJPY": "yahoo",
+  "EURAUD": "yahoo",
+  "EURCAD": "yahoo",
+  "EURCHF": "yahoo",
+  "GBPAUD": "yahoo",
+  "GBPCAD": "yahoo",
+  "GBPCHF": "yahoo",
+  "AUDNZD": "yahoo",
+  "AUDCAD": "yahoo",
+  "AUDCHF": "yahoo",
+  "CADCHF": "yahoo",
+  "NZDCAD": "yahoo",
+  "NZDCHF": "yahoo",
+  "EURNZD": "yahoo",
+  "GBPNZD": "yahoo"
  },
  "dxy_source": "yahoo",
  "errors": [],
@@ -58,6 +76,6 @@
   ]
  },
  "validation_generated_at": "2026-12-02T09:59:14.265988+00:00",
- "active_combos": 3,
+ "active_combos": 0,
  "total_combos": 27
 }
