@@ -20,8 +20,11 @@ def main() -> int:
         log.info("history %s", pair)
         df = D.fetch_history_m15(pair, C.VALIDATION.history_months)
         if len(df) < 5000:
-            log.error("%s: insufficient history (%d bars)", pair, len(df))
-            return 1
+            if C.PAIRS[pair].g10 or C.PAIRS[pair].strategies:
+                log.error("%s: insufficient history (%d bars)", pair, len(df))
+                return 1
+            log.warning("%s: insufficient history (%d bars); strength matrix runs without it", pair, len(df))
+            continue
         m15[pair] = df
     ctx = MarketContext.from_m15(m15)   # backtest always uses the synthetic DXY (consistent source)
     ledger = P.load_ledger()

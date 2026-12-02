@@ -119,7 +119,7 @@ function Radar({ scanned, activeCombos, totalCombos, validationAt }) {
       <p className="mt-1 max-w-md text-sm text-slate-400">Waiting for A+ liquidity, structural runway & regime confluence. The engine never forces a low-probability trade.</p>
       <p className="mt-3 text-xs text-slate-500">
         {validationAt
-          ? <>{activeCombos} of {totalCombos} strategy-pair modules currently pass the 4-gate validation{activeCombos === 0 ? " — all others are quarantined until their out-of-sample stats clear 60% WR / 1.45 PF." : "."}</>
+          ? <>{activeCombos} of {totalCombos} strategy-pair modules currently pass validation{activeCombos === 0 ? ": every module is quarantined, either by its own out-of-sample gates or by the pooled 22-pair test (see Performance → Pooled research). The board stays empty rather than publish an unproven edge." : "."}</>
           : "Awaiting the first nightly walk-forward validation run — no module may publish until it passes."}
       </p>
       {scanned?.length ? <p className="mt-1 text-[11px] text-slate-600">{scanned.length} modules scanned this cycle</p> : null}

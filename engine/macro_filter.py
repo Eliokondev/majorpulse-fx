@@ -51,7 +51,7 @@ def currency_strength(h1: dict[str, pd.DataFrame], norm_window: int = 500) -> pd
 
 
 def currency_strength_rank(h1: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Spec v2: 24h % ROC of all 10 pairs, netted per currency (base +, quote -),
+    """Spec v2/v3: 24h % ROC of every available pair (28 in spec v3), netted per currency (base +, quote -),
     then cross-sectionally rank-normalised to [-100, +100] (strongest = +100)."""
     idx = None
     for df in h1.values():
@@ -59,6 +59,8 @@ def currency_strength_rank(h1: dict[str, pd.DataFrame]) -> pd.DataFrame:
     net = pd.DataFrame(0.0, index=idx, columns=C.CURRENCIES)
     cnt = {c: 0 for c in C.CURRENCIES}
     for pair, meta in C.PAIRS.items():
+        if pair not in h1:          # spec v3: 28-pair matrix; tolerate a missing cross feed
+            continue
         roc = h1[pair]["close"].reindex(idx).pct_change(24) * 100
         net[meta.base] += roc
         net[meta.quote] -= roc

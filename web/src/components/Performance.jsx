@@ -56,6 +56,52 @@ function Pill({ status }) {
 
 const Check = ({ ok }) => <span className={ok ? "text-emerald-400" : "text-rose-400"}>{ok ? "✓" : "✗"}</span>;
 
+function PooledResearch({ research }) {
+  if (!research) return null;
+  const rows = Object.entries(research.variants || {});
+  const [from, to] = research.period || [];
+  const c = (ok) => <Check ok={ok} />;
+  return (
+    <div>
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Pooled research · round 3 (pre-registered, 22 pairs, one rule set)</h2>
+      <div className="overflow-x-auto rounded-xl border border-line">
+        <table className="w-full min-w-[980px] text-sm">
+          <thead className="bg-panel text-left text-[11px] uppercase tracking-wider text-slate-500">
+            <tr>
+              <th className="px-3 py-2">Variant</th><th className="text-right">Trades</th><th className="text-right">Raw WR</th><th className="text-right">Decided WR</th>
+              <th className="text-right">PF</th><th className="text-right">Expectancy</th><th className="text-right">p-value</th><th className="text-right">Worst-year MC p95 DD</th>
+              <th className="text-right">G10 PF</th><th className="text-right">Crosses PF</th><th className="text-center">Trades · WR · PF · p</th><th className="px-3">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([id, v]) => (
+              <tr key={id} className="border-t border-line">
+                <td className="px-3 py-2 text-slate-200"><span className="font-semibold text-white">{id}</span> <span className="text-[11px] text-slate-500">{v.name}</span></td>
+                <td className="num text-right">{v.stats?.trades ?? 0}</td>
+                <td className="num text-right">{pct(v.stats?.win_rate)}</td>
+                <td className="num text-right">{pct(v.stats?.decided_win_rate)}</td>
+                <td className="num text-right">{v.stats?.profit_factor ?? "—"}</td>
+                <td className={`num text-right ${(v.stats?.expectancy_r ?? 0) >= 0 ? "text-buy" : "text-sell"}`}>{fmtR(v.stats?.expectancy_r, 3)}</td>
+                <td className="num text-right">{v.p_value != null ? v.p_value.toFixed(4) : "—"}</td>
+                <td className="num text-right">{v.mc_dd_p95_worst != null ? `${v.mc_dd_p95_worst}%` : "—"}</td>
+                <td className="num text-right">{v.g10?.profit_factor ?? "—"}</td>
+                <td className="num text-right">{v.crosses?.profit_factor ?? "—"}</td>
+                <td className="num text-center tracking-[0.4em]">{c(v.checks?.trades)}{c(v.checks?.decided_wr)}{c(v.checks?.pf)}{c(v.checks?.significance)}</td>
+                <td className="px-3"><Pill status={v.pass ? "ACTIVE" : "QUARANTINED"} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-[11px] text-slate-500">
+        Development period {from?.slice(0, 10)} → {to?.slice(0, 10)} (Dukascopy M15 bid, all costs). Each variant uses one fixed rule set on all 22 tradeable pairs; no per-pair tuning or pair selection.
+        Gate: ≥200 trades, decided WR ≥ 60%, PF ≥ 1.35 and day-clustered bootstrap p &lt; {research.alpha?.toFixed(5)} (Bonferroni, {research.n_hypotheses} hypotheses). Only variants that pass may open the sealed 12-month holdout (Dec 2025 → now), once.
+        T = daily trend + H1 pullback · F = 4pm London fix reversal · SE = local-hours seasonality · D / S1_BREAKOUT / S2_SWEEP = the former live modules re-tested on all pairs.
+      </p>
+    </div>
+  );
+}
+
 export default function Performance({ validation, ledger }) {
   const live = ledger?.stats?.overall || {};
   const oosA = validation?.summary?.active_combos || {};
@@ -119,7 +165,7 @@ export default function Performance({ validation, ledger }) {
             <thead className="bg-panel text-left text-[11px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-3 py-2">Pair</th><th>Strategy</th><th>Status</th><th className="text-right">OOS trades</th><th className="text-right">Decided WR</th>
-                <th className="text-right">PF</th><th className="text-right">MC p95 DD</th><th className="text-center">WF · MC · WR/PF · Live</th><th className="px-3">Notes</th>
+                <th className="text-right">PF</th><th className="text-right">MC p95 DD</th><th className="text-center">WF · MC · WR/PF · Live · Pooled</th><th className="px-3">Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -132,7 +178,7 @@ export default function Performance({ validation, ledger }) {
                   <td className={`num text-right ${(c.oos?.decided_win_rate ?? c.oos?.win_rate ?? 0) >= 0.6 ? "text-buy" : "text-slate-300"}`} title={`raw WR ${pct(c.oos?.win_rate)}`}>{pct(c.oos?.decided_win_rate ?? c.oos?.win_rate)}</td>
                   <td className="num text-right">{c.oos?.profit_factor ?? "—"}</td>
                   <td className="num text-right">{c.monte_carlo?.dd_p95 != null ? `${c.monte_carlo.dd_p95}%` : "—"}</td>
-                  <td className="num text-center tracking-[0.4em]"><Check ok={c.gates?.walk_forward} /><Check ok={c.gates?.monte_carlo} /><Check ok={c.gates?.win_rate_pf} /><Check ok={c.gates?.live_paper} /></td>
+                  <td className="num text-center tracking-[0.4em]"><Check ok={c.gates?.walk_forward} /><Check ok={c.gates?.monte_carlo} /><Check ok={c.gates?.win_rate_pf} /><Check ok={c.gates?.live_paper} /><Check ok={c.gates?.pooled !== false} /></td>
                   <td className="max-w-[340px] truncate px-3 text-[11px] text-slate-500" title={(c.reasons || []).join("; ")}>
                     {c.tokyo_enabled ? "Tokyo enabled. " : ""}{(c.reasons || []).join("; ") || "All gates passed"}{c.is_stats ? ` · IS: ${c.is_stats.trades} tr, ${pct(c.is_stats.decided_win_rate)} dWR, PF ${c.is_stats.profit_factor ?? "—"}` : ""}
                   </td>
@@ -148,6 +194,8 @@ export default function Performance({ validation, ledger }) {
           </p>
         )}
       </div>
+
+      <PooledResearch research={validation?.pooled_research} />
     </div>
   );
 }

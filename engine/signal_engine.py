@@ -191,7 +191,7 @@ def collect_barriers(pair: str, ctx: MarketContext, feats: pd.DataFrame, i: int,
     for tf, lookback in (("H1", pd.Timedelta(days=10)), ("H4", pd.Timedelta(days=30))):
         frame = ctx.h1[pair] if tf == "H1" else ctx.h4[pair]
         sw = _swings_cache(pair, tf, frame)
-        for p in I.unmitigated_levels(frame, sw, now, kind, lookback):
+        for p in I.unmitigated_levels(frame, sw, now, kind, lookback, ltf=ctx.m15[pair]):
             lv.append((p, f"{tf} Swing {'High' if kind == 'high' else 'Low'}"))
     return [(p, lab) for p, lab in lv if (p - entry) * direction > 0]
 

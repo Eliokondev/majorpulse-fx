@@ -30,13 +30,13 @@
    "total_r": -51.667
   },
   "active_combos": {
-   "trades": 95,
-   "win_rate": 0.6,
-   "decided_win_rate": 0.6,
+   "trades": 0,
+   "win_rate": null,
+   "decided_win_rate": null,
    "breakevens": 0,
-   "profit_factor": 2.468,
-   "expectancy_r": 0.4527,
-   "total_r": 43.003
+   "profit_factor": null,
+   "expectancy_r": null,
+   "total_r": 0.0
   },
   "by_tier": {
    "1:0.8-1.5": {
@@ -58,8 +58,8 @@
     "total_r": -22.325
    }
   },
-  "n_active": 3,
-  "n_quarantined": 24
+  "n_active": 0,
+  "n_quarantined": 27
  },
  "equity_curve_oos_all": [
   {
@@ -1775,388 +1775,7 @@
    "r": -51.668
   }
  ],
- "equity_curve_oos_active": [
-  {
-   "t": "2024-09-11T02:30:00+00:00",
-   "r": -0.032
-  },
-  {
-   "t": "2024-11-08T15:15:00+00:00",
-   "r": 0.425
-  },
-  {
-   "t": "2024-11-22T13:30:00+00:00",
-   "r": -0.634
-  },
-  {
-   "t": "2024-11-27T08:15:00+00:00",
-   "r": -1.694
-  },
-  {
-   "t": "2024-12-02T07:45:00+00:00",
-   "r": -0.396
-  },
-  {
-   "t": "2024-12-02T14:15:00+00:00",
-   "r": 1.56
-  },
-  {
-   "t": "2025-01-16T01:15:00+00:00",
-   "r": 3.506
-  },
-  {
-   "t": "2025-01-16T12:45:00+00:00",
-   "r": 2.395
-  },
-  {
-   "t": "2025-01-31T01:15:00+00:00",
-   "r": 1.333
-  },
-  {
-   "t": "2025-02-03T15:15:00+00:00",
-   "r": 0.303
-  },
-  {
-   "t": "2025-02-05T10:15:00+00:00",
-   "r": -0.736
-  },
-  {
-   "t": "2025-02-06T14:00:00+00:00",
-   "r": -0.498
-  },
-  {
-   "t": "2025-02-07T16:15:00+00:00",
-   "r": -0.367
-  },
-  {
-   "t": "2025-02-19T14:15:00+00:00",
-   "r": 1.549
-  },
-  {
-   "t": "2025-03-12T08:00:00+00:00",
-   "r": 1.449
-  },
-  {
-   "t": "2025-03-12T13:00:00+00:00",
-   "r": 0.4
-  },
-  {
-   "t": "2025-03-14T08:30:00+00:00",
-   "r": 1.858
-  },
-  {
-   "t": "2025-03-17T13:45:00+00:00",
-   "r": 2.495
-  },
-  {
-   "t": "2025-03-18T03:00:00+00:00",
-   "r": 4.402
-  },
-  {
-   "t": "2025-05-28T12:45:00+00:00",
-   "r": 6.269
-  },
-  {
-   "t": "2025-06-06T14:15:00+00:00",
-   "r": 5.923
-  },
-  {
-   "t": "2025-06-09T15:45:00+00:00",
-   "r": 7.013
-  },
-  {
-   "t": "2025-06-17T01:00:00+00:00",
-   "r": 5.968
-  },
-  {
-   "t": "2025-06-20T09:00:00+00:00",
-   "r": 7.125
-  },
-  {
-   "t": "2025-06-20T13:30:00+00:00",
-   "r": 9.051
-  },
-  {
-   "t": "2025-06-23T01:45:00+00:00",
-   "r": 11.007
-  },
-  {
-   "t": "2025-06-25T14:45:00+00:00",
-   "r": 11.386
-  },
-  {
-   "t": "2025-07-08T13:00:00+00:00",
-   "r": 11.104
-  },
-  {
-   "t": "2025-07-09T02:15:00+00:00",
-   "r": 9.997
-  },
-  {
-   "t": "2025-09-01T13:15:00+00:00",
-   "r": 8.824
-  },
-  {
-   "t": "2025-10-06T14:45:00+00:00",
-   "r": 9.844
-  },
-  {
-   "t": "2025-10-07T15:30:00+00:00",
-   "r": 11.14
-  },
-  {
-   "t": "2025-10-08T02:00:00+00:00",
-   "r": 10.073
-  },
-  {
-   "t": "2025-11-10T07:45:00+00:00",
-   "r": 8.992
-  },
-  {
-   "t": "2025-11-12T13:30:00+00:00",
-   "r": 9.284
-  },
-  {
-   "t": "2025-11-13T07:15:00+00:00",
-   "r": 11.131
-  },
-  {
-   "t": "2025-12-09T01:00:00+00:00",
-   "r": 12.554
-  },
-  {
-   "t": "2025-12-09T08:30:00+00:00",
-   "r": 13.607
-  },
-  {
-   "t": "2025-12-09T15:45:00+00:00",
-   "r": 13.824
-  },
-  {
-   "t": "2025-12-19T14:30:00+00:00",
-   "r": 14.285
-  },
-  {
-   "t": "2025-12-22T08:45:00+00:00",
-   "r": 13.228
-  },
-  {
-   "t": "2025-12-26T07:45:00+00:00",
-   "r": 13.971
-  },
-  {
-   "t": "2026-01-12T02:15:00+00:00",
-   "r": 15.848
-  },
-  {
-   "t": "2026-01-20T09:45:00+00:00",
-   "r": 16.863
-  },
-  {
-   "t": "2026-01-22T13:00:00+00:00",
-   "r": 17.494
-  },
-  {
-   "t": "2026-01-23T01:30:00+00:00",
-   "r": 19.401
-  },
-  {
-   "t": "2026-01-23T07:15:00+00:00",
-   "r": 18.353
-  },
-  {
-   "t": "2026-04-06T13:15:00+00:00",
-   "r": 19.509
-  },
-  {
-   "t": "2026-04-07T14:30:00+00:00",
-   "r": 19.576
-  },
-  {
-   "t": "2026-04-10T09:45:00+00:00",
-   "r": 20.765
-  },
-  {
-   "t": "2026-04-10T13:00:00+00:00",
-   "r": 21.248
-  },
-  {
-   "t": "2026-04-13T02:30:00+00:00",
-   "r": 20.097
-  },
-  {
-   "t": "2026-04-28T11:00:00+00:00",
-   "r": 21.471
-  },
-  {
-   "t": "2026-04-30T14:00:00+00:00",
-   "r": 23.198
-  },
-  {
-   "t": "2026-05-04T16:00:00+00:00",
-   "r": 22.15
-  },
-  {
-   "t": "2026-05-05T03:00:00+00:00",
-   "r": 21.9
-  },
-  {
-   "t": "2026-05-22T10:00:00+00:00",
-   "r": 21.262
-  },
-  {
-   "t": "2026-05-25T12:00:00+00:00",
-   "r": 21.174
-  },
-  {
-   "t": "2026-05-26T14:00:00+00:00",
-   "r": 20.055
-  },
-  {
-   "t": "2026-06-04T12:00:00+00:00",
-   "r": 19.988
-  },
-  {
-   "t": "2026-06-17T11:00:00+00:00",
-   "r": 21.89
-  },
-  {
-   "t": "2026-06-17T12:00:00+00:00",
-   "r": 23.78
-  },
-  {
-   "t": "2026-07-09T07:00:00+00:00",
-   "r": 25.491
-  },
-  {
-   "t": "2026-07-21T10:00:00+00:00",
-   "r": 24.389
-  },
-  {
-   "t": "2026-07-21T12:00:00+00:00",
-   "r": 23.278
-  },
-  {
-   "t": "2026-07-22T07:00:00+00:00",
-   "r": 24.962
-  },
-  {
-   "t": "2026-08-03T07:15:00+00:00",
-   "r": 23.908
-  },
-  {
-   "t": "2026-08-14T09:00:00+00:00",
-   "r": 25.381
-  },
-  {
-   "t": "2026-08-14T10:00:00+00:00",
-   "r": 26.712
-  },
-  {
-   "t": "2026-08-14T11:00:00+00:00",
-   "r": 27.991
-  },
-  {
-   "t": "2026-08-31T09:00:00+00:00",
-   "r": 29.019
-  },
-  {
-   "t": "2026-09-04T13:00:00+00:00",
-   "r": 28.747
-  },
-  {
-   "t": "2026-09-11T15:00:00+00:00",
-   "r": 29.6
-  },
-  {
-   "t": "2026-09-28T13:15:00+00:00",
-   "r": 28.513
-  },
-  {
-   "t": "2026-09-29T10:30:00+00:00",
-   "r": 29.305
-  },
-  {
-   "t": "2026-10-02T02:00:00+00:00",
-   "r": 29.195
-  },
-  {
-   "t": "2026-10-02T13:00:00+00:00",
-   "r": 29.172
-  },
-  {
-   "t": "2026-10-14T17:00:00+00:00",
-   "r": 30.889
-  },
-  {
-   "t": "2026-10-22T13:00:00+00:00",
-   "r": 31.536
-  },
-  {
-   "t": "2026-10-23T13:15:00+00:00",
-   "r": 30.493
-  },
-  {
-   "t": "2026-10-30T15:00:00+00:00",
-   "r": 31.891
-  },
-  {
-   "t": "2026-11-05T17:00:00+00:00",
-   "r": 30.839
-  },
-  {
-   "t": "2026-11-06T08:00:00+00:00",
-   "r": 30.69
-  },
-  {
-   "t": "2026-11-06T15:00:00+00:00",
-   "r": 31.664
-  },
-  {
-   "t": "2026-11-09T14:00:00+00:00",
-   "r": 31.596
-  },
-  {
-   "t": "2026-11-09T17:00:00+00:00",
-   "r": 30.528
-  },
-  {
-   "t": "2026-11-10T16:00:00+00:00",
-   "r": 32.162
-  },
-  {
-   "t": "2026-11-10T17:00:00+00:00",
-   "r": 33.724
-  },
-  {
-   "t": "2026-11-11T10:00:00+00:00",
-   "r": 35.626
-  },
-  {
-   "t": "2026-11-11T13:00:00+00:00",
-   "r": 37.548
-  },
-  {
-   "t": "2026-11-11T14:00:00+00:00",
-   "r": 39.212
-  },
-  {
-   "t": "2026-11-18T08:00:00+00:00",
-   "r": 38.164
-  },
-  {
-   "t": "2026-11-18T10:00:00+00:00",
-   "r": 39.372
-  },
-  {
-   "t": "2026-11-20T14:45:00+00:00",
-   "r": 41.283
-  },
-  {
-   "t": "2026-12-01T11:00:00+00:00",
-   "r": 43.003
-  }
- ],
+ "equity_curve_oos_active": [],
  "combos": [
   {
    "pair": "EURUSD",
@@ -2167,6 +1786,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "Only 8 OOS trades (< 15)",
     "OOS decided WR 33.3% / PF 0.857 below 60% / 1.35"
    ],
@@ -2174,7 +1794,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 36,
@@ -2264,6 +1885,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "Only 12 OOS trades (< 15)",
     "OOS decided WR 27.3% / PF 0.452 below 60% / 1.35"
    ],
@@ -2271,7 +1893,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 16,
@@ -2359,6 +1982,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 22.99% > 8.0%",
     "OOS WR 31.9% / PF 0.643 below 60% / 1.45"
    ],
@@ -2366,7 +1990,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 91,
@@ -2760,13 +2385,15 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "OOS decided WR 54.5% / PF 1.865 below 60% / 1.35"
    ],
    "gates": {
     "walk_forward": true,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 27,
@@ -2856,6 +2483,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "Only 9 OOS trades (< 15)",
     "OOS decided WR 40.0% / PF 1.051 below 60% / 1.35"
    ],
@@ -2863,7 +2491,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 17,
@@ -2951,6 +2580,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 17.14% > 8.0%",
     "OOS WR 34.7% / PF 0.881 below 60% / 1.45"
    ],
@@ -2958,7 +2588,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 95,
@@ -3352,6 +2983,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "Only 11 OOS trades (< 15)",
     "OOS decided WR 22.2% / PF 0.07 below 60% / 1.35"
    ],
@@ -3359,7 +2991,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 33,
@@ -3456,7 +3089,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": true
    },
    "is_stats": {
     "trades": 11,
@@ -3544,6 +3178,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 20.93% > 8.0%",
     "OOS WR 35.7% / PF 0.824 below 60% / 1.45"
    ],
@@ -3551,7 +3186,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 112,
@@ -3952,7 +3588,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": true
    },
    "is_stats": {
     "trades": 6,
@@ -4042,6 +3679,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "MC p95 drawdown 10.67% > 8.5%",
     "OOS decided WR 15.4% / PF 0.279 below 60% / 1.35"
    ],
@@ -4049,7 +3687,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 15,
@@ -4139,6 +3778,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "Only 11 OOS trades (< 15)",
     "OOS decided WR 44.4% / PF 1.239 below 60% / 1.35"
    ],
@@ -4146,7 +3786,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 24,
@@ -4243,7 +3884,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": true
    },
    "is_stats": {
     "trades": 16,
@@ -4331,6 +3973,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 24.85% > 8.0%",
     "OOS WR 32.6% / PF 0.62 below 60% / 1.45"
    ],
@@ -4338,7 +3981,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 92,
@@ -4739,7 +4383,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": true
    },
    "is_stats": {
     "trades": 9,
@@ -4829,6 +4474,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "Only 13 OOS trades (< 15)",
     "OOS decided WR 20.0% / PF 0.318 below 60% / 1.35"
    ],
@@ -4836,7 +4482,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 35,
@@ -4926,6 +4573,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "Only 10 OOS trades (< 15)",
     "OOS decided WR 12.5% / PF 0.206 below 60% / 1.35"
    ],
@@ -4933,7 +4581,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 17,
@@ -5021,13 +4670,16 @@
    "strategy_name": "H1 Session Breakout & Pullback",
    "timeframe": "H1",
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
-   "status": "ACTIVE",
-   "reasons": [],
+   "status": "QUARANTINED",
+   "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade"
+   ],
    "gates": {
     "walk_forward": true,
     "monte_carlo": true,
     "win_rate_pf": true,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 28,
@@ -5115,6 +4767,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 15.08% > 8.0%",
     "OOS WR 39.8% / PF 1.003 below 60% / 1.45"
    ],
@@ -5122,7 +4775,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 98,
@@ -5523,7 +5177,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": true
    },
    "is_stats": {
     "trades": 7,
@@ -5613,13 +5268,15 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "OOS decided WR 46.2% / PF 1.075 below 60% / 1.35"
    ],
    "gates": {
     "walk_forward": true,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 19,
@@ -5709,6 +5366,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "MC p95 drawdown 10.15% > 8.5%",
     "OOS decided WR 15.4% / PF 0.276 below 60% / 1.35"
    ],
@@ -5716,7 +5374,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 35,
@@ -5804,13 +5463,16 @@
    "strategy_name": "H4/H1 Liquidity Sweep Reversal",
    "timeframe": "H1",
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
-   "status": "ACTIVE",
-   "reasons": [],
+   "status": "QUARANTINED",
+   "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade"
+   ],
    "gates": {
     "walk_forward": true,
     "monte_carlo": true,
     "win_rate_pf": true,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 14,
@@ -5896,13 +5558,16 @@
    "symbol": "EUR/JPY",
    "strategy": "D",
    "strategy_name": "H1 Trend Pullback",
-   "status": "ACTIVE",
-   "reasons": [],
+   "status": "QUARANTINED",
+   "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)"
+   ],
    "gates": {
     "walk_forward": true,
     "monte_carlo": true,
     "win_rate_pf": true,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 61,
@@ -6296,6 +5961,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
     "MC p95 drawdown 9.95% > 8.5%",
     "OOS decided WR 29.4% / PF 0.48 below 60% / 1.35"
    ],
@@ -6303,7 +5969,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 30,
@@ -6393,6 +6060,7 @@
    "protocol": "spec-v2 730d H1, 70% IS / 30% OOS",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
     "Only 13 OOS trades (< 15)",
     "OOS decided WR 50.0% / PF 1.559 below 60% / 1.35"
    ],
@@ -6400,7 +6068,8 @@
     "walk_forward": false,
     "monte_carlo": true,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "is_stats": {
     "trades": 11,
@@ -6488,6 +6157,7 @@
    "strategy_name": "H1 Trend Pullback",
    "status": "QUARANTINED",
    "reasons": [
+    "Pooled evidence: Pooled 22-pair test 2020-01\u21922025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade (EUR/JPY alone: 201 trades, PF 0.95)",
     "MC p95 drawdown 12.68% > 8.0%",
     "OOS WR 41.8% / PF 1.049 below 60% / 1.45"
    ],
@@ -6495,7 +6165,8 @@
     "walk_forward": true,
     "monte_carlo": false,
     "win_rate_pf": false,
-    "live_paper": true
+    "live_paper": true,
+    "pooled": false
    },
    "oos": {
     "trades": 67,
@@ -6880,5 +6551,512 @@
    ],
    "live_paper": null
   }
- ]
+ ],
+ "pooled_research": {
+  "mode": "dev",
+  "period": [
+   "2020-01-01T00:00:00+00:00",
+   "2025-12-01T00:00:00+00:00"
+  ],
+  "data_range": [
+   "2019-01-01T22:00:00+00:00",
+   "2026-12-02T10:30:00+00:00"
+  ],
+  "n_hypotheses": 12,
+  "alpha": 0.004166666666666667,
+  "variants": {
+   "T1": {
+    "stats": {
+     "trades": 3805,
+     "win_rate": 0.3212,
+     "decided_win_rate": 0.366,
+     "breakevens": 466,
+     "profit_factor": 0.728,
+     "expectancy_r": -0.1615,
+     "total_r": -614.353
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 1855,
+     "win_rate": 0.3299,
+     "decided_win_rate": 0.3773,
+     "breakevens": 233,
+     "profit_factor": 0.781,
+     "expectancy_r": -0.1257,
+     "total_r": -233.166
+    },
+    "crosses": {
+     "trades": 1950,
+     "win_rate": 0.3128,
+     "decided_win_rate": 0.3553,
+     "breakevens": 233,
+     "profit_factor": 0.682,
+     "expectancy_r": -0.1955,
+     "total_r": -381.187
+    },
+    "trades_per_day": 2.48,
+    "name": "Daily Trend + H1 Pullback",
+    "mc_dd_p95_worst": 76.68
+   },
+   "T2": {
+    "stats": {
+     "trades": 2724,
+     "win_rate": 0.2735,
+     "decided_win_rate": 0.3305,
+     "breakevens": 470,
+     "profit_factor": 0.719,
+     "expectancy_r": -0.1669,
+     "total_r": -454.537
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 1329,
+     "win_rate": 0.2807,
+     "decided_win_rate": 0.341,
+     "breakevens": 235,
+     "profit_factor": 0.768,
+     "expectancy_r": -0.1329,
+     "total_r": -176.589
+    },
+    "crosses": {
+     "trades": 1395,
+     "win_rate": 0.2667,
+     "decided_win_rate": 0.3207,
+     "breakevens": 235,
+     "profit_factor": 0.675,
+     "expectancy_r": -0.1992,
+     "total_r": -277.948
+    },
+    "trades_per_day": 1.77,
+    "name": "Daily Trend + H1 Pullback (1:1.3 min)",
+    "mc_dd_p95_worst": 65.91
+   },
+   "T3": {
+    "stats": {
+     "trades": 1783,
+     "win_rate": 0.3152,
+     "decided_win_rate": 0.3614,
+     "breakevens": 228,
+     "profit_factor": 0.7,
+     "expectancy_r": -0.1794,
+     "total_r": -319.873
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 824,
+     "win_rate": 0.3216,
+     "decided_win_rate": 0.3722,
+     "breakevens": 112,
+     "profit_factor": 0.743,
+     "expectancy_r": -0.1478,
+     "total_r": -121.756
+    },
+    "crosses": {
+     "trades": 959,
+     "win_rate": 0.3097,
+     "decided_win_rate": 0.3523,
+     "breakevens": 116,
+     "profit_factor": 0.666,
+     "expectancy_r": -0.2066,
+     "total_r": -198.117
+    },
+    "trades_per_day": 1.16,
+    "name": "Daily Trend + H1 Pullback (vol band)",
+    "mc_dd_p95_worst": 55.57
+   },
+   "T4": {
+    "stats": {
+     "trades": 3661,
+     "win_rate": 0.3245,
+     "decided_win_rate": 0.3713,
+     "breakevens": 461,
+     "profit_factor": 0.744,
+     "expectancy_r": -0.15,
+     "total_r": -549.283
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 1782,
+     "win_rate": 0.3356,
+     "decided_win_rate": 0.3848,
+     "breakevens": 228,
+     "profit_factor": 0.805,
+     "expectancy_r": -0.1097,
+     "total_r": -195.513
+    },
+    "crosses": {
+     "trades": 1879,
+     "win_rate": 0.314,
+     "decided_win_rate": 0.3584,
+     "breakevens": 233,
+     "profit_factor": 0.69,
+     "expectancy_r": -0.1883,
+     "total_r": -353.769
+    },
+    "trades_per_day": 2.38,
+    "name": "60d Momentum + H1 Pullback",
+    "mc_dd_p95_worst": 75.01
+   },
+   "F1": {
+    "stats": {
+     "trades": 11058,
+     "win_rate": 0.3237,
+     "decided_win_rate": 0.3714,
+     "breakevens": 1419,
+     "profit_factor": 0.591,
+     "expectancy_r": -0.271,
+     "total_r": -2996.752
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 5074,
+     "win_rate": 0.3281,
+     "decided_win_rate": 0.3764,
+     "breakevens": 651,
+     "profit_factor": 0.662,
+     "expectancy_r": -0.2118,
+     "total_r": -1074.605
+    },
+    "crosses": {
+     "trades": 5984,
+     "win_rate": 0.32,
+     "decided_win_rate": 0.3671,
+     "breakevens": 768,
+     "profit_factor": 0.536,
+     "expectancy_r": -0.3212,
+     "total_r": -1922.147
+    },
+    "trades_per_day": 7.2,
+    "name": "London 4pm Fix Reversal",
+    "mc_dd_p95_worst": 98.47
+   },
+   "F2": {
+    "stats": {
+     "trades": 747,
+     "win_rate": 0.2959,
+     "decided_win_rate": 0.3553,
+     "breakevens": 125,
+     "profit_factor": 0.62,
+     "expectancy_r": -0.2421,
+     "total_r": -180.832
+    },
+    "p_value": 0.9991,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 356,
+     "win_rate": 0.3343,
+     "decided_win_rate": 0.3889,
+     "breakevens": 50,
+     "profit_factor": 0.743,
+     "expectancy_r": -0.1554,
+     "total_r": -55.306
+    },
+    "crosses": {
+     "trades": 391,
+     "win_rate": 0.2609,
+     "decided_win_rate": 0.3228,
+     "breakevens": 75,
+     "profit_factor": 0.517,
+     "expectancy_r": -0.321,
+     "total_r": -125.526
+    },
+    "trades_per_day": 0.49,
+    "name": "Month-end Fix Reversal",
+    "mc_dd_p95_worst": 33.02
+   },
+   "F3": {
+    "stats": {
+     "trades": 7472,
+     "win_rate": 0.2863,
+     "decided_win_rate": 0.3414,
+     "breakevens": 1207,
+     "profit_factor": 0.574,
+     "expectancy_r": -0.2836,
+     "total_r": -2119.16
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 3458,
+     "win_rate": 0.2892,
+     "decided_win_rate": 0.3439,
+     "breakevens": 550,
+     "profit_factor": 0.632,
+     "expectancy_r": -0.2336,
+     "total_r": -807.853
+    },
+    "crosses": {
+     "trades": 4014,
+     "win_rate": 0.2838,
+     "decided_win_rate": 0.3393,
+     "breakevens": 657,
+     "profit_factor": 0.528,
+     "expectancy_r": -0.3267,
+     "total_r": -1311.307
+    },
+    "trades_per_day": 4.87,
+    "name": "London 4pm Fix Reversal (large move)",
+    "mc_dd_p95_worst": 96.51
+   },
+   "SE1": {
+    "stats": {
+     "trades": 8305,
+     "win_rate": 0.328,
+     "decided_win_rate": 0.3632,
+     "breakevens": 804,
+     "profit_factor": 0.605,
+     "expectancy_r": -0.2443,
+     "total_r": -2029.312
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 4305,
+     "win_rate": 0.3254,
+     "decided_win_rate": 0.3654,
+     "breakevens": 471,
+     "profit_factor": 0.643,
+     "expectancy_r": -0.216,
+     "total_r": -930.052
+    },
+    "crosses": {
+     "trades": 4000,
+     "win_rate": 0.3307,
+     "decided_win_rate": 0.3608,
+     "breakevens": 333,
+     "profit_factor": 0.566,
+     "expectancy_r": -0.2748,
+     "total_r": -1099.26
+    },
+    "trades_per_day": 5.41,
+    "name": "Europe-hours Seasonality",
+    "mc_dd_p95_worst": 95.14
+   },
+   "SE2": {
+    "stats": {
+     "trades": 10079,
+     "win_rate": 0.3705,
+     "decided_win_rate": 0.3832,
+     "breakevens": 334,
+     "profit_factor": 0.527,
+     "expectancy_r": -0.211,
+     "total_r": -2126.349
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 6098,
+     "win_rate": 0.3993,
+     "decided_win_rate": 0.4122,
+     "breakevens": 190,
+     "profit_factor": 0.61,
+     "expectancy_r": -0.1594,
+     "total_r": -972.287
+    },
+    "crosses": {
+     "trades": 3981,
+     "win_rate": 0.3263,
+     "decided_win_rate": 0.3385,
+     "breakevens": 144,
+     "profit_factor": 0.425,
+     "expectancy_r": -0.2899,
+     "total_r": -1154.062
+    },
+    "trades_per_day": 6.56,
+    "name": "Americas-hours Seasonality",
+    "mc_dd_p95_worst": 92.33
+   },
+   "D": {
+    "stats": {
+     "trades": 3704,
+     "win_rate": 0.3629,
+     "decided_win_rate": 0.402,
+     "breakevens": 361,
+     "profit_factor": 0.746,
+     "expectancy_r": -0.1246,
+     "total_r": -461.695
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 2294,
+     "win_rate": 0.3784,
+     "decided_win_rate": 0.4189,
+     "breakevens": 222,
+     "profit_factor": 0.812,
+     "expectancy_r": -0.0888,
+     "total_r": -203.815
+    },
+    "crosses": {
+     "trades": 1410,
+     "win_rate": 0.3376,
+     "decided_win_rate": 0.3745,
+     "breakevens": 139,
+     "profit_factor": 0.648,
+     "expectancy_r": -0.1829,
+     "total_r": -257.881
+    },
+    "trades_per_day": 2.41,
+    "name": "H1 Trend Pullback",
+    "mc_dd_p95_worst": 65.92
+   },
+   "S1_BREAKOUT": {
+    "stats": {
+     "trades": 3136,
+     "win_rate": 0.3358,
+     "decided_win_rate": 0.3761,
+     "breakevens": 336,
+     "profit_factor": 0.799,
+     "expectancy_r": -0.1128,
+     "total_r": -353.834
+    },
+    "p_value": 0.9996,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 1524,
+     "win_rate": 0.3314,
+     "decided_win_rate": 0.3746,
+     "breakevens": 176,
+     "profit_factor": 0.813,
+     "expectancy_r": -0.1031,
+     "total_r": -157.135
+    },
+    "crosses": {
+     "trades": 1612,
+     "win_rate": 0.34,
+     "decided_win_rate": 0.3774,
+     "breakevens": 160,
+     "profit_factor": 0.786,
+     "expectancy_r": -0.122,
+     "total_r": -196.699
+    },
+    "trades_per_day": 2.04,
+    "name": "H1 Session Breakout & Pullback",
+    "mc_dd_p95_worst": 57.91
+   },
+   "S2_SWEEP": {
+    "stats": {
+     "trades": 1874,
+     "win_rate": 0.2882,
+     "decided_win_rate": 0.3511,
+     "breakevens": 336,
+     "profit_factor": 0.769,
+     "expectancy_r": -0.1347,
+     "total_r": -252.513
+    },
+    "p_value": 1.0,
+    "alpha": 0.00417,
+    "checks": {
+     "trades": true,
+     "decided_wr": false,
+     "pf": false,
+     "significance": false
+    },
+    "pass": false,
+    "g10": {
+     "trades": 873,
+     "win_rate": 0.2829,
+     "decided_win_rate": 0.3459,
+     "breakevens": 159,
+     "profit_factor": 0.784,
+     "expectancy_r": -0.1249,
+     "total_r": -109.039
+    },
+    "crosses": {
+     "trades": 1001,
+     "win_rate": 0.2927,
+     "decided_win_rate": 0.3556,
+     "breakevens": 177,
+     "profit_factor": 0.757,
+     "expectancy_r": -0.1433,
+     "total_r": -143.475
+    },
+    "trades_per_day": 1.22,
+    "name": "H4/H1 Liquidity Sweep Reversal",
+    "mc_dd_p95_worst": 58.02
+   }
+  }
+ }
 }

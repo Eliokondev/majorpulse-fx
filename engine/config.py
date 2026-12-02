@@ -29,6 +29,8 @@ class PairMeta:
     strategies: tuple      # primary strategy modules allowed on this pair (spec)
     tokyo_candidate: bool  # may trade 00:30–03:30 UTC if validated >60% OOS
     sl_buffer_a: float = 2.5  # Strategy A stop buffer beyond sweep extreme (pips)
+    tradeable: bool = True    # False = strength-matrix input only (never signals)
+    g10: bool = False         # one of the 10 G10 pairs the owner requires coverage on
 
     @property
     def key(self) -> str:
@@ -56,6 +58,26 @@ PAIRS: dict[str, PairMeta] = {
         PairMeta("GBP/JPY", "GBP", "JPY", 0.01, 2.5, "CROSS", "GBPJPY=X", "GBP-JPY", ("S1_BREAKOUT", "S2_SWEEP", "D"), True, 4.0),
     ]
 }
+G10_KEYS = tuple(PAIRS)
+PAIRS = {k: PairMeta(**{**m.__dict__, "g10": True}) for k, m in PAIRS.items()}
+
+
+def _x(sym: str, spread: float, tradeable: bool = True) -> PairMeta:
+    b, q = sym.split("/")
+    return PairMeta(sym, b, q, 0.01 if q == "JPY" else 0.0001, spread, "CROSS", f"{b}{q}=X", f"{b}-{q}",
+                    (), False, tradeable=tradeable)
+
+
+# Spec v3 (Dec 2026): 12 liquid crosses added to strengthen pooled evidence, plus 6 crosses used only
+# to complete the 28-pair strength matrix. Round-trip spreads are retail standard-account levels.
+for _m in [_x("AUD/JPY", 2.2), _x("CAD/JPY", 2.6), _x("CHF/JPY", 3.0), _x("NZD/JPY", 2.8),
+           _x("EUR/AUD", 2.8), _x("EUR/CAD", 2.8), _x("EUR/CHF", 2.2), _x("GBP/AUD", 3.5),
+           _x("GBP/CAD", 3.8), _x("GBP/CHF", 3.5), _x("AUD/NZD", 3.0), _x("AUD/CAD", 2.6),
+           _x("AUD/CHF", 2.4, False), _x("CAD/CHF", 2.8, False), _x("NZD/CAD", 3.2, False),
+           _x("NZD/CHF", 3.2, False), _x("EUR/NZD", 3.6, False), _x("GBP/NZD", 4.5, False)]:
+    PAIRS[_m.key] = _m
+
+TRADEABLE = tuple(k for k, m in PAIRS.items() if m.tradeable)
 
 DXY_YAHOO = "DX-Y.NYB"
 # ICE DXY weights. SEK (4.2%) has no leg in our basket, so the synthetic index omits it.
@@ -63,13 +85,17 @@ DXY_WEIGHTS = {"EURUSD": -0.576, "USDJPY": 0.136, "GBPUSD": -0.119, "USDCAD": 0.
 DXY_CONST = 50.14348112
 
 # Cross routing: (leg_pair, sign). sign=+1 means "leg bullish supports cross bullish".
-CROSS_LEGS = {
-    "EURGBP": [("EURUSD", +1), ("GBPUSD", -1)],
-    "EURJPY": [("EURUSD", +1), ("USDJPY", +1)],
-    "GBPJPY": [("GBPUSD", +1), ("USDJPY", +1)],
-}
+_USD_MAJOR = {"EUR": ("EURUSD", +1), "GBP": ("GBPUSD", +1), "AUD": ("AUDUSD", +1), "NZD": ("NZDUSD", +1),
+              "JPY": ("USDJPY", -1), "CAD": ("USDCAD", -1), "CHF": ("USDCHF", -1)}
+# X/Y cross = (X/USD) x (USD/Y). A leg with sign +1 supports the cross when the leg is bullish.
+CROSS_LEGS = {k: [(_USD_MAJOR[m.base][0], _USD_MAJOR[m.base][1]), (_USD_MAJOR[m.quote][0], -_USD_MAJOR[m.quote][1])]
+              for k, m in PAIRS.items() if not m.is_usd}
 
-CORRELATION_GROUPS = [("EURUSD", "GBPUSD"), ("AUDUSD", "NZDUSD"), ("EURJPY", "GBPJPY")]
+# Pairs that move together; a second open trade inside one group is sized 0.5R.
+CORRELATION_GROUPS = [("EURUSD", "GBPUSD"), ("AUDUSD", "NZDUSD"),
+                      ("EURJPY", "GBPJPY", "AUDJPY", "CADJPY", "CHFJPY", "NZDJPY"),
+                      ("USDCHF", "EURCHF", "GBPCHF"), ("EURAUD", "GBPAUD"), ("EURCAD", "GBPCAD"),
+                      ("AUDNZD", "AUDCAD")]
 
 STRATEGY_NAMES = {
     "A": "Liquidity Sweep + MSS",
@@ -80,6 +106,16 @@ STRATEGY_NAMES = {
     "S1_BREAKOUT": "H1 Session Breakout & Pullback",
     "S2_SWEEP": "H4/H1 Liquidity Sweep Reversal",
     "S3_REVERSION": "Bollinger Range Reversion",
+    # Spec v3 (research round 3, pre-registered)
+    "T1": "Daily Trend + H1 Pullback",
+    "T2": "Daily Trend + H1 Pullback (1:1.3 min)",
+    "T3": "Daily Trend + H1 Pullback (vol band)",
+    "T4": "60d Momentum + H1 Pullback",
+    "F1": "London 4pm Fix Reversal",
+    "F2": "Month-end Fix Reversal",
+    "F3": "London 4pm Fix Reversal (large move)",
+    "SE1": "Europe-hours Seasonality",
+    "SE2": "Americas-hours Seasonality",
 }
 
 # ---- Spec v2: H1 strategy parameters -----------------------------------------
@@ -109,6 +145,18 @@ class H1ValidationConfig:
 
 
 H1_VALIDATION = H1ValidationConfig()
+
+# ---- Spec v3: pooled-evidence quarantine (research round 3, see research/PREREGISTRATION.md) ----------
+# Pre-registered rule: an existing module whose rules, applied unchanged to all 22 tradeable pairs over
+# the 2020-01 → 2025-11 development period, give a pooled profit factor below 1.0 is "proven worse" and is
+# quarantined regardless of its single-pair result. Remove an entry only after a new pre-registered test.
+POOLED_RESEARCH_FILE = ROOT / "research" / "results" / "dev_results.json"
+POOLED_QUARANTINE = {
+    "D": "Pooled 22-pair test 2020-01→2025-11: 3,704 trades, decided WR 40.2%, PF 0.75, -0.12R/trade "
+         "(EUR/JPY alone: 201 trades, PF 0.95)",
+    "S1_BREAKOUT": "Pooled 22-pair test 2020-01→2025-11: 3,136 trades, decided WR 37.6%, PF 0.80, -0.11R/trade",
+    "S2_SWEEP": "Pooled 22-pair test 2020-01→2025-11: 1,874 trades, decided WR 35.1%, PF 0.77, -0.13R/trade",
+}
 
 # ---- Sessions (UTC, minutes from midnight; end exclusive) -------------------
 def _m(h: int, m: int = 0) -> int:

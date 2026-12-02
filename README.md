@@ -2,7 +2,9 @@
 
 **Live:** https://eliokondev.github.io/majorpulse-fx/ (GitHub Pages, rebuilt by `deploy_pages.yml` whenever `web/` changes; data refreshes from `/data` every scan)
 
-An autonomous signals terminal for the 10 most liquid G10 pairs (EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, USD/CHF, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY), running at a **$0/month** infrastructure cost.
+An autonomous signals terminal for the 10 most liquid G10 pairs (EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, USD/CHF, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY), running at a **$0/month** infrastructure cost. Since spec v3 the engine also tracks 12 liquid crosses (for pooled validation and, if a strategy ever passes, for signals) and 6 more crosses that only feed the 28-pair currency-strength matrix.
+
+> **Current state (2 Dec 2026): 0 modules ACTIVE, by design.** The pre-registered pooled test in research round 3 found no strategy with a 60% win rate at R:R ≥ 1:1 after costs, and showed that the three previously ACTIVE modules lose money when their rules are applied to all 22 pairs. They are quarantined (`POOLED_QUARANTINE` in `engine/config.py`). See "Research round 3" below and `research/results/ROUND3_REPORT.md`.
 
 - **Engine** (`/engine`, Python): free data feeds → DXY and 8-currency strength gates → 3 regime-gated strategies → structural R:R resolver → news circuit breaker → portfolio exposure rules → paper-trading ledger.
 - **Automation** (`/.github/workflows`): `hourly_scanner.yml` at :01 of every hour 07:01–17:01 UTC Mon–Fri, right after each H1 close; `signal_scanner.yml` every 15 minutes for the M15 module (D) and paper tracking; `nightly_validation.yml` for validation. All of them commit JSON state to `/data`.
@@ -32,6 +34,10 @@ GitHub Actions (cron)                          Static site (Vercel / CF Pages)
 | `engine/validator.py` | Walk-forward (9m train / 3m OOS, stepped 3m), 1,000-run Monte Carlo, auto-quarantine, live-paper gate |
 | `engine/paper_tracker.py` | PENDING → ACTIVE → TP_HIT / SL_HIT / BE_HIT / EXPIRED ledger, plus stats and equity curve |
 | `engine/run_scan.py`, `engine/run_validation.py` | Entry points used by the workflows |
+| `engine/h1_strategies.py` | Spec v2 H1 strategies S1/S2/S3 |
+| `engine/v3_strategies.py` | Spec v3 pre-registered families T1–T4, F1–F3, SE1–SE2 (all quarantined) |
+| `research/PREREGISTRATION.md`, `research/round3.py`, `research/report_round3.py` | Round 3 protocol, pooled harness, report generator; results in `research/results/` |
+| `scripts/export_long_history.py` + `export_long_history.yml` | Dukascopy M15 history from 2019 for all 28 pairs → `history-long` branch |
 
 ### Structural R:R (never forced)
 The engine measures the distance from entry to the nearest opposing barrier (Asian range, PDH/PDL, unmitigated H1/H4 swings, or the 20 SMA for mean reversion), minus a 1.5-pip buffer:
@@ -111,3 +117,55 @@ Changes: R:R tiers now start at **1:0.8 and 1:1.0** (user decision); added optio
 - **Not in the spec:** H1 trades still open after 72 hours are closed at market. Trades are walked on H1 bars with SL checked before TP.
 
 **First real-data result:** 2 of 20 H1 modules pass (NZD/USD S1, EUR/JPY S2). Both were weak in-sample (NZD/USD S1: 30% decided WR, PF 0.52 in IS), so their OOS pass on 16–18 trades may be luck. The live paper gate will quarantine them if real results fall short. EUR/JPY Strategy D remains active (60.7% WR, PF 2.02 at the 2.1-pip spread).
+
+## Research round 3: pooled, pre-registered (2 Dec 2026)
+
+**Protocol** (`research/PREREGISTRATION.md`, committed before any data was loaded):
+- **Universe:** 22 tradeable pairs (10 G10 + AUD/JPY, CAD/JPY, CHF/JPY, NZD/JPY, EUR/AUD, EUR/CAD, EUR/CHF, GBP/AUD, GBP/CAD, GBP/CHF, AUD/NZD, AUD/CAD; spreads 2.2–3.8 pips), plus 6 strength-only crosses, so every currency is measured against all 7 others.
+- **Data:** Dukascopy M15 bid, 2019-01-01 → 2026-12-02 (exported by `export_long_history.yml`; no gaps, crosses consistent with their USD legs to under 1 bp).
+- **Splits:** warm-up 2019; development 2020-01 → 2025-11; sealed holdout 2025-12 → now, to be opened once and only for variants that pass development.
+- **Pooled:** one fixed parameter set per variant, applied to all 22 pairs. No per-pair tuning, no pair selection.
+- **Multiple testing:** 12 hypotheses; day-clustered bootstrap p-value < 0.05/12 = 0.0042 (Bonferroni).
+- **Gate:** at least 200 trades, decided WR ≥ 60%, PF ≥ 1.35, plus the p-value; on the holdout: decided WR ≥ 60%, PF ≥ 1.35, MC p95 drawdown ≤ 8.5%.
+- **Look-ahead fix:** `indicators.unmitigated_levels` used to read the still-forming H1/H4 bar when deciding whether a swing had been traded through. It now checks closed M15 bars only. Effect on EUR/JPY D, 2020–25: PF 1.04 → 0.95.
+
+**Families tested:**
+- **T1–T4:** daily trend + H1 pullback (time-series momentum).
+- **F1–F3:** 4 pm London fix reversal.
+- **SE1–SE2:** local-trading-hours seasonality.
+- The three ACTIVE modules re-tested on all pairs.
+
+**Result: 0 of 12 pass development; the holdout stays sealed.**
+
+| Variant | Trades | Raw WR | Decided WR | PF | Exp. (R) | p |
+|---|---|---|---|---|---|---|
+| T1 daily trend + H1 pullback | 3,805 | 32.1% | 36.6% | 0.73 | −0.162 | 1.00 |
+| T2 (min 1:1.3) | 2,724 | 27.4% | 33.1% | 0.72 | −0.167 | 1.00 |
+| T3 (vol band) | 1,783 | 31.5% | 36.1% | 0.70 | −0.179 | 1.00 |
+| T4 (60d momentum) | 3,661 | 32.5% | 37.1% | 0.74 | −0.150 | 1.00 |
+| F1 fix reversal k=0.5 | 11,058 | 32.4% | 37.1% | 0.59 | −0.271 | 1.00 |
+| F2 month-end fix | 747 | 29.6% | 35.5% | 0.62 | −0.242 | 1.00 |
+| F3 fix reversal k=1.0 | 7,472 | 28.6% | 34.1% | 0.57 | −0.284 | 1.00 |
+| SE1 Europe hours | 8,305 | 32.8% | 36.3% | 0.60 | −0.244 | 1.00 |
+| SE2 Americas hours | 10,079 | 37.0% | 38.3% | 0.53 | −0.211 | 1.00 |
+| D (was ACTIVE on EUR/JPY) | 3,704 | 36.3% | 40.2% | 0.75 | −0.125 | 1.00 |
+| S1_BREAKOUT (was ACTIVE on NZD/USD) | 3,136 | 33.6% | 37.6% | 0.80 | −0.113 | 1.00 |
+| S2_SWEEP (was ACTIVE on EUR/JPY) | 1,874 | 28.8% | 35.1% | 0.77 | −0.135 | 1.00 |
+
+**What the numbers say:**
+- **Before costs every family is roughly breakeven** (−0.06R to +0.06R per trade).
+  - The fix reversal has a small real edge (+0.03 to +0.06R gross), but its ~11-pip stops make costs about 0.2R per trade.
+  - A 60% win rate at R:R ≥ 1:1 needs roughly +0.3R gross, about five times the largest effect found.
+- **No single cell passes either.** Of the 240 variant × pair cells, none reaches 60% decided WR with PF ≥ 1.35 and ≥ 30 trades, and only 18 have PF > 1. There is nothing to cherry-pick.
+- **The former ACTIVE modules were regime luck.**
+  - EUR/JPY D lost in 2020–23 (PF 0.60–0.88 most years) and won in 2024–25 (PF 1.35–1.46). Its production pass came from that recent window.
+  - Under the pre-registered rule (pooled PF < 1.0 means quarantine), all three are quarantined.
+
+Full per-variant and per-pair tables, with descriptive IS / OOS splits and Monte Carlo drawdowns: `research/results/ROUND3_REPORT.md`. The trade log is in `research/results/dev_trades.csv.gz`. Reproduce with:
+
+```bash
+python -m research.round3 --data <dir with *_M15.csv.gz from the history-long branch>
+python -m research.report_round3
+```
+
+**Status of the holdout:** sealed (`research/results/HOLDOUT_OPENED.json` does not exist). A future round can pre-register new hypotheses, develop on 2020–2025, and use the holdout once.

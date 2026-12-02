@@ -38,7 +38,8 @@ def test_indicators_no_lookahead():
     h1 = D.resample(df, "1h")
     a = I.align_htf(h1["close"].rename("c"), df.index, 60)["c"]
     # M15 bar at 10:45 closes at 11:00 and may see the 10:00 H1 bar; the 10:30 bar may not.
-    t = df.index[df.index.hour == 10][0].normalize() + pd.Timedelta(hours=10)
+    t = df.index[(df.index.hour == 10) & (df.index > df.index[0] + pd.Timedelta(days=1))][0].normalize() \
+        + pd.Timedelta(hours=10)   # a full day, so the 09:00 H1 bar exists
     assert a.loc[t + pd.Timedelta(minutes=45)] == h1["close"].loc[t]
     assert a.loc[t + pd.Timedelta(minutes=30)] == h1["close"].loc[t - pd.Timedelta(hours=1)]
 
@@ -80,6 +81,9 @@ def test_full_pipeline():
     assert run_validation.main() == 0
     val = json.loads(C.PATHS.validation.read_text())
     assert len(val["combos"]) == sum(len(m.strategies) for m in C.PAIRS.values())
+    # Spec v3: modules disproven by the pooled 22-pair test can never come out ACTIVE.
+    assert all(c["status"] == "QUARANTINED" for c in val["combos"] if c["strategy"] in C.POOLED_QUARANTINE)
+    assert val["pooled_research"] and len(val["pooled_research"]["variants"]) == 12
     # Force every combo ACTIVE so the live path is exercised end to end.
     for c in val["combos"]:
         c["status"] = "ACTIVE"

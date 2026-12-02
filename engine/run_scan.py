@@ -63,7 +63,9 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{pair}: {exc}")
     missing = [p for p in C.PAIRS if p not in m15]
-    if any(p in missing for p in C.DXY_WEIGHTS) or len(missing) > 3:
+    # Spec v3: 28 feeds (22 tradeable + 6 strength-only). Abort if a DXY leg is down, more than 3 G10
+    # feeds are down, or more than 8 feeds in total; otherwise the strength matrix uses what is available.
+    if any(p in missing for p in C.DXY_WEIGHTS) or sum(p in C.G10_KEYS for p in missing) > 3 or len(missing) > 8:
         log.error("too many feeds down: %s", missing)
         _write(C.PATHS.status, {"last_scan": now.isoformat(), "ok": False, "errors": errors, "sources": sources})
         return 1
@@ -84,12 +86,17 @@ def main() -> int:
     known_ids = {s["id"] for s in ledger["signals"]}
     candidates, blocked, scanned = [], [], []
     for pair in m15:
+        meta = C.PAIRS[pair]
+        if not (meta.g10 or meta.strategies):       # strength-matrix input only: no chart, no strategies
+            continue
         feats = build_features(pair, ctx)
         export_candles(pair, feats)
         export_candles(pair, ctx.features(pair, "H1"), suffix="_H1")
         for strat in C.PAIRS[pair].strategies:
             combo = status_map.get(f"{pair}:{strat}")
             state = combo["status"] if combo else "UNVALIDATED"
+            if strat in C.POOLED_QUARANTINE:        # spec v3: disproven by the pooled test, never publish
+                state = "QUARANTINED"
             scanned.append({"pair": pair, "strategy": strat, "status": state})
             if state != "ACTIVE":
                 continue

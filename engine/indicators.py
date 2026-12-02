@@ -157,16 +157,28 @@ def swing_points(df: pd.DataFrame, k: int = 2) -> pd.DataFrame:
 
 
 def unmitigated_levels(df: pd.DataFrame, swings: pd.DataFrame, now: pd.Timestamp,
-                       kind: str, lookback: pd.Timedelta) -> list[float]:
-    """Swing highs (kind='high') not yet traded through as of `now`."""
+                       kind: str, lookback: pd.Timedelta, ltf: pd.DataFrame | None = None) -> list[float]:
+    """Swing highs (kind='high') not yet traded through as of `now`.
+
+    Mitigation is checked only on bars that have CLOSED by `now`: on `ltf` (M15) when given,
+    otherwise on `df` bars whose close time <= now. (Fix, Dec 2026: the previous version also read
+    the still-forming higher-timeframe bar, which leaked future highs/lows into the check.)"""
     s = swings[(swings["kind"] == kind) & (swings["confirm_time"] <= now)
                & (swings["time"] >= now - lookback)]
+    if s.empty:
+        return []
+    src = ltf if ltf is not None else df
+    step = (src.index[1] - src.index[0]) if len(src) > 1 else pd.Timedelta(minutes=15)
+    idx = src.index
+    hi, lo = src["high"].to_numpy(), src["low"].to_numpy()
+    j1 = idx.searchsorted(now - step, side="right")          # bars with open <= now - step are closed
+    htf_step = df.index[:50].to_series().diff().min() if len(df) > 1 else step
     out = []
     for t, price in zip(s["time"], s["price"]):
-        after = df.loc[(df.index > t) & (df.index < now)]
-        if kind == "high" and (after.empty or after["high"].max() < price):
+        j0 = idx.searchsorted(t + htf_step, side="left")            # first bar after the swing bar
+        if kind == "high" and (j0 >= j1 or hi[j0:j1].max() < price):
             out.append(float(price))
-        if kind == "low" and (after.empty or after["low"].min() > price):
+        if kind == "low" and (j0 >= j1 or lo[j0:j1].min() > price):
             out.append(float(price))
     return out
 

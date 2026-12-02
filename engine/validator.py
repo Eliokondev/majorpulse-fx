@@ -223,15 +223,41 @@ def validate_h1(pair: str, strategy: str, ctx: MarketContext, live: dict | None)
                 live_paper=live, _oos=oos_df)
 
 
+def apply_pooled_quarantine(res: dict) -> dict:
+    """Spec v3: modules disproven by the pre-registered pooled 22-pair test stay quarantined."""
+    reason = C.POOLED_QUARANTINE.get(res["strategy"])
+    res["gates"]["pooled"] = reason is None
+    if reason:
+        res["status"] = "QUARANTINED"
+        res["reasons"] = [f"Pooled evidence: {reason}", *res["reasons"]]
+    return res
+
+
+def pooled_research_summary() -> dict | None:
+    """Compact copy of research round 3 (pooled, pre-registered) for the terminal."""
+    try:
+        r = json.loads(C.POOLED_RESEARCH_FILE.read_text())
+    except (OSError, ValueError):
+        return None
+    keep = ("stats", "p_value", "alpha", "checks", "pass", "g10", "crosses", "trades_per_day")
+    return dict(mode=r["mode"], period=r["period"], data_range=r["data_range"], n_hypotheses=r["n_hypotheses"],
+                alpha=r["alpha"], variants={v: {k: x.get(k) for k in keep} | {
+                    "name": C.STRATEGY_NAMES.get(v, v),
+                    "mc_dd_p95_worst": max((b["dd_p95"] for b in x.get("mc_blocks", []) if b["dd_p95"] is not None),
+                                           default=None)} for v, x in r["variants"].items()})
+
+
 def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dict:
     live_by_combo = live_by_combo or {}
     combos, all_oos = [], []
     for pair, meta in C.PAIRS.items():
+        if not meta.strategies:
+            continue
         feats = build_features(pair, ctx)
         for strat in meta.strategies:
             if strat in C.H1_STRATEGIES:
                 log.info("H1 validation %s %s", pair, strat)
-                res = validate_h1(pair, strat, ctx, live_by_combo.get(f"{pair}:{strat}"))
+                res = apply_pooled_quarantine(validate_h1(pair, strat, ctx, live_by_combo.get(f"{pair}:{strat}")))
                 o = res.pop("_oos")
                 combos.append(res)
                 if not o.empty:
@@ -242,7 +268,7 @@ def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dic
                 continue
             log.info("walk-forward %s %s", pair, strat)
             wf = walk_forward(pair, strat, feats, ctx)
-            res = evaluate_combo(pair, strat, wf, live_by_combo.get(f"{pair}:{strat}"))
+            res = apply_pooled_quarantine(evaluate_combo(pair, strat, wf, live_by_combo.get(f"{pair}:{strat}")))
             combos.append(res)
             if not wf["oos"].empty:
                 o = wf["oos"].copy()
@@ -278,7 +304,7 @@ def run_validation(ctx: MarketContext, live_by_combo: dict | None = None) -> dic
                               notes=["Spread charged on every trade; SL assumed first when SL and TP share a candle.",
                                      "Historical news blackout is not simulated (no free historical calendar)."]),
                 summary=summary, equity_curve_oos_all=curve(oos), equity_curve_oos_active=curve(active),
-                combos=combos)
+                combos=combos, pooled_research=pooled_research_summary())
 
 
 def load_validation() -> dict:
