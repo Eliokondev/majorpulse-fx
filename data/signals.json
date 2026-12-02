@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T07:25:35.863022+00:00",
+ "generated_at": "2026-12-02T07:38:28.127439+00:00",
  "mode": "live",
  "signals": [],
  "recent": [],
@@ -8,92 +8,92 @@
   {
    "pair": "EURUSD",
    "strategy": "A",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "EURUSD",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "EURUSD",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "GBPUSD",
    "strategy": "A",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "GBPUSD",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "USDJPY",
    "strategy": "A",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "USDJPY",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "USDCAD",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "AUDUSD",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "AUDUSD",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "USDCHF",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "NZDUSD",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "NZDUSD",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "EURGBP",
    "strategy": "C",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "EURJPY",
    "strategy": "A",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "EURJPY",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "GBPJPY",
    "strategy": "A",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   },
   {
    "pair": "GBPJPY",
    "strategy": "B",
-   "status": "UNVALIDATED"
+   "status": "QUARANTINED"
   }
  ]
 }

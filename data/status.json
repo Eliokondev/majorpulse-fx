@@ -1,5 +1,5 @@
 {
- "last_scan": "2026-12-02T07:25:35.863022+00:00",
+ "last_scan": "2026-12-02T07:38:28.127439+00:00",
  "ok": true,
  "session": "LONDON",
  "sources": {
@@ -64,7 +64,7 @@
    }
   ]
  },
- "validation_generated_at": null,
+ "validation_generated_at": "2026-12-02T07:37:24.095975+00:00",
  "active_combos": 0,
  "total_combos": 18
 }
