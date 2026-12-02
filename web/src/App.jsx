@@ -73,6 +73,23 @@ export default function App() {
           {d.fallback ? " (Live state unreachable — check VITE_DATA_BASE and that the repo is public.)" : ""}
         </div>
       )}
+      {d.source === "supabase" && (
+        <div className="border-b border-emerald-500/20 bg-emerald-500/5 px-4 py-1.5 text-center text-[11px] text-emerald-300/90">
+          Live via your Supabase connector · synced from the engine {d.syncedAt ? new Date(d.syncedAt).toISOString().slice(11, 16) + " UTC" : ""} · refreshes every minute
+        </div>
+      )}
+      {d.source === "snapshot" && (
+        <div className="flex flex-wrap items-center justify-center gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-center text-xs text-amber-200">
+          <span><b>SNAPSHOT</b> from the last publish, not live. {d.liveError?.help || "Connecting to live data…"}</span>
+          {d.liveError && <button onClick={() => d.refresh(true)} className="rounded-md bg-amber-400/20 px-2.5 py-1 font-semibold text-amber-100 ring-1 ring-amber-400/40 hover:bg-amber-400/30">{d.liveError.code === "approval_required" ? "Allow live data" : "Try again"}</button>}
+        </div>
+      )}
+      {d.source === "supabase" && d.liveError && (
+        <div className="flex items-center justify-center gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs text-amber-200">
+          <span>Live refresh failed: {d.liveError.help} Showing the last live data.</span>
+          <button onClick={() => d.refresh(true)} className="rounded-md bg-amber-400/20 px-2 py-0.5 font-semibold ring-1 ring-amber-400/40">Retry</button>
+        </div>
+      )}
       <main className="mx-auto max-w-[1500px] space-y-4 px-4 py-4">
         <StrengthStrip strength={d.currency_strength} />
         <nav className="flex gap-1 border-b border-line">
@@ -90,7 +107,7 @@ export default function App() {
           {d.status?.errors?.length ? <div className="mt-1 text-amber-500/70">Feed warnings: {d.status.errors.slice(0, 3).join(" · ")}</div> : null}
         </footer>
       </main>
-      {open && <ChartDrawer signal={open} candlesUrl={d.candlesUrl} onClose={() => setOpen(null)} />}
+      {open && <ChartDrawer signal={open} loadCandles={d.loadCandles} onClose={() => setOpen(null)} />}
     </div>
   );
 }

@@ -9,7 +9,7 @@ const OVERLAYS = [
   { key: "levels", label: "Asian / PDH / PDL" },
 ];
 
-export default function ChartDrawer({ signal, candlesUrl, onClose }) {
+export default function ChartDrawer({ signal, loadCandles, onClose }) {
   const box = useRef(null);
   const [err, setErr] = useState(null);
   const [show, setShow] = useState({ ema20: true, ema50: true, bb: signal?.strategy === "C", levels: true });
@@ -25,8 +25,7 @@ export default function ChartDrawer({ signal, candlesUrl, onClose }) {
     let chart, disposed = false;
     const prec = signal.pair.endsWith("JPY") ? 3 : 5;
     const h1 = signal.bar_minutes === 60 || signal.timeframe === "H1";
-    fetch(candlesUrl(h1 ? `${signal.pair}_H1` : signal.pair), { cache: "no-store" })
-      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    loadCandles(h1 ? `${signal.pair}_H1` : signal.pair)
       .then((js) => {
         if (disposed) return;
         chart = createChart(box.current, {
@@ -79,7 +78,7 @@ export default function ChartDrawer({ signal, candlesUrl, onClose }) {
       })
       .catch((e) => setErr(`Chart data unavailable (${e.message})`));
     return () => { disposed = true; chart?.remove(); };
-  }, [signal, candlesUrl, show]);
+  }, [signal, loadCandles, show]);
 
   if (!signal) return null;
   const buy = signal.direction > 0;
