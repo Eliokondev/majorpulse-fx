@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T07:38:28.127439+00:00",
+ "generated_at": "2026-12-02T10:00:14.349182+00:00",
  "mode": "live",
  "signals": [],
  "recent": [],
@@ -7,92 +7,137 @@
  "scanned": [
   {
    "pair": "EURUSD",
-   "strategy": "A",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "EURUSD",
-   "strategy": "B",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "EURUSD",
-   "strategy": "C",
+   "strategy": "D",
    "status": "QUARANTINED"
   },
   {
    "pair": "GBPUSD",
-   "strategy": "A",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "GBPUSD",
-   "strategy": "B",
+   "strategy": "S2_SWEEP",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "D",
    "status": "QUARANTINED"
   },
   {
    "pair": "USDJPY",
-   "strategy": "A",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "USDJPY",
-   "strategy": "B",
+   "strategy": "S3_REVERSION",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "D",
    "status": "QUARANTINED"
   },
   {
    "pair": "USDCAD",
-   "strategy": "C",
+   "strategy": "S3_REVERSION",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "USDCAD",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "AUDUSD",
-   "strategy": "B",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "AUDUSD",
-   "strategy": "C",
+   "strategy": "S3_REVERSION",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "AUDUSD",
+   "strategy": "D",
    "status": "QUARANTINED"
   },
   {
    "pair": "USDCHF",
-   "strategy": "C",
+   "strategy": "S3_REVERSION",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "USDCHF",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "NZDUSD",
-   "strategy": "B",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "NZDUSD",
-   "strategy": "C",
+   "strategy": "S1_BREAKOUT",
+   "status": "ACTIVE"
+  },
+  {
+   "pair": "NZDUSD",
+   "strategy": "D",
    "status": "QUARANTINED"
   },
   {
    "pair": "EURGBP",
-   "strategy": "C",
+   "strategy": "S3_REVERSION",
+   "status": "QUARANTINED"
+  },
+  {
+   "pair": "EURGBP",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "EURJPY",
-   "strategy": "A",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "EURJPY",
-   "strategy": "B",
+   "strategy": "S2_SWEEP",
+   "status": "ACTIVE"
+  },
+  {
+   "pair": "EURJPY",
+   "strategy": "D",
+   "status": "ACTIVE"
+  },
+  {
+   "pair": "GBPJPY",
+   "strategy": "S1_BREAKOUT",
    "status": "QUARANTINED"
   },
   {
    "pair": "GBPJPY",
-   "strategy": "A",
+   "strategy": "S2_SWEEP",
    "status": "QUARANTINED"
   },
   {
    "pair": "GBPJPY",
-   "strategy": "B",
+   "strategy": "D",
    "status": "QUARANTINED"
   }
  ]

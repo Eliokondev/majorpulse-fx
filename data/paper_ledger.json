@@ -5,6 +5,8 @@
   "overall": {
    "trades": 0,
    "win_rate": null,
+   "decided_win_rate": null,
+   "breakevens": 0,
    "profit_factor": null,
    "expectancy_r": null,
    "total_r": 0.0
@@ -21,5 +23,5 @@
   "open": 0
  },
  "equity_curve": [],
- "updated_at": "2026-12-02T07:38:34.069824+00:00"
+ "updated_at": "2026-12-02T10:00:18.623249+00:00"
 }
