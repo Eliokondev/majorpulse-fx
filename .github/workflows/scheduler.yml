@@ -1,6 +1,6 @@
 name: Scheduler
 
-# Single home for every schedule, so one human edit on github.com activates them all.
+# Single home for every schedule, so one human edit on github.com activates them all.  Activated.
 # Scans: minute :01/:16/:31/:46, 00:01–21:46 UTC Mon–Fri. The :01 run fires right after each H1 close,
 #        and the others catch every M15 close. Validation: 22:40 UTC Sun–Fri.
 on:
