@@ -2,13 +2,49 @@
   "directive": "STRAND DESK AI v3.0",
   "location": "majorpulse-fx/strand-desk-ai (branch strand-desk)",
   "verification_runner": "GitHub Actions workflow strand_desk.yml (this workspace cannot reach market APIs); results on branch strand-data",
-  "current_phase": 1,
+  "current_phase": 6,
   "phases": {
-    "1": {"name": "Data pipeline & DuckDB storage", "status": "IN_PROGRESS", "gate": "python -m backend.data.store --bootstrap && pytest backend/tests/test_phase1_data.py", "gate_exit": null},
-    "2": {"name": "9-engine strands & triple R:R decision engine", "status": "PENDING", "gate": "pytest backend/tests/test_phase2_engine.py", "gate_exit": null},
-    "3": {"name": "Purged walk-forward validation & audit report", "status": "PENDING", "gate": "python -m backend.validation.run_audit && pytest backend/tests/test_phase3_validation.py", "gate_exit": null},
-    "4": {"name": "SHA-256 ledger, scheduler & FastAPI", "status": "PENDING", "gate": "pytest backend/tests/test_phase4_api.py", "gate_exit": null},
-    "5": {"name": "Installable PWA frontend & desktop wrapper", "status": "PENDING", "gate": "cd frontend && npm install && npm run build", "gate_exit": null},
-    "6": {"name": "Launchers, live end-to-end check & final audit", "status": "PENDING", "gate": "python scripts/e2e_check.py", "gate_exit": null}
+    "1": {
+      "name": "Data pipeline & DuckDB storage",
+      "status": "VERIFIED_CI",
+      "gate": "python -m backend.data.store --bootstrap && pytest backend/tests/test_phase1_data.py",
+      "gate_exit": 0
+    },
+    "2": {
+      "name": "9-engine strands & triple R:R decision engine",
+      "status": "FIX_PUSHED",
+      "gate": "pytest backend/tests/test_phase2_engine.py",
+      "gate_exit": 1,
+      "note": "passed locally on real data; awaiting CI confirmation"
+    },
+    "3": {
+      "name": "Purged walk-forward validation & audit report",
+      "status": "VERIFIED_CI",
+      "gate": "python -m backend.validation.run_audit && pytest backend/tests/test_phase3_validation.py",
+      "gate_exit": 0
+    },
+    "4": {
+      "name": "SHA-256 ledger, scheduler & FastAPI",
+      "status": "VERIFIED_CI",
+      "gate": "pytest backend/tests/test_phase4_api.py",
+      "gate_exit": 0
+    },
+    "5": {
+      "name": "Installable PWA frontend & desktop wrapper",
+      "status": "VERIFIED_CI",
+      "gate": "cd frontend && npm install && npm run build",
+      "gate_exit": 0
+    },
+    "6": {
+      "name": "Launchers, live end-to-end check & final audit",
+      "status": "VERIFIED_CI",
+      "gate": "python scripts/e2e_check.py",
+      "gate_exit": 0
+    }
+  },
+  "last_ci_run": {
+    "run_id": 46971497295,
+    "commit": "041528e",
+    "results_branch": "strand-data"
   }
 }

@@ -121,11 +121,13 @@ def test_independent_tier_probabilities(candidates):
         p = model.predict(x[cal_end:])
         assert np.all((p >= 0) & (p <= 1))
         assert np.all(np.diff(model.iso_y) >= -1e-12), "isotonic map must be non-decreasing"
-        results[tier.name] = (float(y.mean()), p)
+        results[tier.name] = (float(y.mean()), model, x[cal_end:])
     # wider targets are hit less often, and each tier's model gives its own probabilities
     assert results["1:1"][0] > results["1:1.5"][0] > results["1:2"][0]
-    assert not np.allclose(results["1:1"][1], results["1:2"][1])
-    assert results["1:1"][1].mean() > results["1:2"][1].mean()
+    common = results["1:1"][2]  # score every tier's model on the same candidate rows
+    p11, p12 = results["1:1"][1].predict(common), results["1:2"][1].predict(common)
+    assert not np.allclose(p11, p12)
+    assert p11.mean() > p12.mean()
 
 
 def test_beta_binomial_posterior():
