@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T11:27:11.304476+00:00",
+ "generated_at": "2026-12-02T17:42:44.666768+00:00",
  "mode": "live",
  "signals": [],
  "recent": [],
@@ -123,7 +123,7 @@
   {
    "pair": "EURJPY",
    "strategy": "D",
-   "status": "QUARANTINED"
+   "status": "OVERRIDE"
   },
   {
    "pair": "GBPJPY",

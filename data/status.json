@@ -1,5 +1,5 @@
 {
- "last_scan": "2026-12-02T11:27:11.304476+00:00",
+ "last_scan": "2026-12-02T17:42:44.666768+00:00",
  "ok": true,
  "session": null,
  "sources": {
@@ -75,7 +75,13 @@
    }
   ]
  },
- "validation_generated_at": "2026-12-02T09:59:14.265988+00:00",
+ "validation_generated_at": "2026-12-02T11:26:44.048578+00:00",
  "active_combos": 0,
+ "override_combos": [
+  {
+   "combo": "EURJPY:D",
+   "note": "Owner override (2 Dec 2026). Below validation gates: last-2y OOS 58.1% WR / PF 1.86 (62 trades); 2020-2025 PF 0.95 (201 trades). Not a verified edge."
+  }
+ ],
  "total_combos": 27
 }
