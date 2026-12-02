@@ -1,0 +1,60 @@
+name: Export Long History (research)
+
+# Downloads Dukascopy M15 bid candles from 2019-01-01 for all 28 pairs of the
+# 8 major currencies and pushes them to the `history-long` branch for offline research.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First date (YYYY-MM-DD)"
+        default: "2019-01-01"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        code: [EUR-USD, GBP-USD, USD-JPY, USD-CAD, AUD-USD, USD-CHF, NZD-USD, EUR-GBP, EUR-JPY, GBP-JPY,
+               AUD-JPY, CAD-JPY, CHF-JPY, NZD-JPY, EUR-AUD, EUR-CAD, EUR-CHF, GBP-AUD, GBP-CAD, GBP-CHF,
+               AUD-NZD, AUD-CAD, AUD-CHF, CAD-CHF, NZD-CAD, NZD-CHF, EUR-NZD, GBP-NZD]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/export_long_history.py ${{ matrix.code }} ${{ inputs.start || '2019-01-01' }} out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hist-${{ matrix.code }}
+          path: out/
+          retention-days: 7
+
+  publish:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/hist
+          merge-multiple: true
+      - name: Push to history-long branch
+        run: |
+          ls -la /tmp/hist
+          git config user.name "majorpulse-bot"
+          git config user.email "majorpulse-bot@users.noreply.github.com"
+          git checkout --orphan history-long
+          git rm -rfq .
+          cp /tmp/hist/* .
+          git add .
+          git commit -qm "long history dump $(date -u +%F)"
+          git push -f origin history-long
