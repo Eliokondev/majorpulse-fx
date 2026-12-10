@@ -1,7 +1,7 @@
 {
- "last_scan": "2026-12-09T17:55:32.584974+00:00",
+ "last_scan": "2026-12-10T07:23:09.472667+00:00",
  "ok": true,
- "session": null,
+ "session": "LONDON",
  "sources": {
   "EURUSD": "yahoo",
   "GBPUSD": "yahoo",
@@ -38,34 +38,6 @@
   "ok": true,
   "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
   "upcoming": [
-   {
-    "time": "2026-12-09T19:00:00+00:00",
-    "currency": "USD",
-    "title": "Federal Funds Rate",
-    "forecast": "4.25%",
-    "previous": "4.00%"
-   },
-   {
-    "time": "2026-12-09T19:00:00+00:00",
-    "currency": "USD",
-    "title": "FOMC Economic Projections",
-    "forecast": "",
-    "previous": ""
-   },
-   {
-    "time": "2026-12-09T19:00:00+00:00",
-    "currency": "USD",
-    "title": "FOMC Statement",
-    "forecast": "",
-    "previous": ""
-   },
-   {
-    "time": "2026-12-09T19:30:00+00:00",
-    "currency": "USD",
-    "title": "FOMC Press Conference",
-    "forecast": "",
-    "previous": ""
-   },
    {
     "time": "2026-12-10T08:30:00+00:00",
     "currency": "CHF",
