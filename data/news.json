@@ -74,7 +74,7 @@
    "time": "2026-12-17T00:30:00+00:00",
    "currency": "AUD",
    "title": "Employment Change",
-   "forecast": "23.0K",
+   "forecast": "21.5K",
    "previous": "-43.5K"
   },
   {
@@ -150,5 +150,5 @@
  ],
  "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
  "ok": true,
- "fetched_at": "2026-12-16T04:50:23.782428+00:00"
+ "fetched_at": "2026-12-16T15:50:04.378418+00:00"
 }
