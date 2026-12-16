@@ -1,7 +1,7 @@
 {
- "last_scan": "2026-12-16T15:49:57.326603+00:00",
+ "last_scan": "2026-12-16T22:55:22.862810+00:00",
  "ok": true,
- "session": "NY",
+ "session": null,
  "sources": {
   "EURUSD": "yahoo",
   "GBPUSD": "yahoo",
@@ -38,13 +38,6 @@
   "ok": true,
   "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
   "upcoming": [
-   {
-    "time": "2026-12-16T21:45:00+00:00",
-    "currency": "NZD",
-    "title": "GDP q/q",
-    "forecast": "0.5%",
-    "previous": "0.2%"
-   },
    {
     "time": "2026-12-17T00:30:00+00:00",
     "currency": "AUD",
