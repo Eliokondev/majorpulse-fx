@@ -1,5 +1,5 @@
 {
- "last_scan": "2026-12-16T22:55:22.862810+00:00",
+ "last_scan": "2026-12-17T04:48:24.268628+00:00",
  "ok": true,
  "session": null,
  "sources": {
@@ -38,20 +38,6 @@
   "ok": true,
   "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
   "upcoming": [
-   {
-    "time": "2026-12-17T00:30:00+00:00",
-    "currency": "AUD",
-    "title": "Employment Change",
-    "forecast": "21.5K",
-    "previous": "-43.5K"
-   },
-   {
-    "time": "2026-12-17T00:30:00+00:00",
-    "currency": "AUD",
-    "title": "Unemployment Rate",
-    "forecast": "4.9%",
-    "previous": "4.9%"
-   },
    {
     "time": "2026-12-17T12:00:00+00:00",
     "currency": "GBP",
@@ -117,7 +103,7 @@
    }
   ]
  },
- "validation_generated_at": "2026-12-16T10:01:04.768453+00:00",
+ "validation_generated_at": "2026-12-17T02:52:02.691802+00:00",
  "active_combos": 0,
  "override_combos": [
   {
