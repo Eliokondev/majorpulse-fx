@@ -1,5 +1,5 @@
 {
- "last_scan": "2026-12-17T11:27:56.780765+00:00",
+ "last_scan": "2026-12-17T17:17:45.155869+00:00",
  "ok": true,
  "session": null,
  "sources": {
@@ -38,48 +38,6 @@
   "ok": true,
   "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
   "upcoming": [
-   {
-    "time": "2026-12-17T12:00:00+00:00",
-    "currency": "GBP",
-    "title": "Monetary Policy Summary",
-    "forecast": "",
-    "previous": ""
-   },
-   {
-    "time": "2026-12-17T12:00:00+00:00",
-    "currency": "GBP",
-    "title": "MPC Official Bank Rate Votes",
-    "forecast": "5-0-4",
-    "previous": "9-0-0"
-   },
-   {
-    "time": "2026-12-17T12:00:00+00:00",
-    "currency": "GBP",
-    "title": "Official Bank Rate",
-    "forecast": "4.25%",
-    "previous": "4.00%"
-   },
-   {
-    "time": "2026-12-17T13:15:00+00:00",
-    "currency": "EUR",
-    "title": "Main Refinancing Rate",
-    "forecast": "2.90%",
-    "previous": "2.65%"
-   },
-   {
-    "time": "2026-12-17T13:15:00+00:00",
-    "currency": "EUR",
-    "title": "Monetary Policy Statement",
-    "forecast": "",
-    "previous": ""
-   },
-   {
-    "time": "2026-12-17T13:45:00+00:00",
-    "currency": "EUR",
-    "title": "ECB Press Conference",
-    "forecast": "",
-    "previous": ""
-   },
    {
     "time": "2026-12-18T03:30:00+00:00",
     "currency": "JPY",
