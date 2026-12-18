@@ -127,14 +127,14 @@
    "previous": ""
   },
   {
-   "time": "2026-12-18T03:30:00+00:00",
+   "time": "2026-12-18T02:53:00+00:00",
    "currency": "JPY",
    "title": "BOJ Policy Rate",
    "forecast": "<1.50%",
    "previous": "<1.25%"
   },
   {
-   "time": "2026-12-18T03:30:00+00:00",
+   "time": "2026-12-18T02:53:00+00:00",
    "currency": "JPY",
    "title": "Monetary Policy Statement",
    "forecast": "",
@@ -150,5 +150,5 @@
  ],
  "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
  "ok": true,
- "fetched_at": "2026-12-18T00:53:43.945310+00:00"
+ "fetched_at": "2026-12-18T06:16:25.476763+00:00"
 }
