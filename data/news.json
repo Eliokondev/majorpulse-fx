@@ -22,7 +22,7 @@
    "previous": "4.3%"
   },
   {
-   "time": "2026-12-24T01:05:00+00:00",
+   "time": "2026-12-24T03:44:00+00:00",
    "currency": "JPY",
    "title": "BOJ Gov Ueda Speaks",
    "forecast": "",
@@ -31,5 +31,5 @@
  ],
  "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
  "ok": true,
- "fetched_at": "2026-12-23T23:39:53.456016+00:00"
+ "fetched_at": "2026-12-24T05:01:04.712558+00:00"
 }
