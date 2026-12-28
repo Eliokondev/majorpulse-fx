@@ -1,7 +1,7 @@
 {
- "last_scan": "2026-12-28T04:57:05.546705+00:00",
+ "last_scan": "2026-12-28T13:57:22.822171+00:00",
  "ok": true,
- "session": null,
+ "session": "NY",
  "sources": {
   "EURUSD": "yahoo",
   "GBPUSD": "yahoo",
