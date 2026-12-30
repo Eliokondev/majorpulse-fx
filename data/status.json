@@ -1,7 +1,7 @@
 {
- "last_scan": "2026-12-30T12:51:03.075155+00:00",
+ "last_scan": "2026-12-30T20:04:28.105322+00:00",
  "ok": true,
- "session": "NY",
+ "session": null,
  "sources": {
   "EURUSD": "yahoo",
   "GBPUSD": "yahoo",
@@ -37,15 +37,7 @@
  "news": {
   "ok": true,
   "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-  "upcoming": [
-   {
-    "time": "2026-12-30T19:00:00+00:00",
-    "currency": "USD",
-    "title": "FOMC Meeting Minutes",
-    "forecast": "",
-    "previous": ""
-   }
-  ]
+  "upcoming": []
  },
  "validation_generated_at": "2026-12-30T03:03:31.067139+00:00",
  "active_combos": 0,
