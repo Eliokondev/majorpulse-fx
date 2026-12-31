@@ -42,3 +42,7 @@ Holdout gate: net return > 0. One year cannot prove an edge; it can only fail on
 
 The directive's win-rate ranges are reported for each hypothesis but are not used here. Changing the live gates is the
 owner's decision. Nothing from this study is published live.
+
+## Addendum, before any result was computed
+Quality checks on the development file found two faults in Yahoo FX bars. Both are fixed in `study.clean()`:
+summer bars dated one day early are moved forward, and one-day spikes over 4% that reverse to within 2% are dropped.
