@@ -1,0 +1,29 @@
+name: Strand relook daily data
+on:
+  push:
+    branches: [research/strand-relook]
+    paths:
+      - strand-desk-ai/research/relook/fetch_daily.py
+      - .github/workflows/strand_relook_data.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx==0.28.1 polars==1.19.0
+      - run: python strand-desk-ai/research/relook/fetch_daily.py /tmp/out 2>&1 | tee /tmp/fetch.log
+        shell: bash
+      - name: Push to history-daily
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp /tmp/fetch.log /tmp/out/ && cd /tmp/out && git init -q -b history-daily
+          git config user.name strand-desk-bot && git config user.email strand-desk-bot@users.noreply.github.com
+          git add -A && git commit -qm "daily history from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" history-daily
