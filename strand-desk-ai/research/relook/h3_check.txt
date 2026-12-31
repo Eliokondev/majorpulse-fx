@@ -1,0 +1,28 @@
+independent 957 study 957 same entries 957 max return difference 0.01088
+ALL {'n': 957, 'win': np.float64(0.687), 'avg_ret_pct': np.float64(0.266), 'avg_R': np.float64(0.08), 'avg_win_R': np.float64(0.34), 'avg_loss_R': np.float64(-0.49), 'PF': np.float64(1.45), 'stopped': np.float64(0.1), 'days': np.float64(3.1)}
+DIA {'n': 212, 'win': np.float64(0.684), 'avg_ret_pct': np.float64(0.23), 'avg_R': np.float64(0.077), 'avg_win_R': np.float64(0.35), 'avg_loss_R': np.float64(-0.51), 'PF': np.float64(1.47), 'stopped': np.float64(0.108), 'days': np.float64(3.0)}
+EWG {'n': 179, 'win': np.float64(0.676), 'avg_ret_pct': np.float64(0.197), 'avg_R': np.float64(0.075), 'avg_win_R': np.float64(0.35), 'avg_loss_R': np.float64(-0.5), 'PF': np.float64(1.26), 'stopped': np.float64(0.095), 'days': np.float64(3.1)}
+EWU {'n': 161, 'win': np.float64(0.677), 'avg_ret_pct': np.float64(0.258), 'avg_R': np.float64(0.085), 'avg_win_R': np.float64(0.33), 'avg_loss_R': np.float64(-0.43), 'PF': np.float64(1.52), 'stopped': np.float64(0.093), 'days': np.float64(3.2)}
+QQQ {'n': 206, 'win': np.float64(0.68), 'avg_ret_pct': np.float64(0.264), 'avg_R': np.float64(0.058), 'avg_win_R': np.float64(0.32), 'avg_loss_R': np.float64(-0.49), 'PF': np.float64(1.36), 'stopped': np.float64(0.102), 'days': np.float64(3.2)}
+SPY {'n': 199, 'win': np.float64(0.714), 'avg_ret_pct': np.float64(0.374), 'avg_R': np.float64(0.108), 'avg_win_R': np.float64(0.35), 'avg_loss_R': np.float64(-0.49), 'PF': np.float64(1.84), 'stopped': np.float64(0.101), 'days': np.float64(3.0)}
+2000 2008 {'n': 267, 'win': np.float64(0.663), 'avg_ret_pct': np.float64(0.124), 'avg_R': np.float64(0.03), 'avg_win_R': np.float64(0.28), 'avg_loss_R': np.float64(-0.47), 'PF': np.float64(1.18), 'stopped': np.float64(0.097), 'days': np.float64(3.1)}
+2009 2014 {'n': 250, 'win': np.float64(0.684), 'avg_ret_pct': np.float64(0.392), 'avg_R': np.float64(0.112), 'avg_win_R': np.float64(0.37), 'avg_loss_R': np.float64(-0.45), 'PF': np.float64(1.69), 'stopped': np.float64(0.104), 'days': np.float64(3.2)}
+2015 2019 {'n': 189, 'win': np.float64(0.683), 'avg_ret_pct': np.float64(0.132), 'avg_R': np.float64(0.073), 'avg_win_R': np.float64(0.35), 'avg_loss_R': np.float64(-0.51), 'PF': np.float64(1.25), 'stopped': np.float64(0.106), 'days': np.float64(3.1)}
+2020 2025 {'n': 251, 'win': np.float64(0.717), 'avg_ret_pct': np.float64(0.391), 'avg_R': np.float64(0.108), 'avg_win_R': np.float64(0.36), 'avg_loss_R': np.float64(-0.53), 'PF': np.float64(1.76), 'stopped': np.float64(0.096), 'days': np.float64(3.0)}
+losing years [2000, 2001, 2002, 2005, 2008, 2010, 2016, 2018, 2020, 2022] of 26
+distinct entry dates 603
+post-hoc robustness (not used to choose anything)
+RSI<5 exit SMA3: 484 0.663 PF 1.5 avg 0.258
+RSI<5 exit SMA5: 479 0.693 PF 1.62 avg 0.352
+RSI<5 exit SMA10: 463 0.698 PF 1.49 avg 0.393
+RSI<10 exit SMA3: 987 0.64 PF 1.23 avg 0.127
+RSI<10 exit SMA5: 957 0.687 PF 1.45 avg 0.266
+RSI<10 exit SMA10: 905 0.719 PF 1.5 avg 0.373
+RSI<15 exit SMA3: 1474 0.636 PF 1.24 avg 0.12
+RSI<15 exit SMA5: 1381 0.671 PF 1.39 avg 0.223
+RSI<15 exit SMA10: 1306 0.713 PF 1.5 avg 0.333
+RSI<20 exit SMA3: 1941 0.619 PF 1.16 avg 0.083
+RSI<20 exit SMA5: 1775 0.651 PF 1.22 avg 0.138
+RSI<20 exit SMA10: 1705 0.689 PF 1.35 avg 0.237
+no trend filter {'n': 1639, 'win': np.float64(0.666), 'avg_ret_pct': np.float64(0.301), 'avg_R': np.float64(0.047), 'avg_win_R': np.float64(0.33), 'avg_loss_R': np.float64(-0.52), 'PF': np.float64(1.34), 'stopped': np.float64(0.117), 'days': np.float64(3.2)}
+largest difference ('QQQ', '2000-04-13') independent (compounded) -0.0371 study (summed daily) -0.0262 | mean trade 0.00266 0.0027
